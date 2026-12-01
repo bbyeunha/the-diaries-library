@@ -15,6 +15,26 @@ const chapters = headings.filter(({ depth }) => depth === 2).map(({ slug, text }
   const [es, en] = text.split(' / ');
   return { slug, es, en };
 });
+const portraits = [
+  {
+    image: profile, alt: 'Jason de perfil con la gorra hacia atrás y la mano bajo el mentón.',
+    title: ['De perfil', 'In profile'],
+    detail: ['El puente de la nariz, la barba y la línea del cuello.', 'The bridge of his nose, his beard and the line of his neck.'],
+    chapter: chapters.find(({ es }) => es === 'Rostro y expresión'),
+  },
+  {
+    image: daylight, alt: 'Jason al sol con los brazos detrás de la cabeza.',
+    title: ['A plena luz', 'In daylight'],
+    detail: ['La amplitud del torso y el contorno de los hombros con los brazos arriba.', 'The breadth of his chest and the shape of his shoulders with his arms raised.'],
+    chapter: chapters.find(({ es }) => es === 'Físico y postura'),
+  },
+  {
+    image: neon, alt: 'Primer plano de Jason bajo la luz violeta del billar.',
+    title: ['Bajo el neón', 'Under neon'],
+    detail: ['Mechones sueltos sobre la frente y reflejos cálidos entre las sombras.', 'Loose strands across his forehead and warm highlights in the shadows.'],
+    chapter: chapters.find(({ es }) => es === 'Cabello, piel y barba'),
+  },
+];
 const pageTitle = 'the mirror has a type. ♡ jason duval look-alike | The Diaries Library';
 const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : entry.data.cover.src;
 ---
@@ -50,7 +70,9 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
           </div>
           <p class="mirror-audio">Español + English <span aria-hidden="true">/</span> Instrumental + ASMR</p>
         </div>
-        <Image src={portrait} alt="Jason Duval mira de lado con la gorra hacia atrás y luz magenta sobre la barba." widths={[420, 700, 900]} sizes="(max-width: 760px) 95vw, 55vw" format="webp" class="mirror-hero__portrait" loading="eager" fetchpriority="high" />
+        <div class="mirror-hero__frame">
+          <Image src={portrait} alt="Jason Duval mira de lado con la gorra hacia atrás y luz magenta sobre la barba." widths={[420, 700, 960]} sizes="(max-width: 760px) 95vw, 55vw" format="webp" class="mirror-hero__portrait" loading="eager" fetchpriority="high" />
+        </div>
       </header>
 
       <section class="mirror-intro" aria-labelledby="mirror-note">
@@ -68,20 +90,30 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
         </div>
       </section>
 
-      <div class="mirror-strip" aria-label="Retratos de referencia de Jason Duval / Jason Duval reference portraits">
-        <figure>
-          <Image src={profile} alt="Perfil de Jason con gorra y la mano cerca del mentón." widths={[270, 460]} sizes="(max-width: 760px) 32vw, 27vw" format="webp" />
-          <figcaption><span data-i18n-lang="es">De perfil</span><span data-i18n-lang="en">In profile</span></figcaption>
-        </figure>
-        <figure>
-          <Image src={daylight} alt="Jason al sol con los brazos detrás de la cabeza." widths={[300, 600]} sizes="(max-width: 760px) 32vw, 36vw" format="webp" />
-          <figcaption><span data-i18n-lang="es">A plena luz</span><span data-i18n-lang="en">In daylight</span></figcaption>
-        </figure>
-        <figure>
-          <Image src={neon} alt="Primer plano de Jason bajo la luz violeta del billar." widths={[270, 460]} sizes="(max-width: 760px) 32vw, 27vw" format="webp" />
-          <figcaption><span data-i18n-lang="es">Bajo el neón</span><span data-i18n-lang="en">Under neon</span></figcaption>
-        </figure>
-      </div>
+      <section class="mirror-gallery" aria-labelledby="mirror-gallery-heading">
+        <h2 id="mirror-gallery-heading">
+          <span data-i18n-lang="es">Tres formas de mirarlo</span>
+          <span data-i18n-lang="en">Three ways to look at him</span>
+        </h2>
+        <div class="mirror-strip">
+          {portraits.map(({ image, alt, title, detail, chapter }) => (
+            <figure>
+              <div class="mirror-strip__frame">
+                <Image src={image} alt={alt} widths={[300, 500, 700]} sizes="(max-width: 650px) 86vw, 30vw" format="webp" />
+              </div>
+              <figcaption>
+                {chapter && <a href={`#${chapter.slug}`}>
+                  <span data-i18n-lang="es">{title[0]}</span>
+                  <span data-i18n-lang="en">{title[1]}</span>
+                  <span aria-hidden="true">↘</span>
+                </a>}
+                <p data-i18n-lang="es">{detail[0]}</p>
+                <p data-i18n-lang="en">{detail[1]}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <section class="mirror-reader" id="beneficios" aria-labelledby="mirror-benefits">
         <div class="mirror-reader__heading">
@@ -147,16 +179,26 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
     white-space: nowrap;
   }
   .mirror-hero h1 em { color: #eca1aa; font-weight: 500; }
+  .mirror-hero__frame {
+    position: absolute;
+    inset: 0 0 0 40%;
+  }
+  .mirror-hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: 1rem 1rem 1rem 34%;
+    background:
+      linear-gradient(#ffe7da99, #ffe7da99) left bottom / 1.25rem 1px,
+      linear-gradient(#ffe7da99, #ffe7da99) left bottom / 1px 1.25rem,
+      linear-gradient(#ffe7da99, #ffe7da99) right top / 1.25rem 1px,
+      linear-gradient(#ffe7da99, #ffe7da99) right top / 1px 1.25rem;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
   .mirror-hero__portrait {
-    align-self: stretch;
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 0;
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    max-width: 60%;
     object-fit: cover;
     object-position: 57% 29%;
     mask-image: linear-gradient(90deg, transparent 0%, black 23%);
@@ -182,10 +224,28 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
     letter-spacing: -.045em; color: var(--text);
   }
   .mirror-intro p { color: var(--muted); line-height: 1.7; margin: 0 0 .7rem; }
-  .mirror-strip { display: grid; grid-template-columns: .9fr 1.25fr .9fr; gap: clamp(.35rem, 1.5vw, 1.15rem); }
-  .mirror-strip figure { margin: 0; min-width: 0; }
-  .mirror-strip img { display: block; width: 100%; height: clamp(7.5rem, 24vw, 19rem); object-fit: cover; object-position: center 34%; border: 1px solid var(--border); }
-  .mirror-strip figcaption { margin-top: .45rem; color: var(--muted); font-style: italic; font-size: clamp(.72rem, 1.35vw, 1rem); }
+  .mirror-gallery h2 {
+    margin: 0 0 .85rem;
+    font: italic 500 clamp(1.9rem, 3.3vw, 3.05rem)/1.05 'Cormorant Garamond', Georgia, serif;
+    color: var(--accent-soft);
+  }
+  .mirror-strip {
+    display: grid; grid-template-columns: .95fr 1.18fr .95fr; gap: clamp(.6rem, 1.5vw, 1.15rem);
+    padding: .8rem; background: var(--surface); border: 1px solid var(--border);
+  }
+  .mirror-strip figure { margin: 0; min-width: 0; border: 1px solid var(--border); background: var(--bg); }
+  .mirror-strip__frame { overflow: hidden; border-bottom: 1px solid var(--border); }
+  .mirror-strip img {
+    display: block; width: 100%; height: clamp(10rem, 25vw, 20rem);
+    object-fit: cover; object-position: center 34%;
+  }
+  .mirror-strip figcaption { padding: .75rem .9rem 1rem; }
+  .mirror-strip figcaption a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: .4rem;
+    font: 600 clamp(1.35rem, 2.2vw, 1.95rem)/1.1 'Cormorant Garamond', Georgia, serif;
+    text-underline-offset: .15em;
+  }
+  .mirror-strip figcaption p { margin: .45rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
   .mirror-reader { margin-top: clamp(3.5rem, 8vw, 7rem); scroll-margin-top: 2rem; }
   .mirror-reader__heading { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
   .mirror-reader__grid { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.1fr); gap: clamp(1.7rem, 6vw, 8rem); align-items: start; }
@@ -205,11 +265,31 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
   .mirror-benefits :global(ul) { padding-inline-start: 1.15rem; margin: .65rem 0; }
   .mirror-benefits :global(li + li) { margin-top: .65rem; }
   .mirror-benefits :global(li::marker) { color: var(--accent); }
+  .mirror-benefits :global(h3) {
+    color: var(--accent-soft); margin: 1.65rem 0 .6rem;
+    font: 600 clamp(1.4rem, 2.6vw, 1.9rem)/1.1 'Cormorant Garamond', Georgia, serif;
+  }
+  .mirror-benefits :global(.mirror-combinations), .mirror-benefits :global(.mirror-angles) {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+    background: var(--border); border: 1px solid var(--border); margin: 1rem 0 0;
+  }
+  .mirror-benefits :global(.mirror-combinations) { list-style: none; padding: 0; }
+  .mirror-benefits :global(.mirror-combinations li), .mirror-benefits :global(.mirror-angles div) {
+    background: var(--surface); padding: .85rem .95rem 1rem; margin: 0;
+  }
+  .mirror-benefits :global(.mirror-combinations strong), .mirror-benefits :global(.mirror-angles dt) {
+    display: block; color: var(--accent-soft); margin-bottom: .3rem;
+    font: 600 1.4rem/1.15 'Cormorant Garamond', Georgia, serif;
+  }
+  .mirror-benefits :global(.mirror-combinations span), .mirror-benefits :global(.mirror-angles dd) {
+    color: var(--text); margin: 0; font-size: .93rem; line-height: 1.55;
+  }
   @media (max-width: 760px) {
     .mirror-shell { width: 92%; }
     .mirror-hero { display: flex; flex-direction: column-reverse; }
+    .mirror-hero__frame { position: relative; inset: auto; height: clamp(16rem, 78vw, 29rem); }
+    .mirror-hero__frame::after { inset: .7rem .8rem 2rem 12%; }
     .mirror-hero__portrait {
-      position: relative; height: clamp(16rem, 78vw, 29rem); max-width: none;
       object-position: 53% 25%; mask-image: linear-gradient(180deg, black 80%, transparent 100%);
     }
     .mirror-hero__copy { align-self: stretch; margin-top: -1.35rem; padding: 1.75rem 1.4rem 2rem; }
@@ -219,5 +299,10 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
     .mirror-toc { position: static; }
     .mirror-toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
     .mirror-toc li + li { border: 0; }
+  }
+  @media (max-width: 650px) {
+    .mirror-strip { grid-template-columns: 1fr; }
+    .mirror-strip img { height: clamp(12rem, 54vw, 19rem); }
+    .mirror-benefits :global(.mirror-combinations), .mirror-benefits :global(.mirror-angles) { grid-template-columns: 1fr; }
   }
 </style>

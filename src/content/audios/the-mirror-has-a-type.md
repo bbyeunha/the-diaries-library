@@ -56,11 +56,21 @@ theme:
 <div data-i18n-lang="es" lang="es">
 <p>puedes visualizar el parecido completo o elegir detalle por detalle. si te gusta su corte, puedes imaginarlo con tu color. si te gusta cómo habla, puedes quedarte con su cadencia y usar tu propia voz. el largo de la barba, las pecas, los tatuajes, el vello corporal, la estatura y las proporciones también se pueden elegir por separado.</p>
 <p>puedes imaginar un solo momento si te nace. por ejemplo, mirar de lado con la cabeza un poquito inclinada, o verte de perfil mientras te recoges el pelo. cualquier combinación es válida.</p>
+<ul class="mirror-combinations">
+<li><strong>solo la mirada</strong><span>iris azul gris verdoso, cejas pobladas y esa forma de mirar desde debajo del flequillo.</span></li>
+<li><strong>el corte a tu manera</strong><span>flequillo cruzado y nuca más larga, en tu color y con la textura que más te gusta.</span></li>
+<li><strong>solo la presencia</strong><span>tu propia voz con pausas tranquilas, respuestas directas y una media sonrisa cuando algo te da risa.</span></li>
+</ul>
 </div>
 
 <div data-i18n-lang="en" lang="en">
 <p>picture the full look or pick whatever details you like. if you like his haircut, picture it in your own color. if you like the way he talks, borrow his cadence and keep your own voice. beard length, freckles, tattoos, body hair, height and proportions are all separate choices, too.</p>
 <p>you can picture a single moment if you feel like it. try a sideways glance with your head tilted a little, or catch your profile as you push your hair back. the combination is yours.</p>
+<ul class="mirror-combinations">
+<li><strong>just the eyes</strong><span>blue-gray irises with a hint of green, full brows, and that glance from under the fringe.</span></li>
+<li><strong>your take on the cut</strong><span>a side-swept fringe and extra length at the nape, in your own color and whatever texture you like.</span></li>
+<li><strong>just his presence</strong><span>your own voice with unhurried pauses, straight answers, and a half-smile when something gets you.</span></li>
+</ul>
 </div>
 
 ## Cabello, piel y barba / Hair, skin & beard
@@ -69,7 +79,9 @@ theme:
 <ul>
 <li><strong>Color y textura.</strong> Castaño medio, raíces más oscuras y reflejos entre dorados y rubio oscuro bajo el sol. Cabello denso, con volumen en la coronilla y mechones ligeramente ondulados que se separan.</li>
 <li><strong>Corte y caída.</strong> Flequillo en diagonal con puntas cerca de las cejas, laterales que enmarcan las orejas, e implantación en las sienes. Nuca más larga con puntas que se curvan hacia afuera.</li>
-<li><strong>Piel y barba.</strong> Tonos cálidos, poros, vello fino y variaciones de color visibles según la luz. Patillas que se unen a la barba, bigote que bordea el labio superior y vello que enmarca la mandíbula. Puedes elegir barba corta o más poblada, y conservar o incorporar marcas y pecas a tu gusto.</li>
+<li><strong>Cómo enmarca el rostro.</strong> De frente, los mechones caen en diagonal y dejan parte de las cejas a la vista. De lado, el pelo acompaña la sien, se abre alrededor de la oreja y conserva largura detrás. Con la gorra hacia atrás puedes imaginar algunos mechones asomando por la abertura.</li>
+<li><strong>Piel.</strong> Tono cálido, con poros y vello fino visibles de cerca. La frente, el puente de la nariz y la parte alta de los pómulos recogen la luz de forma distinta. Tú eliges la cantidad y ubicación de pecas o marcas que te gustaría imaginar.</li>
+<li><strong>Barba y bigote.</strong> Las patillas bajan hacia la mejilla. El bigote enmarca el bermellón superior y la barba sigue el borde mandibular hasta el mentón. Puedes visualizar barba de pocos días para ver más del contorno o una más poblada que acentúe la silueta.</li>
 </ul>
 </div>
 
@@ -77,7 +89,9 @@ theme:
 <ul>
 <li><strong>Color and texture.</strong> Medium brown with darker roots and golden to dark-blond highlights in the sun. Dense hair with volume at the crown and separated, slightly wavy strands.</li>
 <li><strong>Cut and direction.</strong> A diagonal fringe with ends near the brows, sides that frame the ears and a distinct hairline at the temples. A longer nape with ends that curve outward.</li>
-<li><strong>Skin and beard.</strong> Warm tones, pores, fine hair and color variations under different lighting. Sideburns leading into the beard, a mustache framing the upper lip and facial hair outlining the jaw. Choose short stubble or a fuller beard, plus any marks or freckles you want to keep or add to the look.</li>
+<li><strong>How it frames the face.</strong> From the front, the fringe sweeps diagonally and leaves part of the brows visible. From the side, the hair follows the temple, parts around the ear and stays longer at the back. With a backward cap, picture a few strands poking through the opening.</li>
+<li><strong>Skin.</strong> Warm tones with visible pores and fine hair up close. The forehead, bridge of the nose and tops of the cheekbones catch the light differently. Choose how many freckles or marks you want to picture and where they sit.</li>
+<li><strong>Beard and mustache.</strong> The sideburns lead down into the beard along the cheek. The mustache frames the upper vermilion, and the beard traces the mandible down to the chin. Picture a few days of stubble to see more of the jaw, or a fuller beard to emphasize its outline.</li>
 </ul>
 </div>
 
@@ -91,6 +105,12 @@ theme:
 <li><strong>Boca y mandíbula.</strong> Arco de Cupido discreto y bermellón inferior algo más lleno. Al sonreír de lado se levanta una comisura y cambia el relieve de la mejilla. Cigomático mayor y orbicular de la boca en el gesto y al hablar. Rama y cuerpo de la mandíbula unidos en un ángulo marcado, con el borde inferior hacia una protuberancia mentoniana ancha. Surco labiomentoniano, región submentoniana y transición al cuello. La exposición de los incisivos al sonreír queda a tu gusto.</li>
 <li><strong>Orejas y movimiento.</strong> Hélix, antihélix, trago y lóbulo visibles cuando el pelo deja libre la oreja. El parecido se explora de frente, de perfil y de tres cuartos, al mirar hacia arriba, relajar el entrecejo, hablar o sonreír.</li>
 </ul>
+<h3>El parecido desde tres ángulos</h3>
+<dl class="mirror-angles">
+<div><dt>De frente</dt><dd>Observa la anchura de la base nasal respecto al puente, la línea casi recta de las cejas y qué tan ancha se mantiene la mandíbula al acercarse al mentón.</dd></div>
+<div><dt>De tres cuartos</dt><dd>Se distingue la proyección del pómulo por encima del plano de la mejilla y el ángulo bajo la oreja. Baja un poquito la cabeza y levanta la mirada para imaginar cómo cambia la expresión bajo el reborde supraorbitario.</dd></div>
+<div><dt>De perfil</dt><dd>Sigue la transición desde la glabela hasta el dorso nasal. Después, la punta, la columela y el filtrum. Más abajo, mira cómo el surco labiomentoniano da paso al mentón y cómo este se une con el cuello.</dd></div>
+</dl>
 </div>
 
 <div data-i18n-lang="en" lang="en">
@@ -101,6 +121,12 @@ theme:
 <li><strong>Mouth and jaw.</strong> A subtle Cupid’s bow and a fuller lower vermilion. One corner lifts and changes the shape of the cheek in a half-smile. The zygomaticus major and orbicularis oris come into play during expression and speech. The ascending ramus meets the body of the mandible at a defined angle, and its lower edge leads to a broad mental protuberance. The labiomental groove, submental region and transition to the neck complete the profile. How much the incisors show is up to you.</li>
 <li><strong>Ears and movement.</strong> Helix, antihelix, tragus and lobule when the hair leaves the ear visible. Explore the resemblance from the front, in profile or at a three-quarter angle, looking up, relaxing your brow, talking or smiling.</li>
 </ul>
+<h3>The resemblance from three angles</h3>
+<dl class="mirror-angles">
+<div><dt>Straight on</dt><dd>Notice the width of the nasal base relative to the bridge, the nearly straight line of the brows and how much width the jaw retains as it comes toward the chin.</dd></div>
+<div><dt>Three-quarter view</dt><dd>The cheekbone projects beyond the plane of the cheek and the jaw turns just below the ear. Tip your head down a little and look up to picture how the expression shifts beneath the brow ridge.</dd></div>
+<div><dt>In profile</dt><dd>Follow the transition from the glabella to the nasal dorsum, then the tip, columella and philtrum. Below that, see how the labiomental groove gives way to the chin and how the chin meets the neck.</dd></div>
+</dl>
 </div>
 
 ## Físico y postura / Build & posture
@@ -111,6 +137,7 @@ theme:
 <li><strong>Torso.</strong> Pectoral mayor a cada lado del esternón, recto abdominal y oblicuos externos. Espalda amplia con dorsales anchos que se estrechan hacia la cintura, y escápulas cuyo relieve cambia al apoyar o extender los brazos.</li>
 <li><strong>Brazos y manos.</strong> Bíceps y tríceps braquiales, braquiorradial cerca del codo y antebrazos que se afinan hacia la muñeca. Palmas, nudillos, falanges y tendones extensores al abrir la mano. Vello de pecho, abdomen y antebrazos a elección.</li>
 <li><strong>Tren inferior.</strong> Puedes visualizar a tu gusto la cresta ilíaca y la relación entre caderas, cintura y torso. Elige contorno de glúteos, cuádriceps, isquiotibiales, rótulas, gastrocnemios, maléolos, talones y arcos del pie. La proporción entre torso, muslos y piernas, la zancada y el balanceo de brazos también quedan en tus manos.</li>
+<li><strong>Cómo se ve al moverse.</strong> Al subir el brazo se redondea el deltoides y cambia el relieve de la escápula. Al doblar el codo, el bíceps se recoge y el braquiorradial marca el inicio del antebrazo. Al caminar, puedes imaginar la longitud de tu paso y cuánto se balancean tus brazos. También puedes elegir cómo se ve el conjunto sentado o al ponerte de pie.</li>
 </ul>
 </div>
 
@@ -120,6 +147,7 @@ theme:
 <li><strong>Torso.</strong> Pectoralis major on either side of the sternum, rectus abdominis and external obliques. A broad back with lats that taper toward the waist, and the changing contour of the shoulder blades as the arms brace or extend.</li>
 <li><strong>Arms and hands.</strong> Biceps and triceps brachii, brachioradialis near the elbow and forearms tapering toward the wrist. Palms, knuckles, phalanges and extensor tendons as you open your hand. Chest, abdominal and forearm hair are your choice.</li>
 <li><strong>Lower body.</strong> Picture the iliac crest and how your hips, waist and torso relate. Choose the contours of your glutes, quadriceps, hamstrings, kneecaps, gastrocnemius, malleoli, heels and foot arches. Torso-to-leg proportions, stride and arm swing are up to you, too.</li>
+<li><strong>What it looks like in motion.</strong> Lift an arm and the deltoid rounds out as the shoulder blade shifts. Bend the elbow and the biceps shortens while the brachioradialis outlines the upper forearm. When you walk, picture how long each step is and how much your arms swing. You can also choose how the whole look comes together when you sit down or stand up.</li>
 </ul>
 </div>
 
@@ -131,6 +159,12 @@ theme:
 <li><strong>Conversación.</strong> Respuestas cortas en una charla casual y lo esencial primero cuando hace falta ser claro. Un tono más suave y más espacio entre ideas al hablar con alguien de confianza.</li>
 <li><strong>Gestos y actitud.</strong> Escuchar hasta el final, levantar la vista antes de responder y dejar que una comisura delate la risa. Presencia tranquila y práctica. Bajo presión, respirar, observar y responder directo. Tu sentido del humor, tus valores y tu forma de tratar a los demás son tuyos.</li>
 </ul>
+<h3>La misma voz en distintas escenas</h3>
+<dl class="mirror-angles">
+<div><dt>En una charla casual</dt><dd>Levantas la vista de lo que estabas haciendo, dejas una pausa corta y contestas con pocas palabras. Cierras la última sílaba con calma.</dd></div>
+<div><dt>Cuando hay algo que resolver</dt><dd>Dices primero para qué estás ahí y luego das el dato que hace falta. Si sube la tensión, te tomas un segundo para observar antes de responder.</dd></div>
+<div><dt>Con alguien de confianza</dt><dd>Bajas un poco la intensidad, das espacio entre ideas y te permites bromear. Si algo te da risa, la media sonrisa puede llegar antes que la respuesta.</dd></div>
+</dl>
 </div>
 
 <div data-i18n-lang="en" lang="en">
@@ -139,6 +173,12 @@ theme:
 <li><strong>Conversation.</strong> A few words in a casual exchange and the essentials first when you need to be clear. A softer tone and more time between thoughts when talking to someone close.</li>
 <li><strong>Gestures and attitude.</strong> Listen to the end, look up before answering and let the corner of your mouth give away the joke. A calm, practical presence. When things get tense, take a breath, observe and respond directly. Your own humor, values and way of treating people are yours to keep.</li>
 </ul>
+<h3>The same voice in different moments</h3>
+<dl class="mirror-angles">
+<div><dt>Making small talk</dt><dd>You glance up from whatever you’re doing, leave a short pause and answer in a few words. The last syllable lands softly.</dd></div>
+<div><dt>Getting something sorted</dt><dd>You lead with what you’re there for, then give the detail that matters. If things get tense, you take a second to read the room before answering.</dd></div>
+<div><dt>With someone you trust</dt><dd>You soften your voice, leave more space between thoughts and let yourself joke around. If something gets you, the half-smile might show up before the comeback does.</dd></div>
+</dl>
 </div>
 
 ## Cómo lo hice / How I made it
