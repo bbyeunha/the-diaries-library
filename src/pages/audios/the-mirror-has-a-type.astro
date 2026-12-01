@@ -1,0 +1,223 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/site';
+import portrait from '../../assets/audios/the-mirror-has-a-type/portrait.jpg';
+import neon from '../../assets/audios/the-mirror-has-a-type/neon.jpg';
+import daylight from '../../assets/audios/the-mirror-has-a-type/daylight.jpg';
+import profile from '../../assets/audios/the-mirror-has-a-type/profile.jpg';
+
+const entry = await getEntry('audios', 'the-mirror-has-a-type');
+if (!entry) throw new Error('Missing the-mirror-has-a-type publication');
+const { Content, headings } = await render(entry);
+const chapters = headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => {
+  const [es, en] = text.split(' / ');
+  return { slug, es, en };
+});
+const pageTitle = 'the mirror has a type. ♡ jason duval look-alike | The Diaries Library';
+const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : entry.data.cover.src;
+---
+
+<BaseLayout title={pageTitle} description={entry.data.description.es} ogImage={ogImage} pageTheme={entry.data.theme}>
+  <article class="mirror-room">
+    <div class="mirror-shell">
+      <a class="mirror-back" href={withBase('/')}>
+        <span aria-hidden="true">←</span>
+        <span data-i18n-lang="es">Volver a la biblioteca</span>
+        <span data-i18n-lang="en">Back to the library</span>
+      </a>
+
+      <header class="mirror-hero">
+        <div class="mirror-hero__copy">
+          <p class="mirror-label">Jason Duval Look-Alike</p>
+          <h1>the mirror<br /><em>has a type.</em></h1>
+          <p class="mirror-deck" data-i18n-lang="es">El parecido completo, desde la caída del flequillo hasta las pausas al hablar. Tú eliges qué detalles hacer tuyos.</p>
+          <p class="mirror-deck" data-i18n-lang="en">The full look, from the way his hair falls to the pauses in his voice. Pick the details you want to make yours.</p>
+          <div class="mirror-hero__actions">
+            <a class="mirror-button" href="#beneficios">
+              <span data-i18n-lang="es">Leer los beneficios</span>
+              <span data-i18n-lang="en">Read the benefits</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            {entry.data.youtubeUrl && (
+              <a class="mirror-video" href={entry.data.youtubeUrl} target="_blank" rel="noopener noreferrer">
+                <span data-i18n-lang="es">Escuchar en YouTube</span>
+                <span data-i18n-lang="en">Listen on YouTube</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+          <p class="mirror-audio">Español + English <span aria-hidden="true">/</span> Instrumental + ASMR</p>
+        </div>
+        <Image src={portrait} alt="Jason Duval mira de lado con la gorra hacia atrás y luz magenta sobre la barba." widths={[420, 700, 900]} sizes="(max-width: 760px) 95vw, 55vw" format="webp" class="mirror-hero__portrait" loading="eager" fetchpriority="high" />
+      </header>
+
+      <section class="mirror-intro" aria-labelledby="mirror-note">
+        <h2 id="mirror-note">
+          <span data-i18n-lang="es">Una nota mía</span>
+          <span data-i18n-lang="en">A little note from me</span>
+        </h2>
+        <div data-i18n-lang="es" lang="es">
+          <p>holiii ♡ alguien me pidió un look-alike de jason duval y me pareció muy buena idea, imagina ser una copia 1:1 de este hombre. y bueno, terminé mencionando hasta la columela y cómo se le cae el pelo sobre la frente JAJAJAJ.</p>
+          <p>les dejo aquí todo lo que incluí. si vinieron solamente por la mirada, los entiendo perfectamente.</p>
+        </div>
+        <div data-i18n-lang="en" lang="en">
+          <p>hiii ♡ someone asked me to make a jason duval look-alike, and i was so down. like, imagine being a 1:1 copy of this man. anyway, i got a little carried away and went right down to his columella and the way his hair falls across his forehead LMAOOO.</p>
+          <p>here’s everything i included. if you’re only here for the eyes, i get it.</p>
+        </div>
+      </section>
+
+      <div class="mirror-strip" aria-label="Retratos de referencia de Jason Duval / Jason Duval reference portraits">
+        <figure>
+          <Image src={profile} alt="Perfil de Jason con gorra y la mano cerca del mentón." widths={[270, 460]} sizes="(max-width: 760px) 32vw, 27vw" format="webp" />
+          <figcaption><span data-i18n-lang="es">De perfil</span><span data-i18n-lang="en">In profile</span></figcaption>
+        </figure>
+        <figure>
+          <Image src={daylight} alt="Jason al sol con los brazos detrás de la cabeza." widths={[300, 600]} sizes="(max-width: 760px) 32vw, 36vw" format="webp" />
+          <figcaption><span data-i18n-lang="es">A plena luz</span><span data-i18n-lang="en">In daylight</span></figcaption>
+        </figure>
+        <figure>
+          <Image src={neon} alt="Primer plano de Jason bajo la luz violeta del billar." widths={[270, 460]} sizes="(max-width: 760px) 32vw, 27vw" format="webp" />
+          <figcaption><span data-i18n-lang="es">Bajo el neón</span><span data-i18n-lang="en">Under neon</span></figcaption>
+        </figure>
+      </div>
+
+      <section class="mirror-reader" id="beneficios" aria-labelledby="mirror-benefits">
+        <div class="mirror-reader__heading">
+          <h2 id="mirror-benefits">
+            <span data-i18n-lang="es">Beneficios completos</span>
+            <span data-i18n-lang="en">Full benefits</span>
+          </h2>
+        </div>
+        <div class="mirror-reader__grid">
+          <nav class="mirror-toc" aria-label="Índice / Contents">
+            <p class="mirror-label"><span data-i18n-lang="es">Índice</span><span data-i18n-lang="en">Contents</span></p>
+            <ul>
+              {chapters.map((chapter) => (
+                <li>
+                  <a href={`#${chapter.slug}`}>
+                    <span data-i18n-lang="es">{chapter.es}</span>
+                    <span data-i18n-lang="en">{chapter.en}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="mirror-benefits"><Content /></div>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .mirror-room {
+    background:
+      radial-gradient(ellipse at 83% 1%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 42rem),
+      var(--bg);
+    padding: clamp(2rem, 5vw, 4.4rem) 0 clamp(4rem, 8vw, 8rem);
+  }
+  .mirror-shell { width: min(90%, 1240px); margin-inline: auto; }
+  .mirror-back { display: inline-flex; align-items: baseline; gap: .6rem; margin-bottom: 1.6rem; }
+  .mirror-hero {
+    color: #fff0e8;
+    display: grid;
+    grid-template-columns: 1fr 1.03fr;
+    min-height: min(39rem, 59vw);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 18% 17%, #3d1b21, #210e15 58%, #13090f);
+    border: 1px solid #743847;
+  }
+  .mirror-hero__copy { position: relative; z-index: 1; align-self: center; padding: clamp(1.75rem, 5vw, 4.5rem); }
+  .mirror-label, .mirror-audio {
+    font-family: system-ui, sans-serif;
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .mirror-hero .mirror-label { color: #f1a7ae; margin: 0 0 1.2rem; }
+  .mirror-hero h1 {
+    font: 500 clamp(3.5rem, 7.5vw, 8rem)/.78 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.065em;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .mirror-hero h1 em { color: #eca1aa; font-weight: 500; }
+  .mirror-hero__portrait {
+    align-self: stretch;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-width: 60%;
+    object-fit: cover;
+    object-position: 57% 29%;
+    mask-image: linear-gradient(90deg, transparent 0%, black 23%);
+  }
+  .mirror-deck { max-width: 26rem; color: #f1ced0; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.6; margin: 1.7rem 0 1.5rem; }
+  .mirror-hero__actions { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; align-items: center; }
+  .mirror-hero .mirror-button {
+    display: inline-flex; align-items: center; gap: 1rem;
+    border: 1px solid #f09ca9; color: #ffe4dc; font-weight: 600;
+    text-decoration: none; padding: .65rem .95rem; background: #3d1827;
+  }
+  .mirror-hero .mirror-video { color: #ffd4d4; }
+  .mirror-hero .mirror-button:hover { background: #69253b; }
+  .mirror-audio { color: #e0a9b0; margin: 1.1rem 0 0; line-height: 1.6; }
+  .mirror-audio span { padding-inline: .25em; }
+  .mirror-intro {
+    display: grid; grid-template-columns: .7fr 1fr; column-gap: clamp(1.5rem, 5vw, 7rem);
+    margin: clamp(2.5rem, 6vw, 5rem) 0 2.4rem; padding: 0 0 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mirror-intro h2, .mirror-reader__heading h2 {
+    margin: 0; font: 500 clamp(2.35rem, 4.7vw, 4.85rem)/.98 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.045em; color: var(--text);
+  }
+  .mirror-intro p { color: var(--muted); line-height: 1.7; margin: 0 0 .7rem; }
+  .mirror-strip { display: grid; grid-template-columns: .9fr 1.25fr .9fr; gap: clamp(.35rem, 1.5vw, 1.15rem); }
+  .mirror-strip figure { margin: 0; min-width: 0; }
+  .mirror-strip img { display: block; width: 100%; height: clamp(7.5rem, 24vw, 19rem); object-fit: cover; object-position: center 34%; border: 1px solid var(--border); }
+  .mirror-strip figcaption { margin-top: .45rem; color: var(--muted); font-style: italic; font-size: clamp(.72rem, 1.35vw, 1rem); }
+  .mirror-reader { margin-top: clamp(3.5rem, 8vw, 7rem); scroll-margin-top: 2rem; }
+  .mirror-reader__heading { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .mirror-reader__grid { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.1fr); gap: clamp(1.7rem, 6vw, 8rem); align-items: start; }
+  .mirror-toc { position: sticky; top: 2rem; border-top: 2px solid var(--accent); padding-top: 1rem; }
+  .mirror-toc .mirror-label { margin: 0 0 .65rem; color: var(--muted); }
+  .mirror-toc ul { margin: 0; padding: 0; list-style: none; }
+  .mirror-toc li + li { border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+  .mirror-toc a { display: block; padding: .52rem 0; }
+  .mirror-benefits { max-width: 74ch; color: var(--text); line-height: 1.75; }
+  .mirror-benefits :global(h2) {
+    font: 500 clamp(1.9rem, 4vw, 3.25rem)/1.04 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.03em; color: var(--text); padding-top: 1.2rem; margin: 2.25rem 0 .8rem;
+    border-top: 1px solid var(--border); scroll-margin-top: 2.5rem;
+  }
+  .mirror-benefits :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .mirror-benefits :global(strong) { color: var(--accent-soft); }
+  .mirror-benefits :global(ul) { padding-inline-start: 1.15rem; margin: .65rem 0; }
+  .mirror-benefits :global(li + li) { margin-top: .65rem; }
+  .mirror-benefits :global(li::marker) { color: var(--accent); }
+  @media (max-width: 760px) {
+    .mirror-shell { width: 92%; }
+    .mirror-hero { display: flex; flex-direction: column-reverse; }
+    .mirror-hero__portrait {
+      position: relative; height: clamp(16rem, 78vw, 29rem); max-width: none;
+      object-position: 53% 25%; mask-image: linear-gradient(180deg, black 80%, transparent 100%);
+    }
+    .mirror-hero__copy { align-self: stretch; margin-top: -1.35rem; padding: 1.75rem 1.4rem 2rem; }
+    .mirror-hero h1 { font-size: clamp(3.65rem, 12vw, 6.1rem); }
+    .mirror-deck { margin-top: 1.25rem; }
+    .mirror-intro, .mirror-reader__grid { grid-template-columns: 1fr; gap: 1.2rem; }
+    .mirror-toc { position: static; }
+    .mirror-toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+    .mirror-toc li + li { border: 0; }
+  }
+</style>
