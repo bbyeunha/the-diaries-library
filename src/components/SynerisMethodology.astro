@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Words from './Words.astro';
+import { artwork, formulas } from '../lib/formulas';
+import '../styles/formulas.css';
+
+const dossier = formulas.find(formula => formula.slug === 'syneris');
+if (!dossier) throw new Error('Missing historical SYNERIS dossier');
+const image = artwork('syneris');
+---
+<div class="syneris-methodology">
+  <div class="folio">
+    <div>
+      <h3>{dossier.name}</h3>
+      <p class="motto">{dossier.subtitle}</p>
+      <p><Words {...dossier.philosophy[0]} /></p>
+      <blockquote><Words es="¿Qué me gusta de él y qué quiero vivir yo?" en="What do I like about him, and what do I want that to feel like for me?" /></blockquote>
+    </div>
+    <figure>
+      <Image src={image} alt={dossier.art.title} widths={[400, 700, 1000]} sizes="(max-width: 680px) 90vw, 480px" format="webp" />
+      <figcaption><a href={'https://www.clevelandart.org/art/' + dossier.art.id}>{dossier.art.title}</a> · Cleveland Museum of Art · CC0</figcaption>
+    </figure>
+  </div>
+  <div class="reading-layout">
+    <nav class="contents" aria-label="SYNERIS">
+      <ol>{dossier.principles.map(principle => <li><a href={'#' + principle.id}><Words {...principle.label} /></a></li>)}</ol>
+    </nav>
+    <div class="manuscript">
+      {dossier.principles.map(principle => (
+        <section class="passage" id={principle.id}>
+          <h3><Words {...principle.label} /></h3>
+          <p><Words {...principle.text} /></p>
+        </section>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .folio { margin-block: 1.6rem 2.5rem; }
+  .folio h3, .passage h3 { font: italic 500 clamp(1.4rem, 3vw, 2.4rem)/1.15 var(--font-display); margin: 0; }
+  .passage { border-top: 1px dotted var(--border); padding-top: 1rem; }
+  .passage p { margin-top: .45rem; }
+</style>

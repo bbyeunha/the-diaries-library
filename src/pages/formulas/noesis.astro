@@ -17,13 +17,14 @@ const [ink, shadow, olive, gold, parchment, paper] = architecture.colors;
 const light = { bg: paper, surface: parchment, text: ink, muted: shadow, accent: olive, accentSoft: olive, border: gold };
 const dark = { bg: ink, surface: shadow, text: paper, muted: parchment, accent: parchment, accentSoft: gold, border: gold };
 ---
-<BaseLayout
+<BaseLayout canonicalPath={formulaUrl('noesis').split('#')[0]}
   title="NOESIS — The Formula Archives | The Diaries Library"
   description={architecture.intro[0].es + ' ' + architecture.intro[0].en}
   pageTheme={{ name: architecture.name, coverLayout: 'spread', light, dark }}
 >
   <article class="shell archive applied-dossier">
     <a class="back-link" href={withBase('/formulas/')}><Words es="← Archivo de fórmulas" en="← The Formula Archives" /></a>
+    <p><Words es="Edición de archivo." en="Archive edition." /> <a href={formulaUrl('noesis')}><Words es="Ver cómo lo hice en los beneficios de NOESIS" en="See how I made it in the NOESIS benefits" /> →</a></p>
     <header class="applied-front">
       <div>
         <p class="classification"><Words {...architecture.category} /></p>

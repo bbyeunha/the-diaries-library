@@ -1666,3 +1666,10 @@ mark.doc-hit--active {
 .site-footer__meta a:hover {
   color: var(--text);
 }
+
+@media (max-width: 48rem), (pointer: coarse) {
+  .masthead button[data-lang-toggle], .masthead button[data-theme-toggle],
+  main button[data-copy-anchor], main button.mirror-anchor-btn, main a.heading-anchor {
+    min-width: 44px; min-height: 44px; justify-content: center;
+  }
+}

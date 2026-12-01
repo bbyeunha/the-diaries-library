@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Words from './Words.astro';
+import { appliedArchitectures, formulaUrl, methodologyRegistry } from '../lib/formulas';
+import manuscript from '../assets/audios/noesis/euler.jpg';
+import '../styles/formulas.css';
+import '../styles/applied-architectures.css';
+
+const architecture = appliedArchitectures.noesis;
+---
+<div class="noesis-methodology-dossier">
+  <header class="applied-front">
+    <div>
+      <p class="classification"><Words {...architecture.category} /></p>
+      <h3>{architecture.name}</h3>
+      <p class="motto">{architecture.subtitle}</p>
+      {architecture.intro.map(paragraph => <p><Words {...paragraph} /></p>)}
+      <a href="#convergence"><Words es="Cómo se unen las metodologías" en="How the methods fit together" /> ↓</a>
+    </div>
+    <figure>
+      <Image src={manuscript} alt="" widths={[360, 640, 900]} sizes="(max-width: 760px) 90vw, 420px" format="webp" />
+      <figcaption><Words es="Leonhard Euler · manuscrito" en="Leonhard Euler · manuscript" /></figcaption>
+    </figure>
+  </header>
+  <section id="convergence" class="convergence" aria-labelledby="convergence-heading">
+    <h3 id="convergence-heading"><Words es="Cómo se unen las metodologías" en="How the methods fit together" /></h3>
+    <ul class="convergence-map">
+      {Object.entries(architecture.parts).map(([slug, description]) => (
+        <li><a href={formulaUrl(slug)}>{methodologyRegistry[slug as keyof typeof architecture.parts].name}</a><p><Words {...description} /></p></li>
+      ))}
+    </ul>
+    <p class="convergence-result">{architecture.name}</p>
+  </section>
+  <div class="reading-layout">
+    <nav class="contents" aria-labelledby="dimension-index">
+      <h3 id="dimension-index"><Words es="Dimensiones de NOESIS" en="Dimensions of NOESIS" /></h3>
+      <ol>{architecture.sections.map(section => <li><a href={'#' + section.id}><Words {...section.title} /></a></li>)}</ol>
+    </nav>
+    <div class="manuscript">
+      {architecture.sections.map(section => (
+        <section class="passage applied-passage" id={section.id}>
+          <h3><Words {...section.title} /></h3>
+          {section.paragraphs.map(paragraph => <p><Words {...paragraph} /></p>)}
+        </section>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  .applied-front h3 { font: 500 clamp(2.4rem, 6vw, 5rem)/1 var(--font-display); margin: .25rem 0; }
+  .convergence h3 { margin: 0; text-align: center; font: 500 clamp(1.4rem, 3vw, 2.1rem)/1.15 var(--font-display); }
+  .applied-passage { scroll-margin-top: 3rem; }
+  .applied-passage h3, .contents h3 { font: 500 1.45rem/1.2 var(--font-display); }
+</style>

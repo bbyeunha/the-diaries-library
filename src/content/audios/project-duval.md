@@ -1,5 +1,5 @@
 ---
-formulaRefs: [{"slug":"syneris","role":"main"}]
+formulaRefs: [{"slug": "syneris", "role": "main", "application": {"es": "Me quedé con lo que me llamó la atención de Jason y después escribí sobre cómo me gustaría que se sintiera el cariño, qué encajaría en mi vida y cómo los dos podríamos elegirnos.", "en": "I kept the things that drew me to Jason, then wrote about what I’d want affection to feel like, what would fit into my life, and how we might choose each other."}}]
 issue: "001"
 series: "SYNERIS"
 code: "PROJECT DUVAL"
@@ -88,18 +88,18 @@ theme:
 
 <div data-lang-block="es" lang="es">
 
-project duval es un audio bilingüe para manifestar una pareja ideal inspirada en jason duval. la fórmula [SYNERIS](/the-diaries-library/formulas/syneris/) combina afirmaciones sobre su apariencia y presencia, tus preferencias románticas, cómo se desarrolla la relación y tu propio autoconcepto. los delitos de gta se quedan en la consola, gracias JAJAJA.
+project duval es un audio bilingüe para manifestar una pareja ideal inspirada en jason duval. [SYNERIS](#methodology) combina afirmaciones sobre su apariencia y presencia, tus preferencias románticas, cómo se desarrolla la relación y tu propio autoconcepto. los delitos de gta se quedan en la consola, gracias JAJAJA.
 
 </div>
 
 <div data-lang-block="en" lang="en">
 
-project duval is a bilingual audio for manifesting your ideal boyfriend, inspired by jason duval. [SYNERIS](/the-diaries-library/formulas/syneris/) covers his looks and presence, what you want in a partner, how the relationship unfolds, and your own self-concept. the gta crimes can stay in the game, thanks.
+project duval is a bilingual audio for manifesting your ideal boyfriend, inspired by jason duval. [SYNERIS](#methodology) covers his looks and presence, what you want in a partner, how the relationship unfolds, and your own self-concept. the gta crimes can stay in the game, thanks.
 
 </div>
 
-<p data-lang-block="es"><a href="/the-diaries-library/formulas/syneris/">Explorar la fórmula SYNERIS →</a></p>
-<p data-lang-block="en"><a href="/the-diaries-library/formulas/syneris/">Explore the SYNERIS formula →</a></p>
+<p data-lang-block="es"><a href="#methodology">Cómo usé SYNERIS aquí →</a></p>
+<p data-lang-block="en"><a href="#methodology">How I used SYNERIS here →</a></p>
 
 ## Resumen de beneficios / Benefits at a glance
 

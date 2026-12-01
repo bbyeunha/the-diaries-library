@@ -1,4 +1,7 @@
 ---
+import { getEntry } from 'astro:content';
+import AudioMethodology from '../../components/AudioMethodology.astro';
+import NoesisMethodology from '../../components/NoesisMethodology.astro';
 import '@fontsource/eb-garamond/latin-400.css';
 import '@fontsource/eb-garamond/latin-500.css';
 import '@fontsource/eb-garamond/latin-400-italic.css';
@@ -7,6 +10,7 @@ import '@fontsource/cinzel/latin-600.css';
 import '../../styles/noesis.css';
 
 import { Image } from 'astro:assets';
+import ManualCopy from '../../components/ManualCopy.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoesisBackdrop from '../../components/NoesisBackdrop.astro';
 import NoesisExhibit, { type ExhibitId } from '../../components/NoesisExhibit.astro';
@@ -70,6 +74,9 @@ const CHAPTER_EXHIBITS: Partial<Record<string, ExhibitId>> = {
   '48': 'forgetting-curve',
   '53': 'lissajous',
 };
+
+const entry = await getEntry('audios', 'noesis');
+if (!entry) throw new Error('Missing NOESIS publication');
 
 const ALL_VOLUMES = [...VOLUMES_1_TO_2, ...VOLUMES_3_TO_5];
 const OPENING_INTERLUDE = DESK_INTERLUDES.find((i) => i.afterVolumeIndex === -1);
@@ -287,7 +294,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
     </header>
 
     <!-- Full-Width Formula & Axiom Desk Strip -->
-    <div class="noesis-formula-strip" aria-label="Fórmulas y axiomas de la mesa de trabajo">
+    <div class="noesis-formula-strip" aria-label="Fórmulas y axiomas de la mesa de trabajo" data-label-es="Fórmulas y axiomas de la mesa de trabajo" data-label-en="Formulas and axioms from my desk">
       <div class="noesis-shell noesis-formula-strip__grid">
         {FORMULA_RIBBON_ITEMS.map((item) => (
           <span class="noesis-formula-chip">
@@ -351,7 +358,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
         </div>
 
         <!-- Companion Archival Dossier Summary -->
-        <aside class="noesis-note-aside" aria-label="Ficha del códice NOESIS">
+        <aside class="noesis-note-aside" aria-label="Ficha del códice NOESIS" data-label-es="Ficha del códice NOESIS" data-label-en="NOESIS codex notes">
           <div>
             <p class="noesis-section-eyebrow">
               <span>EX LIBRIS · 002</span>
@@ -385,7 +392,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
          ================================================================ -->
     <div class="noesis-shell noesis-workspace" id="index-of-knowledge">
       <!-- Sticky Desktop Sidebar Index -->
-      <aside class="noesis-sidebar" aria-label="Index of Knowledge">
+      <aside class="noesis-sidebar" aria-label="Índice de conocimientos" data-label-es="Índice de conocimientos" data-label-en="Index of Knowledge">
         <h2 class="noesis-sidebar__title">
           <span data-i18n-lang="es">Índice del Archivo</span>
           <span data-i18n-lang="en">Index of Knowledge</span>
@@ -461,7 +468,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
         </details>
 
         <!-- Sticky Search + Expand / Collapse Controls -->
-        <div class="noesis-controls" role="region" aria-label="Herramientas de lectura">
+        <div class="noesis-controls" role="region" aria-label="Herramientas de lectura" data-label-es="Herramientas de lectura" data-label-en="Reading tools">
           <div class="noesis-search-wrap">
             <label class="sr-only" for="noesis-search">
               <span data-i18n-lang="es">Buscar beneficios, capítulos o disciplinas</span>
@@ -480,7 +487,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
               type="button"
               id="noesis-search-clear"
               class="noesis-search-clear"
-              aria-label="Limpiar búsqueda"
+              aria-label="Limpiar búsqueda" data-label-es="Limpiar búsqueda" data-label-en="Clear search"
               hidden
             >
               <span aria-hidden="true">×</span>
@@ -563,7 +570,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
                       type="button"
                       class="noesis-anchor-btn"
                       data-copy-anchor={`#${vol.id}`}
-                      aria-label={`Copiar enlace a Volume ${vol.roman}`}
+                      aria-label={`Copiar enlace al volumen ${vol.roman}`} data-label-es={`Copiar enlace al volumen ${vol.roman}`} data-label-en={`Copy link to Volume ${vol.roman}`}
                     >
                       #
                     </button>
@@ -617,7 +624,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
                                 type="button"
                                 class="noesis-anchor-btn"
                                 data-copy-anchor={`#${ch.id}`}
-                                aria-label={`Copiar enlace al capítulo ${ch.number}`}
+                                aria-label={`Copiar enlace al capítulo ${ch.number}`} data-label-es={`Copiar enlace al capítulo ${ch.number}`} data-label-en={`Copy link to chapter ${ch.number}`}
                               >
                                 #
                               </button>
@@ -790,6 +797,8 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
     <!-- ================================================================
          CLOSING PAGE — Classical Colophon
          ================================================================ -->
+    <div class="noesis-shell"><AudioMethodology entry={entry}><NoesisMethodology /></AudioMethodology></div>
+
     <footer class="noesis-shell noesis-colophon">
       <div class="noesis-colophon__ornament" aria-hidden="true">✦ · ✦ · ✦</div>
       <p class="noesis-colophon__quote">made for myself, shared with love.</p>
@@ -934,7 +943,8 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
           try {
             await navigator.clipboard.writeText(url);
           } catch {
-            window.location.hash = hash;
+            document.dispatchEvent(new CustomEvent('tdl:manualcopy', { detail: url }));
+            return;
           }
           const orig = btn.textContent;
           btn.textContent = '✓';
@@ -945,4 +955,5 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
       });
     })();
   </script>
+<ManualCopy />
 </BaseLayout>
