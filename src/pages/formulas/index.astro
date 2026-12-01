@@ -1,44 +1,56 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Words from '../../components/Words.astro';
 import FormulaCredit from '../../components/FormulaCredit.astro';
-import { formulas, formulaUrl, relatedAudios, archiveCopy, artwork, appliedArchitectures, appliedCategory } from '../../lib/formulas';
+import { archiveCopy, archiveMethods, artwork, formulas, formulaUrl } from '../../lib/formulas';
 import { withBase } from '../../lib/site';
 import '../../styles/formulas.css';
-import '../../styles/applied-architectures.css';
-const audios = await getCollection('audios');
+
+const featured = archiveMethods.map(id => {
+  const formula = formulas.find(entry => entry.slug === id);
+  if (!formula) throw new Error('Missing archive entry: ' + id);
+  return formula;
+});
 ---
 <BaseLayout title="The Formula Archives | The Diaries Library" description="Cómo escribo mis audios. Inside my writing process.">
-<article class="shell archive">
-<a class="back-link" href={withBase('/')}><Words es="← Volver a la biblioteca" en="← Back to the library"/></a>
-<header class="archive-intro"><div><h1>The Formula Archives</h1><p class="motto">a closer look into the art of creating.</p></div><p><Words {...archiveCopy.intro}/></p></header>
-<div class="catalog">{formulas.map(f => {
-const count = relatedAudios(f.slug,audios).length;
-return <article class="catalog-entry" style={{'--plate':f.colors[0],'--caption':f.colors[5]}}>
-<a href={formulaUrl(f.slug)} class="catalog-cover"><Image src={artwork(f.slug)} alt="" widths={[360,640,960]} sizes="(max-width: 640px) 90vw, 500px" format="webp"/><h2>{f.name}</h2><i>{f.subtitle}</i></a>
-<p class="classification"><Words {...f.category}/> {f.version && ' · '+f.version}</p>
-<p><Words {...f.philosophy[0]}/></p>
-<a href={formulaUrl(f.slug)}><Words es={'Explorar '+f.short} en={'Explore '+f.short}/> →</a> · {count} audio{count===1?'':'s'}</article>
-})}</div>
-<section class="applied-index">
-  <h2><Words {...appliedCategory} /></h2>
-  {Object.entries(appliedArchitectures).map(([slug, architecture]) => {
-    const audio = audios.find(entry => architecture.audioIds.includes(entry.id));
-    const href = formulaUrl(slug);
-    return (
-      <article class="applied-index-entry">
-        {audio && <a href={href} aria-label={architecture.name}><Image src={audio.data.cover} alt="" widths={[360, 640, 960]} sizes="(max-width: 760px) 92vw, 450px" format="webp" /></a>}
-        <div>
-          <p class="classification"><Words {...architecture.category} /></p>
-          <h3><a href={href}>{architecture.name}</a></h3>
-          <p class="motto">{architecture.subtitle}</p>
-          <p><Words {...architecture.intro[0]} /></p>
-          <a href={href}><Words es={'Explorar ' + architecture.name} en={'Explore ' + architecture.name} /> →</a>
-        </div>
-      </article>
-    );
-  })}
-</section>
-<p class="essay"><Words {...archiveCopy.note[0]}/></p><FormulaCredit/></article></BaseLayout>
+  <article class="shell archive">
+    <a class="back-link" href={withBase('/')}><Words es="← Volver a la biblioteca" en="← Back to the library" /></a>
+    <header class="archive-intro">
+      <div><h1>The Formula Archives</h1><p class="motto">a closer look into the art of creating.</p></div>
+      <p><Words {...archiveCopy.intro} /></p>
+    </header>
+    <div class="catalog">
+      {featured.map(f => (
+        <article class:list={['catalog-entry', { 'catalog-entry--feature': f.slug === 'aurelis' }]} style={{ '--plate': f.colors[0], '--caption': f.colors[5] }}>
+          <a href={formulaUrl(f.slug)} class="catalog-cover">
+            <Image src={artwork(f.slug)} alt="" widths={[360, 640, 960]} sizes="(max-width: 680px) 90vw, 450px" format="webp" />
+            <div><h2>{f.name}</h2><i>{f.subtitle}</i></div>
+          </a>
+          <div class="catalog-entry__copy">
+            <p class="classification"><Words {...f.category} /> {f.version && ' · ' + f.version}</p>
+            <p><Words {...f.philosophy[0]} /></p>
+            <a href={formulaUrl(f.slug)}><Words es={'Explorar ' + f.short} en={'Explore ' + f.short} /> →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <section class="archive-library">
+      <h2><Words es="De las fórmulas a los audios" en="From formulas to audios" /></h2>
+      <p><Words es="cada audio me lleva a fijarme en cosas distintas. en los beneficios te cuento qué ideas usé y qué forma tomaron en esa edición." en="each audio makes me pay attention to different things. in the benefits, i tell you which ideas i used and what they turned into for that edition." /></p>
+      <a href={withBase('/')}><Words es="Explorar la biblioteca" en="Browse the library" /> →</a>
+    </section>
+    <p class="essay"><Words {...archiveCopy.note[0]} /></p>
+    <FormulaCredit />
+  </article>
+</BaseLayout>
+<style>
+  .catalog-entry--feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+  .catalog-entry--feature .catalog-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: 1rem; padding: .75rem; }
+  .catalog-entry--feature img { height: clamp(13rem, 28vw, 22rem); }
+  .catalog-entry__copy { line-height: 1.65; }
+  .archive-library { margin: 3rem 0 2rem; max-width: 66ch; border-bottom: 1px solid var(--border); padding-bottom: 1.4rem; }
+  @media (max-width: 680px) {
+    .catalog-entry--feature, .catalog-entry--feature .catalog-cover { grid-template-columns: 1fr; }
+  }
+</style>

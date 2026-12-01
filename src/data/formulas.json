@@ -42,119 +42,152 @@
       "identity": null,
       "philosophy": [
         {
-          "es": "Cuando escribí «inteligencia» para NOESIS, todavía me quedaba casi todo por decidir. ¿Quería hablar de recordar lo que acababa de leer, de entenderlo o de saber explicárselo a alguien? De esa pregunta salió AURELIS. Me gusta tomar una idea que cabe en una palabra y descubrir cuánto hay dentro.",
-          "en": "When I wrote down “intelligence” for NOESIS, I still had almost everything to decide. Did I mean remembering what I’d just read, understanding it, or finding the words to explain it to someone? That question gave me AURELIS. I like taking an idea small enough to fit into one word and finding out how much it holds."
+          "es": "si escribo «quiero mejorar mi memoria» todavía me queda casi todo por decidir. lo mismo me pasa con «quiero tener más presencia» o «quiero aprender otro idioma». AURELIS empieza ahí, cuando me siento a descubrir qué hay dentro de esa idea.",
+          "en": "when i write “i want a better memory,” i’ve still got most of the decisions ahead of me. same goes for “i want more presence” or “i want to learn another language.” AURELIS starts there, when i sit down to figure out what’s inside the idea."
         }
       ],
       "principles": [
         {
           "id": "getting-specific",
           "label": {
-            "es": "Hiperespecificidad",
-            "en": "Getting specific"
+            "es": "Precisión",
+            "en": "Precision"
           },
           "text": {
-            "es": "Puedo dedicar una página entera a la memoria y seguir hablando de cosas distintas. Recordar un término, reconocerlo durante una lectura y recuperar su significado en una conversación merecen su propio espacio. Con una temática estética haría algo parecido: me detendría en los rasgos que hacen reconocible una apariencia. Así consigo que el detalle quede en las palabras.",
-            "en": "I could spend a whole page on memory and still be talking about different things. Recalling a term, recognizing it on the page and retrieving its meaning mid-conversation each deserve room. I’d approach an aesthetic subject much the same way, lingering on the features that make a look recognizable. That way the words carry the detail."
+            "es": "Si estoy escribiendo sobre una mirada, me fijo en el párpado, la ceja y el gesto. Si escribo sobre trabajar mejor, distingo preparar una reunión, hacer una pregunta y cerrar con el próximo paso. El detalle tiene que ayudarme a reconocer lo que estoy describiendo.",
+            "en": "If I’m writing about a gaze, I look at the lid, the brow and the expression. If I’m writing about working better, I separate preparing for a meeting, asking a question and agreeing on the next step. A detail earns its place when it helps me recognize what I’m describing."
           }
         },
         {
           "id": "looking-at-an-idea-from-several-sides",
           "label": {
-            "es": "Expansión multidimensional",
-            "en": "Looking at an idea from several sides"
+            "es": "Expansión",
+            "en": "Expansion"
           },
           "text": {
-            "es": "Me interesa lo que pasa cuando cambio de perspectiva. Puedo pensar en una habilidad desde la teoría, desde lo que hago con ella o desde cómo se siente usarla frente a otras personas. Según el tema, también entran los sentidos, las emociones y el lugar donde ocurre la experiencia. Elijo las dimensiones que tienen sentido para ese audio.",
-            "en": "I’m interested in what happens when I shift my point of view. I can think about a skill in theory, through what I do with it, or through how it feels to use it in front of other people. Depending on the subject, the senses, emotions and setting might matter too. I choose the dimensions that belong in that particular audio."
+            "es": "Puedo tomar una idea grande y abrirla por partes. Conversar en otro idioma incluye entender una pregunta, encontrar una palabra y salir del paso cuando no me acuerdo de ella. Uso ese mapa para elegir qué vale la pena desarrollar.",
+            "en": "I can open up a big idea piece by piece. Having a conversation in another language involves understanding a question, finding a word and getting around it when the word slips my mind. The map helps me decide what deserves more space."
+          }
+        },
+        {
+          "id": "building-in-blocks",
+          "label": {
+            "es": "Una idea por bloque",
+            "en": "One idea per passage"
+          },
+          "text": {
+            "es": "Antes de escribir decido qué quiero que puedas reconocer al leer cada parte. Para un audio de relaciones separaría pedir cariño, escuchar la respuesta y elegir qué hacer después. Si cambias una preferencia, puedo ajustar ese pasaje sin rehacer toda la historia.",
+            "en": "Before I write, I decide what I want you to recognize in each passage. For a relationship audio I might write about asking for affection, listening to the answer and deciding what to do next. If a preference changes, I can revisit that passage on its own."
           }
         },
         {
           "id": "how-ideas-fit-together",
           "label": {
-            "es": "Integración semántica",
-            "en": "How ideas fit together"
+            "es": "Relaciones semánticas",
+            "en": "How ideas relate"
           },
           "text": {
-            "es": "En NOESIS quise que la memoria tuviera algo que ver con la comprensión. Una palabra que recuerdo me puede ayudar a comunicar una idea, y dos conocimientos que tenía por separado pueden darme una asociación creativa. A esas relaciones les doy tanto espacio como a las capacidades que conectan.",
-            "en": "In NOESIS I wanted memory to have a meaningful relationship with understanding. A word I remember can help me communicate an idea, and two things I learned separately can give me a creative association. I give those relationships as much space as the abilities they connect."
+            "es": "Algunas partes se explican mejor juntas. En un retrato, la caída del flequillo cambia qué tanto veo de la ceja. En una exposición, el ejemplo me ayuda a explicar la idea y también puede mostrar dónde se queda corta.",
+            "en": "Some details make more sense together. In a portrait, the way the fringe falls changes how much of the brow I can see. In a presentation, an example can explain the idea and show where it falls short."
           }
         },
         {
           "id": "putting-it-in-context",
           "label": {
-            "es": "Precisión contextual",
-            "en": "Putting it in context"
+            "es": "Situaciones concretas",
+            "en": "Concrete situations"
           },
           "text": {
-            "es": "Si pienso en lo que sé de un tema, enseguida me pregunto dónde lo usaría. En un examen quizá tenga que justificar una respuesta. En una conversación, encontrar un ejemplo que la otra persona entienda. Al escribir, ese cambio de escenario me ayuda a precisar qué quiero decir con «saber».",
-            "en": "When I think about knowing a subject, my next question is where I’d use it. In an exam I might have to justify an answer. In conversation I might need an example the other person can follow. Changing the setting helps me pin down what I mean by “knowing.”"
+            "es": "Me pregunto cuándo aparecería el detalle. En relaciones, el afecto puede tomar la forma de escuchar una respuesta difícil. En disciplina, lo puedo imaginar al volver a una tarea después de una interrupción.",
+            "en": "I ask when the detail might show up. In a relationship, affection might look like listening to an answer that’s hard to hear. In a piece about discipline, I might picture getting back to a task after an interruption."
           }
         },
         {
           "id": "finding-the-words",
           "label": {
             "es": "Diversidad expresiva",
-            "en": "Finding the words"
+            "en": "Different ways to say it"
           },
           "text": {
-            "es": "A veces una idea se entiende mejor cuando cuento una experiencia. Otras veces prefiero describir una cualidad o explorar lo que significa para alguien reconocerse en ella. Me gusta que el lenguaje tenga algo del proyecto al que pertenece, incluso cuando vuelvo a una temática que ya conozco.",
-            "en": "Sometimes an idea comes across best when I describe an experience. Other times I’d rather describe a quality or explore what it means to see that quality in yourself. I like the language to carry something of the project it belongs to, even when I revisit familiar territory."
+            "es": "Puedo escribir la misma área desde una acción, una pregunta o un gesto. Si vuelvo a un detalle, cada variación me tiene que dar algo que mirar. A veces me sirve cambiar la situación, y otras veces una palabra más precisa hace todo el trabajo.",
+            "en": "I can write about the same area through an action, a question or a gesture. If I come back to a detail, each version should give me something to look at. Sometimes a different situation helps. Sometimes a better word does all the work."
           }
         },
         {
           "id": "identity-and-selfconcept",
           "label": {
             "es": "Identidad y autoconcepto",
-            "en": "Identity and self-concept"
+            "en": "Identity & self-concept"
           },
           "text": {
-            "es": "También me importa la relación que una persona tiene con sus propias capacidades. Puedo escribir sobre expresar una idea y preguntarme, en esa misma escena, si la persona se siente capaz de tomar la palabra. Incluyo esa parte cuando aporta algo al objetivo del proyecto.",
-            "en": "I care about the relationship someone has with their own abilities. I can write about expressing an idea and wonder, in that very same scene, whether the person feels able to speak up. I include that aspect when it adds something to the project."
+            "es": "Me interesa cómo alguien se reconoce en lo que hace. Puedo escribir sobre el carisma que se nota al escuchar una historia entera, recordar un detalle y hacer una pregunta porque de verdad quiero saber más.",
+            "en": "I’m interested in how people recognize themselves in what they do. I might write about the kind of charisma you notice when someone listens to a whole story, remembers a detail and asks a question because they genuinely want to know more."
           }
         },
         {
           "id": "making-room-for-different-imaginations",
           "label": {
-            "es": "Accesibilidad cognitiva",
-            "en": "Making room for different imaginations"
+            "es": "Formas de imaginar",
+            "en": "Different ways to picture it"
           },
           "text": {
-            "es": "A mí me cuesta visualizar. Por eso disfruto tanto los detalles: puedo seguir una descripción por lo que significan las palabras, aunque la imagen mental sea vaga. Al componer dejo espacio tanto para quien imagina una escena con facilidad como para quien piensa mediante conceptos o asociaciones.",
-            "en": "I find it hard to visualize. That’s part of why I enjoy details so much: I can follow a description through the meaning of the words even when the mental picture is hazy. I leave room for people who readily picture a scene and for those who think in concepts or associations."
+            "es": "Hay detalles que puedo ubicar con palabras y otros que prefiero imaginar en movimiento. Dejo espacio para una escena, una sensación o una idea clara, según cómo le nazca aproximarse a cada quien.",
+            "en": "Some details click for me through words. Others make more sense in motion. I leave room for a scene, a feeling or a clear idea, whichever comes most naturally."
           }
         },
         {
           "id": "room-for-personal-preferences",
           "label": {
-            "es": "Compatibilidad y personalización",
-            "en": "Room for personal preferences"
+            "es": "Personalización",
+            "en": "Making it yours"
           },
           "text": {
-            "es": "Un detalle tiene gracia precisamente porque puede importarle mucho a alguien. También puede ser algo que otra persona prefiera conservar tal como está. Al desarrollar un objetivo tengo presentes ambas posibilidades y dejo que cada quien decida qué le interesa de él.",
-            "en": "Part of the appeal of a detail is how much it can matter to someone. It might also be something another person would prefer to keep exactly as it is. I keep both possibilities in mind and leave it to each listener to decide what interests them."
+            "es": "Quiero que cada persona pueda separar lo que le gusta. Puedes imaginar un corte con tu color habitual, una forma de hablar manteniendo tu timbre o una rutina que deje intactas tus otras prioridades.",
+            "en": "I want people to be able to pick a detail on its own. You can picture a haircut in your usual color, a way of speaking in your own voice, or a routine that makes room for the priorities you already have."
           }
         },
         {
           "id": "where-else-i-could-take-it",
           "label": {
-            "es": "Flexibilidad temática",
-            "en": "Where else I could take it"
+            "es": "Composición modular",
+            "en": "Composing in modules"
           },
           "text": {
-            "es": "Podría explorar así una habilidad artística, la comunicación o una preferencia estética. También me interesa como forma de escribir sobre aprendizaje, autoconcepto y desarrollo personal. Son posibles temas de composición; lo que los une es mi curiosidad por los detalles.",
-            "en": "I could approach an artistic skill, communication or an aesthetic preference this way. I’m also interested in writing about learning, self-concept and personal development through this lens. These are subjects I might compose around; what ties them together is my curiosity about detail."
+            "es": "Armo la pieza por partes que tienen una función: el mapa de un objetivo, sus escenas, un refuerzo o una explicación breve. Puedo mover una escena sin cambiar qué otras cosas decidí cubrir. Cada audio elige las partes que necesita.",
+            "en": "I build the piece from parts with a purpose: a map of the objective, a few scenes, a reinforcement or a short explanation. I can move a scene without changing the rest of what I decided to cover. Each audio gets the parts it needs."
           }
         },
         {
           "id": "putting-it-to-work-in-noesis",
           "label": {
-            "es": "Cómo lo llevé a NOESIS",
-            "en": "Putting it to work in NOESIS"
+            "es": "Mi primer ejemplo en NOESIS",
+            "en": "My first example in NOESIS"
           },
           "text": {
-            "es": "Publiqué AURELIS 3.3 por primera vez en NOESIS. Dediqué cinco volúmenes y 54 capítulos a las relaciones entre razonamiento, memoria, lenguaje, creatividad, cultura general y polimatía. Incorporé CONTINUUM II para explorar la continuidad de esos intereses y Semantic Knowledge Integration para dar espacio a los conocimientos concretos.",
-            "en": "I first published AURELIS 3.3 in NOESIS. Across five volumes and 54 chapters, I explored the relationships between reasoning, memory, language, creativity, general knowledge and polymathy. I brought in CONTINUUM II to explore how those interests might carry through everyday life, and Semantic Knowledge Integration to make room for specific subject matter."
+            "es": "En NOESIS usé el mapa para escribir sobre memoria, razonamiento y expresión como capacidades distintas. En un retrato puedo aplicar el mismo procedimiento al rostro, la postura y la voz. La selección de detalles depende de la pieza.",
+            "en": "In NOESIS I used the map to write about memory, reasoning and expression as distinct abilities. In a portrait I can use the same process for the face, posture and voice. Which details I pick depends on the piece."
+          }
+        },
+        {
+          "id": "recursia",
+          "label": {
+            "es": "RECURSIA · Recursive Affirmation Architecture",
+            "en": "RECURSIA · Recursive Affirmation Architecture"
+          },
+          "text": {
+            "es": "Técnica provisional dentro de AURELIS. Elijo un motivo y lo traigo de vuelta en momentos distintos de la pieza. Por ejemplo, retomar el hilo puede aparecer al recuperar una lectura y luego al volver a una conversación. Sigo la misma idea y cambio la forma de encontrarla.",
+            "en": "A provisional technique within AURELIS. I pick a theme and bring it back in different parts of the piece. Finding your place again might show up first in a book and later in a conversation. The theme stays put while the way I get to it changes."
+          }
+        },
+        {
+          "id": "eni",
+          "label": {
+            "es": "ENI · Experiential Narrative Integration",
+            "en": "ENI · Experiential Narrative Integration"
+          },
+          "text": {
+            "es": "Técnica provisional dentro de AURELIS. Coloco el detalle en una situación reconocible con una acción, decisión o respuesta. Por ejemplo, alguien me pregunta algo mientras estoy ocupada, levanto la vista y contesto con una frase concreta. Una sola escena puede cumplir esta función.",
+            "en": "A provisional technique within AURELIS. I put the detail in a recognizable situation with an action, decision or reply. Someone asks me a question while I’m busy, so I look up and give them one clear sentence. A single scene can do that job."
           }
         }
       ],
@@ -312,8 +345,8 @@
       "identity": null,
       "philosophy": [
         {
-          "es": "Me interesa ese momento en que vuelvo a una idea que creía haber dejado en la página de un libro. A lo mejor aparece en una conversación o encuentro otra cosa con la que relacionarla. A esa continuidad le hice un sitio dentro de mis audios con CONTINUUM.",
-          "en": "I’m interested in the moment when an idea I thought I’d left on the page of a book comes back to me. Maybe it turns up in conversation, or I find something else to connect it to. I made room for that sense of continuity in my audios with CONTINUUM."
+          "es": "me gusta cuando vuelvo a una idea después de una pausa y encuentro por dónde seguir. me pasa con un tema que estudio, con una rutina que ajusto y con cosas que aprendo al trabajar. a ese regreso, y a lo que puedo conservar mientras avanzo, le hice un espacio con CONTINUUM.",
+          "en": "i love coming back to an idea after a break and knowing where to pick it up. it happens with things i study, routines i adjust, and things i learn at work. CONTINUUM makes room for that return and for what i want to keep along the way."
         }
       ],
       "principles": [
@@ -329,14 +362,25 @@
           }
         },
         {
+          "id": "a-thread-to-pick-up",
+          "label": {
+            "es": "Al día siguiente",
+            "en": "Picking up the thread"
+          },
+          "text": {
+            "es": "Piensa en preparar una entrevista. Al principio del guion anotas una pregunta. La víspera la ensayas en voz alta. Al salir de la entrevista te acuerdas de qué respuesta te sirvió. Con RECURSIA podría recuperar la misma pregunta en varias escenas. Aquí me interesa qué te llevas de una a la siguiente.",
+            "en": "Say you’re getting ready for an interview. Early in the script you jot down a question. The night before, you say it out loud. On the way home you remember which answer helped. With RECURSIA I might revisit that question in different scenes. Here I’m following what you carry from one moment into the next."
+          }
+        },
+        {
           "id": "recognizing-it-in-a-moment",
           "label": {
             "es": "Expresión concreta",
             "en": "Recognizing it in a moment"
           },
           "text": {
-            "es": "En un proyecto intelectual puedo pensar en entender un concepto durante una lectura, recordar un dato o participar en una conversación. Me fijo en qué estaría haciendo la persona en ese momento. Eso me acerca a la experiencia que quiero representar.",
-            "en": "In an intellectual project I might think about understanding a concept while reading, remembering a fact or joining a conversation. I pay attention to what the person would actually be doing in that moment. It brings me closer to the experience I want to represent."
+            "es": "Puedo imaginar aplicar una capacidad en una conversación o reconocerla cuando retomo un boceto. Escribo qué vuelve, qué se conserva y qué hago con eso al encontrarme en una situación nueva.",
+            "en": "I might picture using an ability in conversation or recognizing it as I pick up a sketch. I write down what comes back, what stays with me and what I can do with it in a new situation."
           }
         },
         {
@@ -346,8 +390,8 @@
             "en": "Building on what I already know"
           },
           "text": {
-            "es": "Me gusta cuando un conocimiento anterior me da por dónde empezar con uno nuevo. Puedo volver a una explicación y encontrarle sentido gracias a algo que aprendí después. En NOESIS quise recoger ese placer de seguir aprendiendo y de revisar lo que ya creía saber.",
-            "en": "I love it when something I already know gives me a way into a new subject. I can revisit an explanation and finally make sense of it because of something I learned later. In NOESIS I wanted to capture the pleasure of continuing to learn and revisiting what I thought I knew."
+            "es": "Una rutina anterior puede darme un punto de partida para volver después de una semana difícil. Lo mismo pasa con una palabra que reconozco primero al leer y después me atrevo a usar al hablar.",
+            "en": "An old routine can give me somewhere to start after a difficult week. The same thing happens with a word I recognize first in a book and later feel ready to use out loud."
           }
         },
         {
@@ -357,8 +401,8 @@
             "en": "Where it shows up in my day"
           },
           "text": {
-            "es": "Me pregunto qué lugar tendría el objetivo en una actividad habitual. Para NOESIS elegí situaciones en las que alguien lee, conversa o intenta entender algo por curiosidad. En otro audio elegiría otras escenas según el tema y la vida que estoy imaginando.",
-            "en": "I ask where the objective might belong in an ordinary activity. For NOESIS I chose situations where someone reads, talks or tries to understand something out of curiosity. For another audio I’d choose different scenes to suit its subject and the life I’m imagining."
+            "es": "A veces la continuidad es llevar a una reunión lo que ensayé en voz alta. Otras veces es conservar una forma de escuchar cuando la conversación se pone más difícil. Elijo actividades que dejan ver cómo algo pasa de un contexto a otro.",
+            "en": "Sometimes continuity means taking something I rehearsed out loud into a meeting. Sometimes it means keeping the way I listen when a conversation gets harder. I pick activities that show how something carries over from one context to another."
           }
         },
         {
@@ -412,8 +456,8 @@
             "en": "Working alongside another architecture"
           },
           "text": {
-            "es": "Incorporo CONTINUUM dentro de una arquitectura principal cuando la continuidad aporta algo al tema. Así puedo dedicarle atención dentro del propio audio. En NOESIS, AURELIS me dio la amplitud temática y CONTINUUM un lugar para volver sobre las ideas en otros contextos.",
-            "en": "I bring CONTINUUM into a main architecture when continuity adds something to the subject. That gives me room to explore it within the audio itself. In NOESIS, AURELIS gave me breadth, and CONTINUUM gave me a place to revisit ideas in other contexts."
+            "es": "CONTINUUM me ayuda a escribir cómo una idea se conserva, se retoma o se desarrolla con el tiempo. Con RECURSIA puedo hacerla reaparecer en varios lugares del guion. Con ENI puedo ponerla en una escena concreta. Puedo combinar las tres si el audio lo pide.",
+            "en": "CONTINUUM helps me write about keeping, returning to or building on an idea over time. RECURSIA can bring it back in different parts of the script. ENI can put it in a specific scene. I can use all three together when the audio calls for it."
           }
         },
         {
@@ -459,8 +503,8 @@
       "identity": null,
       "philosophy": [
         {
-          "es": "Mientras escribía NOESIS me dieron ganas de detenerme en lo que alguien podría querer aprender. ¿Qué idea de física le habría llamado la atención? ¿Sobre qué pregunta de filosofía querría seguir leyendo? Con Semantic Knowledge Integration empecé a darle un lugar al contenido de esa curiosidad.",
-          "en": "While writing NOESIS I found myself wondering what someone might actually want to learn. Which idea in physics had caught their eye? Which philosophical question would they keep reading about? With Semantic Knowledge Integration I started making room for the substance of that curiosity."
+          "es": "a veces quiero escribir sobre las ganas de aprender y también meter un tema que me da curiosidad de verdad. con SKI le hago espacio a ese contenido, ya sea una palabra en otro idioma, una relación entre conceptos o una explicación breve sobre algo que encontré leyendo.",
+          "en": "sometimes i want to write about loving to learn and also include something i’m genuinely curious about. SKI makes room for that material, whether it’s a word in another language, a link between concepts or a short explanation of something i came across while reading."
         }
       ],
       "principles": [
@@ -476,14 +520,25 @@
           }
         },
         {
+          "id": "reading-notes",
+          "label": {
+            "es": "En mi cuaderno",
+            "en": "In my notebook"
+          },
+          "text": {
+            "es": "Cuando preparo una microlección compruebo el dato en una fuente de la disciplina. En historia separo la fecha de una carta de la del suceso que relata. En ciencias distingo evaporación y ebullición. Para finanzas puedo escribir un ejemplo de ingreso y beneficio con una venta y su coste. En idiomas, una frase con una palabra que cambia de sentido según el contexto. En el trabajo, una nota de reunión donde se distingue la propuesta del acuerdo.",
+            "en": "When I write a tiny lesson, I check the detail against a source in that field. In history I distinguish the date on a letter from the date of the event it describes. In science I might compare evaporation and boiling. For finance I can use a sale and its cost to illustrate revenue and profit. For languages, a sentence where context changes the meaning of a word. At work, meeting notes that distinguish a proposal from a decision."
+          }
+        },
+        {
           "id": "finding-a-foothold-in-a-subject",
           "label": {
             "es": "Alfabetización conceptual",
             "en": "Finding a foothold in a subject"
           },
           "text": {
-            "es": "Al acercarme a una disciplina busco algunas ideas que me permitan seguir leyendo. En matemáticas pienso en relaciones cuantitativas y estructuras abstractas; en biología, en la vida y la genética. En filosofía me atraen las preguntas sobre qué puedo conocer, qué considero real y cómo decido lo que es justo.",
-            "en": "When I approach a discipline, I look for ideas that give me enough footing to keep reading. In mathematics I think of quantitative relationships and abstract structures; in biology, life and genetics. In philosophy I’m drawn to questions about what I can know, what I consider real and how I decide what’s fair."
+            "es": "Una unidad puede explicar el interés compuesto, una diferencia entre tiempos verbales o la relación entre fuerza y aceleración. En historia puedo distinguir un documento de época de una interpretación posterior. Elijo un concepto acotado y reviso de dónde sale antes de escribirlo.",
+            "en": "A short unit might explain compound interest, a difference between verb tenses, or the relationship between force and acceleration. In history, I might distinguish a document from the period from a later interpretation. I pick a manageable concept and check its source before writing it."
           }
         },
         {
@@ -526,8 +581,8 @@
             "en": "What I might do with an idea"
           },
           "text": {
-            "es": "Una definición empieza a importarme de otra manera cuando intento explicársela a alguien. Quizá la necesite para seguir una lectura o para entender por qué dos personas parecen estar en desacuerdo. Al elegir conceptos pienso también en esas ocasiones en que podría querer usarlos.",
-            "en": "A definition starts to matter differently when I try to explain it to someone. I might need it to follow a reading or understand why two people seem to disagree. When I choose concepts I also think about the occasions when I might want to use them."
+            "es": "Pienso dónde querría usar la información: distinguir un término de otro en una conversación, seguir una lectura o comprobar una relación con un ejemplo. Me gusta que cada explicación tenga sentido si alguien la lee por separado.",
+            "en": "I think about where I’d use the information: to tell two terms apart in conversation, follow a reading or check a relationship against an example. I like each explanation to make sense when someone reads it on its own."
           }
         },
         {

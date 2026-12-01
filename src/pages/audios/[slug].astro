@@ -1,6 +1,9 @@
 ---
+import AudioMethodology from '../../components/AudioMethodology.astro';
+import SynerisMethodology from '../../components/SynerisMethodology.astro';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
+import ManualCopy from '../../components/ManualCopy.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../../lib/site';
 import { UI } from '../../lib/i18n';
@@ -8,7 +11,7 @@ import { UI } from '../../lib/i18n';
 export async function getStaticPaths() {
   const audios = await getCollection('audios');
   return audios
-    .filter((entry) => entry.id !== 'noesis')
+    .filter((entry) => !['noesis', 'the-mirror-has-a-type'].includes(entry.id))
     .map((entry) => ({
       params: { slug: entry.id },
       props: { entry },
@@ -136,7 +139,7 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
       </section>
 
       <!-- Uncluttered Reader Bar: Easy Search + Discreet "Aa" Typography & Reading Panel -->
-      <section class="reader-bar-wrap" aria-label="Herramientas de lectura">
+      <section class="reader-bar-wrap" aria-label="Herramientas de lectura" data-label-es="Herramientas de lectura" data-label-en="Reading tools">
         <div class="reader-bar">
           <div class="reader-search">
             <svg
@@ -173,7 +176,7 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
                 type="button"
                 class="reader-btn"
                 id="doc-search-prev"
-                aria-label="Coincidencia anterior"
+                aria-label="Coincidencia anterior" data-label-es="Coincidencia anterior" data-label-en="Previous match"
                 disabled
               >
                 <span aria-hidden="true">↑</span>
@@ -182,7 +185,7 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
                 type="button"
                 class="reader-btn"
                 id="doc-search-next"
-                aria-label="Siguiente coincidencia"
+                aria-label="Siguiente coincidencia" data-label-es="Siguiente coincidencia" data-label-en="Next match"
                 disabled
               >
                 <span aria-hidden="true">↓</span>
@@ -196,14 +199,14 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
             id="aa-trigger"
             aria-expanded="false"
             aria-controls="aa-panel"
-            aria-label="Aa — Ajustes de lectura"
+            aria-label="Aa — Ajustes de lectura" data-label-es="Aa — Ajustes de lectura" data-label-en="Reading settings"
           >
             <span aria-hidden="true">Aa</span>
           </button>
         </div>
 
         <div class="aa-panel" id="aa-panel" hidden>
-          <div class="aa-group" role="group" aria-label="Tamaño de letra">
+          <div class="aa-group" role="group" aria-label="Tamaño de letra" data-label-es="Tamaño de letra" data-label-en="Text size">
             <span class="aa-group__label">
               <span data-i18n-lang="es">{UI.es.fontSizeTitle}</span>
               <span data-i18n-lang="en">{UI.en.fontSizeTitle}</span>
@@ -213,7 +216,7 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
                 type="button"
                 class="reader-btn"
                 id="font-dec"
-                aria-label="A- Reducir tamaño de letra"
+                aria-label="A- Reducir tamaño de letra" data-label-es="A- Reducir tamaño de letra" data-label-en="Decrease text size"
               >
                 <span aria-hidden="true">A−</span>
               </button>
@@ -230,14 +233,14 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
                 type="button"
                 class="reader-btn"
                 id="font-inc"
-                aria-label="A+ Aumentar tamaño de letra"
+                aria-label="A+ Aumentar tamaño de letra" data-label-es="A+ Aumentar tamaño de letra" data-label-en="Increase text size"
               >
                 <span aria-hidden="true">A+</span>
               </button>
             </div>
           </div>
 
-          <div class="aa-group" role="group" aria-label="Idioma del documento">
+          <div class="aa-group" role="group" aria-label="Idioma del documento" data-label-es="Idioma del documento" data-label-en="Document language">
             <span class="aa-group__label">
               <span data-i18n-lang="es">{UI.es.readingLangTitle}</span>
               <span data-i18n-lang="en">{UI.en.readingLangTitle}</span>
@@ -289,7 +292,7 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
               <span data-i18n-lang="en">{UI.en.tocToggle} ({tocHeadings.length})</span>
             </span>
           </summary>
-          <nav class="toc-mobile__body" aria-label="Índice de capítulos">
+          <nav class="toc-mobile__body" aria-label="Índice de capítulos" data-label-es="Índice de capítulos" data-label-en="Chapter index">
             <ul class="toc-list">
               {tocHeadings.map((h) => (
                 <li class={h.depth === 3 ? 'toc-list__item--sub' : undefined}>
@@ -304,7 +307,7 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
       )}
 
       {tocHeadings.length > 0 && (
-        <aside class="toc-desktop" aria-label="Índice de capítulos">
+        <aside class="toc-desktop" aria-label="Índice de capítulos" data-label-es="Índice de capítulos" data-label-en="Chapter index">
           <p class="toc-desktop__title">
             <span data-i18n-lang="es">{UI.es.tocTitle}</span>
             <span data-i18n-lang="en">{UI.en.tocTitle}</span>
@@ -365,6 +368,9 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
         </div>
       </div>
     </div>
+    <AudioMethodology entry={entry}>
+      {entry.id === 'project-duval' && <SynerisMethodology />}
+    </AudioMethodology>
   </article>
 
   <script is:inline>
@@ -532,7 +538,9 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
         const anchor = document.createElement('a');
         anchor.className = 'heading-anchor';
         anchor.href = `#${id}`;
-        anchor.setAttribute('aria-label', `Copiar enlace a ${labelText}`);
+        anchor.dataset.labelEs = `Copiar enlace a ${labelText.split(' / ')[0]}`;
+        anchor.dataset.labelEn = `Copy link to ${labelText.split(' / ')[1] || labelText}`;
+        anchor.setAttribute('aria-label', document.documentElement.lang === 'en' ? anchor.dataset.labelEn : anchor.dataset.labelEs);
 
         const hashSpan = document.createElement('span');
         hashSpan.setAttribute('aria-hidden', 'true');
@@ -549,7 +557,10 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
           const url = `${window.location.origin}${window.location.pathname}#${id}`;
           history.replaceState(null, '', `#${id}`);
           heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          await copyTextSafe(url);
+          if (!await copyTextSafe(url)) {
+            document.dispatchEvent(new CustomEvent('tdl:manualcopy', { detail: url }));
+            return;
+          }
           const lang = document.documentElement.getAttribute('data-lang') || 'es';
           toast.textContent = lang === 'en' ? 'Copied' : 'Copiado';
           toast.hidden = false;
@@ -706,4 +717,5 @@ const coverSizes = `(max-width: 831px) calc(100vw - 2.5rem), ${framedCover ? 900
       nextBtn?.addEventListener('click', () => focusMark(activeIdx + 1, true));
     })();
   </script>
+<ManualCopy />
 </BaseLayout>

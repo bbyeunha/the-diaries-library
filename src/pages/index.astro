@@ -19,13 +19,6 @@ for (const entry of allAudios) {
 const categories = Array.from(categoriesMap.values());
 
 function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
-  const plainBody = (entry.body || '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-    .replace(/[#*_`|>\-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
   return [
     entry.data.issue,
     entry.data.series,
@@ -38,7 +31,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
     entry.data.description.es,
     entry.data.description.en,
     entry.data.keywords.join(' '),
-    plainBody,
+
   ]
     .join(' ')
     .toLowerCase()
@@ -69,7 +62,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
     </div>
   </section>
 
-  <section class="index-ledger" aria-label="Índice y búsqueda">
+  <section class="index-ledger" aria-label="Índice y búsqueda" data-label-es="Índice y búsqueda" data-label-en="Index and search">
     <div class="shell index-ledger__inner">
       <div class="index-ledger__left">
         <p class="index-count" id="archive-count" aria-live="polite">
@@ -77,7 +70,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
           <span data-i18n-lang="en" data-count-en>{UI.en.entriesCount(allAudios.length)}</span>
         </p>
 
-        <div class="category-tabs" role="group" aria-label="Categorías / Categories">
+        <div class="category-tabs" role="group" aria-label="Categorías" data-label-es="Categorías" data-label-en="Categories">
           <button
             type="button"
             class="category-tab"
@@ -134,7 +127,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
           type="button"
           id="library-search-clear"
           class="index-search__clear"
-          aria-label="Limpiar búsqueda"
+          aria-label="Limpiar búsqueda" data-label-es="Limpiar búsqueda" data-label-en="Clear search"
           hidden
         >
           <span aria-hidden="true">×</span>
@@ -149,7 +142,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
       <span data-i18n-lang="en">{UI.en.archiveHeading}</span>
     </h2>
 
-    <ol class="publications__list" id="archive-list">
+    <ol class="publications__list" id="archive-list" data-index-url={withBase('/benefit-search.json')}>
       {allAudios.map((entry, index) => {
         const primary = entry.data.formulaRefs.find(ref => ref.role === 'main');
         const internalHref = withBase(`/audios/${entry.id}`);
@@ -163,6 +156,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
             data-entry
             data-category={entry.data.category.slug}
             data-search={searchCorpus}
+            data-entry-id={entry.id}
           >
             <article class="pub-spread">
               <a class="pub-spread__photo" href={internalHref}>
@@ -219,6 +213,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
                   <span data-i18n-lang="en">{entry.data.description.en}</span>
                 </p>
 
+                <p class="search-excerpt" hidden></p>
                 <div class="pub-spread__links">
                   <a class="editorial-action" href={internalHref}>
                     <span data-i18n-lang="es">{UI.es.readBenefits}</span>
@@ -265,6 +260,19 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
       if (!searchInput || entries.length === 0) return;
 
       let activeCategory = 'all';
+      const list = document.getElementById('archive-list');
+      let index;
+      let pending;
+      function loadIndex() {
+        if (index || pending) return;
+        pending = fetch(list.dataset.indexUrl).then(response => {
+          if (!response.ok) throw Error('Search index unavailable');
+          return response.json();
+        }).then(data => { index = data; updateArchive(); })
+          .catch(() => {}).finally(() => { pending = undefined; });
+      }
+      searchInput.addEventListener('focus', loadIndex);
+      window.addEventListener('tdl:langchange', updateArchive);
 
       function normalize(str) {
         return (str || '')
@@ -280,19 +288,33 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
 
       function updateArchive() {
         const query = normalize(searchInput.value);
+        if (query) loadIndex();
         if (clearBtn) clearBtn.hidden = query.length === 0;
 
-        let visible = 0;
-        entries.forEach((item) => {
-          const cat = item.getAttribute('data-category') || '';
-          const corpus = item.getAttribute('data-search') || '';
-          const matchesCategory = activeCategory === 'all' || cat === activeCategory;
-          const matchesQuery = !query || corpus.includes(query);
-          const show = matchesCategory && matchesQuery;
-          item.hidden = !show;
-          if (show) visible += 1;
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+        const ranked = entries.map(item => {
+          const primary = query && item.dataset.search.includes(query);
+          const excerpt = item.querySelector('.search-excerpt');
+          let rank = primary || !query ? 0 : 2;
+          excerpt.hidden = true;
+          excerpt.textContent = '';
+          if (rank === 2) {
+            const passage = index?.[item.dataset.entryId]?.[lang]?.find(line => normalize(line).includes(query));
+            if (passage) {
+              rank = 1;
+              const hit = normalize(passage).indexOf(query);
+              const start = Math.max(0, hit - 42);
+              const end = Math.min(passage.length, hit + query.length + 64);
+              excerpt.textContent = (start ? '…' : '') + passage.slice(start,end) + (end < passage.length ? '…' : '');
+              excerpt.hidden = false;
+            }
+          }
+          item.hidden = rank === 2 || (activeCategory !== 'all' && item.dataset.category !== activeCategory);
+          return {item, rank};
         });
-
+        ranked.sort((a,b) => a.rank - b.rank);
+        for (const {item} of ranked) list.append(item);
+        const visible = ranked.filter(({item}) => !item.hidden).length;
         if (emptyMsg) emptyMsg.hidden = visible > 0;
         if (countEs) {
           countEs.textContent =

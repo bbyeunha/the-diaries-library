@@ -1,0 +1,23 @@
+<dialog id="manual-copy" aria-labelledby="manual-copy-label">
+  <form method="dialog">
+    <label for="manual-copy-value" id="manual-copy-label"><span data-i18n-lang="es">Copia este enlace</span><span data-i18n-lang="en">Copy this link</span></label>
+    <input id="manual-copy-value" type="text" readonly />
+    <button><span data-i18n-lang="es">Cerrar</span><span data-i18n-lang="en">Close</span></button>
+  </form>
+</dialog>
+<script is:inline>
+  document.addEventListener('tdl:manualcopy', event => {
+    const dialog = document.getElementById('manual-copy');
+    const field = document.getElementById('manual-copy-value');
+    field.value = event.detail;
+    dialog.showModal();
+    field.focus();
+    field.select();
+  });
+</script>
+<style>
+  dialog { max-width: min(28rem, 90vw); color:var(--text); background:var(--surface); border:1px solid var(--border); }
+  form { display:grid; gap:1rem; }
+  input { width:100%; min-width:0; font:inherit; }
+  button { justify-self:end; font:inherit; }
+</style>

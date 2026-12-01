@@ -1,0 +1,2447 @@
+---
+import '@fontsource/caveat/latin-400.css';
+import '@fontsource/caveat/latin-600.css';
+
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import AudioMethodology from '../../components/AudioMethodology.astro';
+import { formulaUrl, methodologyRegistry } from '../../lib/formulas';
+import ManualCopy from '../../components/ManualCopy.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MirrorBackdrop from '../../components/MirrorBackdrop.astro';
+import { withBase } from '../../lib/site';
+import { UI } from '../../lib/i18n';
+
+import portrait from '../../assets/audios/the-mirror-has-a-type/portrait.jpg';
+import redroomDesk from '../../assets/audios/the-mirror-has-a-type/redroom-desk.jpg';
+import viewfinderNight from '../../assets/audios/the-mirror-has-a-type/viewfinder-night.jpg';
+
+import deckNight from '../../assets/audios/the-mirror-has-a-type/deck-night.jpg';
+import saluteClose from '../../assets/audios/the-mirror-has-a-type/salute-close.jpg';
+import dockCap from '../../assets/audios/the-mirror-has-a-type/dock-cap.jpg';
+import daylight from '../../assets/audios/the-mirror-has-a-type/daylight.jpg';
+
+import profile from '../../assets/audios/the-mirror-has-a-type/profile.jpg';
+import suitSmoke from '../../assets/audios/the-mirror-has-a-type/suit-smoke.jpg';
+import leatherNight from '../../assets/audios/the-mirror-has-a-type/leather-night.jpg';
+
+const entry = await getEntry('audios', 'the-mirror-has-a-type');
+if (!entry) throw new Error('Missing the-mirror-has-a-type publication');
+const { Content, headings } = await render(entry);
+
+const chapters = headings.filter(({ depth }) => depth === 2).map(({ slug, text }, idx) => {
+  const [es, en] = text.split(' / ');
+  return {
+    slug,
+    num: String(idx + 1).padStart(2, '0'),
+    es: es?.trim() || text,
+    en: (en ?? es)?.trim() || text,
+  };
+});
+
+const youtubeUrl = entry.data.youtubeUrl || 'https://www.youtube.com/watch?v=tsKzoTsVPD0';
+
+const formulaLinks = entry.data.formulaRefs.map(ref => ({
+  name: [methodologyRegistry[ref.slug].name, ref.version].filter(Boolean).join(' '),
+  href: formulaUrl(ref.slug),
+  roleEs: { main: 'Composición', technique: 'Técnica', reinforcement: 'Continuidad' }[ref.role],
+  roleEn: { main: 'Composition', technique: 'Technique', reinforcement: 'Continuity' }[ref.role],
+}));
+
+const marqueeItems = [
+  'THE MIRROR HAS A TYPE. ♡',
+  'JASON DUVAL 1:1',
+  'BLUE-GREEN IRISES',
+  'SUNLIT BROWN HAIR',
+  'DEFINED JAWLINE',
+  'BROAD SHOULDERS',
+  'LOW WARM VOICE',
+  'THE DIARIES LIBRARY',
+];
+
+const polaroidWall = [
+  {
+    image: deckNight,
+    alt: 'Jason Duval de noche junto al agua.',
+    handEs: 'lado b',
+    handEn: 'side b',
+    chapter: chapters[3],
+    tilt: '-2.4deg',
+    tape: 'crimson',
+    pos: '50% 18%',
+  },
+  {
+    image: saluteClose,
+    alt: 'Primer plano de Jason Duval.',
+    handEs: 'mi favorita, obvio',
+    handEn: 'my favorite, obviously',
+    chapter: chapters[2],
+    tilt: '2deg',
+    tape: 'masking',
+    pos: '50% 24%',
+  },
+  {
+    image: dockCap,
+    alt: 'Jason Duval mirando sobre el hombro al sol.',
+    handEs: 'otra para la colección',
+    handEn: 'one for the collection',
+    chapter: chapters[1],
+    tilt: '-1.7deg',
+    tape: 'corners',
+    pos: '50% 18%',
+  },
+  {
+    image: daylight,
+    alt: 'Jason Duval bajo el sol de Leonida.',
+    handEs: 'leonida, agosto',
+    handEn: 'leonida, august',
+    chapter: chapters[3],
+    tilt: '2.2deg',
+    tape: 'crimson',
+    pos: '50% 22%',
+  },
+];
+
+const blueprintCards = [
+  {
+    chapter: chapters[0],
+    code: '01',
+    icon: 'sliders',
+    titleEs: 'Elige tu combinación',
+    titleEn: 'Pick your mix',
+    descEs: '¿Su corte con tu color de pelo? También vale.',
+    descEn: 'His haircut in your own color? That works too.',
+  },
+  {
+    chapter: chapters[1],
+    code: '02',
+    icon: 'strand',
+    titleEs: 'Pelo, piel y barba',
+    titleEn: 'Hair, skin & beard',
+    descEs: 'Cómo le cae el flequillo, qué tonos le saca el sol y cuánta barba te gusta.',
+    descEn: 'How his hair falls, the color it picks up in the sun, and how much scruff you like.',
+  },
+  {
+    chapter: chapters[2],
+    code: '03',
+    icon: 'eye',
+    titleEs: 'Su cara desde tres ángulos',
+    titleEn: 'His face from three angles',
+    descEs: 'La mirada de frente, el puente de la nariz de perfil y la mandíbula cuando gira.',
+    descEn: 'His eyes straight on, the bridge of his nose in profile, and his jaw when he turns.',
+  },
+  {
+    chapter: chapters[3],
+    code: '04',
+    icon: 'shoulders',
+    titleEs: 'Físico y movimiento',
+    titleEn: 'Build & motion',
+    descEs: 'De los hombros a la cintura, y de ahí a cómo da el paso.',
+    descEn: 'From his shoulders down to his waist, right down to the way he walks.',
+  },
+  {
+    chapter: chapters[4],
+    code: '05',
+    icon: 'wave',
+    titleEs: 'Voz y actitud',
+    titleEn: 'Voice & attitude',
+    descEs: 'Ese poquito de aspereza en la voz y la pausa que hace antes de contestar.',
+    descEn: 'That little rasp in his voice and the beat he takes before answering.',
+  },
+  {
+    chapter: chapters.find(c => c.en === 'How I made it'),
+    code: '06',
+    icon: 'sparkle',
+    titleEs: 'Cómo está armado',
+    titleEn: 'How it was built',
+    descEs: 'Las fórmulas que usé y dónde se oye cada una.',
+    descEn: 'The formulas I used and where each one comes in.',
+  },
+];
+
+const interludes = [
+  {
+    afterChapterIndex: 1, // After Cabello, piel y barba
+    tagEs: 'NOTA AL MARGEN · 01',
+    tagEn: 'MARGIN NOTE · 01',
+    noteEs: 'sí, también puse el mechoncito que se le sale por la gorra. después de tantas fotos ya lo buscaba en todas JAJAJA',
+    noteEn: 'yes, even the bit of hair sticking out of his cap made it in. by the end i was looking for it in every photo lol',
+    img: profile,
+    alt: 'Jason Duval de perfil.',
+    handEs: 'entre tú y yo',
+    handEn: 'between us',
+    tilt: '-2.2deg',
+    tape: 'masking',
+    pos: '50% 18%',
+  },
+  {
+    afterChapterIndex: 2, // After Rostro y expresión
+    tagEs: 'NOTA AL MARGEN · 02',
+    tagEn: 'MARGIN NOTE · 02',
+    noteEs: 'cuando baja un poquito la cabeza y levanta solo los ojos. seguro sabes cuál mirada digo.',
+    noteEn: 'when he dips his head a little and just looks up with his eyes. you know the look.',
+    img: suitSmoke,
+    alt: 'Jason Duval de noche.',
+    handEs: 'la última, lo juro',
+    handEn: 'last one, i swear',
+    tilt: '2.4deg',
+    tape: 'crimson',
+    pos: '50% 16%',
+  },
+  {
+    afterChapterIndex: 3, // After Físico y postura
+    tagEs: 'NOTA AL MARGEN · 03',
+    tagEn: 'MARGIN NOTE · 03',
+    noteEs: 'me gusta que se le nota la risa antes de que diga nada. esa media sonrisa tenía que estar aquí.',
+    noteEn: 'my favorite thing is how you can tell he’s amused before he says anything. had to keep that little smile.',
+    img: leatherNight,
+    alt: 'Jason Duval de noche en Leonida.',
+    handEs: 'me la quedo ♡',
+    handEn: 'keeping this one ♡',
+    tilt: '-1.9deg',
+    tape: 'masking',
+    pos: '50% 18%',
+  },
+];
+
+const pageTitle = 'the mirror has a type. ♡ jason duval look-alike | The Diaries Library';
+const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : entry.data.cover.src;
+---
+
+<BaseLayout title={pageTitle} description={entry.data.description.es} ogImage={ogImage} pageTheme={entry.data.theme}>
+  <div class="mirror-progress" aria-hidden="true">
+    <div class="mirror-progress__bar" id="mirror-progress-bar"></div>
+  </div>
+
+  <article class="mirror-room" id="top">
+    <MirrorBackdrop />
+
+    <div class="mirror-shell">
+      <div class="mirror-topbar">
+        <a class="mirror-back" href={withBase('/')}>
+          <span aria-hidden="true">←</span>
+          <span data-i18n-lang="es">Volver a la biblioteca</span>
+          <span data-i18n-lang="en">Back to the library</span>
+        </a>
+        <div class="mirror-topbar__meta">
+          <span class="mirror-topbar__dot" aria-hidden="true"></span>
+          <span class="mirror-topbar__code">ISSUE 003 · REDROOM EDITION</span>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           REDROOM HERO + YOUTUBE VIDEO EDIT SHOWCASE
+           ================================================================ -->
+      <header class="mirror-hero-wrap">
+        <div class="mirror-hero">
+          <div class="mirror-hero__copy">
+            <p class="mirror-label">
+              <span>THE DIARIES LIBRARY</span>
+              <span class="mirror-label__dot" aria-hidden="true">✦</span>
+              <span>JASON DUVAL 1:1</span>
+            </p>
+            <h1>the mirror<br /><em>has a type.</em></h1>
+            <p class="mirror-yt-sub">♡ jason duval look-alike</p>
+
+            <p class="mirror-deck" data-i18n-lang="es">
+              Un look-alike 1:1 de pies a cabeza: cabello, mirada, facciones en tres ángulos, físico, voz y presencia. Tú eliges qué tomas de él y qué se queda igual en ti.
+            </p>
+            <p class="mirror-deck" data-i18n-lang="en">
+              A head-to-toe 1:1 look-alike: hair, gaze, features from three angles, build, voice, and presence. You choose what to take from him and what stays yours.
+            </p>
+
+            <div class="mirror-hero__actions">
+              <a class="mirror-button" href="#beneficios">
+                <span data-i18n-lang="es">Leer los beneficios</span>
+                <span data-i18n-lang="en">Read the benefits</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a class="mirror-button-yt" href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+                <span class="mirror-button-yt__play" aria-hidden="true">▶</span>
+                <span data-i18n-lang="es">Escuchar en YouTube</span>
+                <span data-i18n-lang="en">Listen on YouTube</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="mirror-button-ghost" href="#nota-autora">
+                <span data-i18n-lang="es">Mi nota</span>
+                <span data-i18n-lang="en">My note</span>
+              </a>
+            </div>
+
+            <div class="mirror-formulas" aria-label="Fórmulas aplicadas" data-label-es="Fórmulas aplicadas" data-label-en="Applied formulas">
+              {formulaLinks.map((f) => (
+                <a class="mirror-formula-pill" href={f.href}>
+                  <span class="mirror-formula-pill__name">{f.name}</span>
+                  <span class="mirror-formula-pill__role" data-i18n-lang="es">{f.roleEs}</span>
+                  <span class="mirror-formula-pill__role" data-i18n-lang="en">{f.roleEn}</span>
+                  <span class="mirror-formula-pill__arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+
+            <p class="mirror-audio">
+              02:54 <span aria-hidden="true">/</span>
+              <span data-i18n-lang="es">Copia 1:1 personalizable</span>
+              <span data-i18n-lang="en">Customizable 1:1 look-alike</span>
+            </p>
+          </div>
+
+          <div class="mirror-hero__frame">
+            <span class="mirror-hero__hud mirror-hero__hud--tl" aria-hidden="true">REC ● 02:54</span>
+            <Image
+              src={portrait}
+              alt="Jason Duval mira de lado con la gorra hacia atrás y luz carmesí sobre la barba."
+              widths={[500, 820, 942]}
+              sizes="(max-width: 820px) 95vw, 54vw"
+              format="webp"
+              quality={92}
+              class="mirror-hero__portrait"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <!-- Video Edit Showcase + Taped Sticky Note -->
+        <div class="mirror-video-showcase">
+          <a
+            class="mirror-video-card"
+            href={youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver el video edit en YouTube" data-label-es="Ver el video edit en YouTube" data-label-en="Watch the edit on YouTube"
+          >
+            <div class="mirror-video-card__screen">
+              <Image
+                src={redroomDesk}
+                alt="Captura en alta definición del video edit de the mirror has a type en YouTube."
+                widths={[640, 1080, 1440]}
+                sizes="(max-width: 900px) 92vw, 62vw"
+                format="webp"
+                quality={90}
+                loading="eager"
+              />
+              <div class="mirror-video-card__overlay">
+                <span class="mirror-video-card__play" aria-hidden="true">▶</span>
+                <div>
+                  <strong>the mirror has a type. ♡</strong>
+                  <span data-i18n-lang="es">Ver el edit en YouTube · 02:54 ↗</span>
+                  <span data-i18n-lang="en">Watch the edit on YouTube · 02:54 ↗</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <div class="mirror-sticky-note">
+            <p class="mirror-sticky-note__kicker">
+              <span data-i18n-lang="es">ANTES DE ESCUCHAR</span>
+              <span data-i18n-lang="en">QUICK HEADS UP</span>
+            </p>
+            <p class="mirror-sticky-note__hand">
+              <span data-i18n-lang="es">piensa primero qué quieres de él y qué te quedas tuyo ♡</span>
+              <span data-i18n-lang="en">decide first what you want from him &amp; what stays yours ♡</span>
+            </p>
+            <p class="mirror-sticky-note__body" data-i18n-lang="es">
+              Como es literal un 1:1 de Jason, las primeras afirmaciones te dejan escoger si vas por el paquete completo o solo por detalles sueltos (la mirada, el corte, la mandíbula o la voz).
+            </p>
+            <p class="mirror-sticky-note__body" data-i18n-lang="en">
+              Since this is a literal 1:1 of Jason, the opening affirmations let you choose between the full package or single details (his gaze, haircut, jawline, or voice).
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Kinetic Redroom Ribbon -->
+      <div class="mirror-marquee" aria-hidden="true">
+        <div class="mirror-marquee__track">
+          {[0, 1].map(() => (
+            <div class="mirror-marquee__group">
+              {marqueeItems.map((item) => (
+                <span class="mirror-marquee__item">
+                  <span>{item}</span>
+                  <span class="mirror-marquee__star">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- ================================================================
+           AUTHOR'S NOTE + TAPED INSTANT POLAROID
+           ================================================================ -->
+      <section class="mirror-note-spread" id="nota-autora" aria-labelledby="mirror-note">
+        <div class="mirror-note-card">
+          <div>
+            <p class="mirror-label mirror-label--accent">
+              <span data-i18n-lang="es">De mí para ti · bbyeunha</span>
+              <span data-i18n-lang="en">From my desk · bbyeunha</span>
+            </p>
+            <h2 id="mirror-note">
+              <span data-i18n-lang="es">Una nota mía</span>
+              <span data-i18n-lang="en">A little note from me</span>
+            </h2>
+
+            <div class="mirror-note-card__body" data-i18n-lang="es" lang="es">
+              <p>
+                holiii ♡ alguien me pidió un look-alike de jason duval y me pareció muy buena idea. después de <a href={withBase('/audios/project-duval/')}>project duval</a> pensé que ya me sabía la cara de este hombre de memoria. terminé escribiendo sobre la columela JAJAJAJ.
+              </p>
+              <p>
+                a mí me cuesta visualizar, así que escribí con <a href={formulaUrl('aurelis')}>AURELIS 3.3</a> hasta cómo le cae el pelo sobre la frente. también incluí el cuerpo, la voz y esa pausa que hace como si todavía estuviera pensando si te va a contestar.
+              </p>
+              <p>
+                puedes imaginar el parecido completo o escoger lo que te gusta. yo entiendo perfectamente a quien vino solo por la voz ♡
+              </p>
+            </div>
+
+            <div class="mirror-note-card__body" data-i18n-lang="en" lang="en">
+              <p>
+                hiii ♡ someone asked for a jason duval look-alike and i was so down. after <a href={withBase('/audios/project-duval/')}>project duval</a> i thought i knew this man’s face by heart. somehow i still ended up writing about his columella lol.
+              </p>
+              <p>
+                i have a hard time picturing faces, so when i wrote this with <a href={formulaUrl('aurelis')}>AURELIS 3.3</a> i got specific, right down to the hair falling across his forehead. his build and voice are in here too, even that pause where you’re half wondering if he’s going to answer.
+              </p>
+              <p>
+                you can picture the whole look or pick your favorite bits. if you came here just for the voice, i get it ♡
+              </p>
+            </div>
+          </div>
+
+          <div class="mirror-note-card__footer">
+            <span class="mirror-note-card__sig">bbyeunha ୨ৎ</span>
+            <a class="mirror-sister-link" href={withBase('/audios/project-duval/')}>
+              <span data-i18n-lang="es">¿Buscabas el de pareja ideal? Ver SYNERIS: Project Duval ↗</span>
+              <span data-i18n-lang="en">Looking for the partner audio? See SYNERIS: Project Duval ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pinned Instant Polaroid + Track Card -->
+        <aside class="mirror-note-polaroid-col" aria-label="Instantánea de referencia" data-label-es="Instantánea de referencia" data-label-en="Reference photo">
+          <figure class="mirror-polaroid" style="--tilt: 2.2deg;">
+            <span class="mirror-tape mirror-tape--crimson" aria-hidden="true"></span>
+            <div class="mirror-polaroid__photo mirror-polaroid__photo--square">
+              <Image
+                src={viewfinderNight}
+                alt="Jason Duval de noche con camisa abierta a rayas, cadena de plata y arete."
+                widths={[360, 620, 900]}
+                sizes="(max-width: 900px) 80vw, 320px"
+                format="webp"
+                quality={92}
+                style="object-position: 50% 18%;"
+              />
+            </div>
+            <figcaption class="mirror-polaroid__caption">
+              <span class="mirror-polaroid__hand" data-i18n-lang="es">2:14 a. m. ♡</span>
+              <span class="mirror-polaroid__hand" data-i18n-lang="en">2:14 am ♡</span>
+            </figcaption>
+          </figure>
+
+          <div class="mirror-track-ticket">
+            <div class="mirror-track-ticket__row">
+              <span>TRACK</span>
+              <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube · 02:54 ↗</a>
+            </div>
+            <div class="mirror-track-ticket__row">
+              <span>MAIN</span>
+              <a href={formulaUrl('aurelis')}>AURELIS 3.3 ↗</a>
+            </div>
+            <div class="mirror-track-ticket__row">
+              <span>BOOSTER</span>
+              <a href={formulaUrl('continuum')}>CONTINUUM II ↗</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================================================================
+           PINNED & TAPED INSTANT POLAROIDS MOODBOARD WALL
+           ================================================================ -->
+      <section class="mirror-board" aria-labelledby="mirror-board-heading">
+        <div class="mirror-section-head">
+          <div>
+            <p class="mirror-label mirror-label--accent">
+              <span data-i18n-lang="es">35mm · Instantáneas</span>
+              <span data-i18n-lang="en">35mm · Instant film</span>
+            </p>
+            <h2 id="mirror-board-heading">
+              <span data-i18n-lang="es">Fuera de cámara</span>
+              <span data-i18n-lang="en">Off camera</span>
+            </h2>
+          </div>
+          <p class="mirror-board__hint">
+            <span data-i18n-lang="es">toca cualquiera para ir a esa parte ♡</span>
+            <span data-i18n-lang="en">tap any shot to jump there ♡</span>
+          </p>
+        </div>
+
+        <div class="mirror-board__wall">
+          {polaroidWall.map((item) => (
+            <a
+              class="mirror-polaroid mirror-polaroid--interactive"
+              style={`--tilt: ${item.tilt};`}
+              href={item.chapter ? `#${item.chapter.slug}` : '#beneficios'}
+              data-open-chapter={item.chapter?.slug}
+            >
+              {item.tape === 'corners' ? (
+                <>
+                  <span class="mirror-tape-corner mirror-tape-corner--tl" aria-hidden="true"></span>
+                  <span class="mirror-tape-corner mirror-tape-corner--br" aria-hidden="true"></span>
+                </>
+              ) : (
+                <span class:list={['mirror-tape', `mirror-tape--${item.tape}`]} aria-hidden="true"></span>
+              )}
+
+              <div class="mirror-polaroid__photo">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[380, 640, 930]}
+                  sizes="(max-width: 680px) 84vw, (max-width: 1024px) 44vw, 23vw"
+                  format="webp"
+                  quality={92}
+                  style={`object-position: ${item.pos};`}
+                />
+              </div>
+
+              <div class="mirror-polaroid__caption">
+                <span class="mirror-polaroid__hand" data-i18n-lang="es">{item.handEs}</span>
+                <span class="mirror-polaroid__hand" data-i18n-lang="en">{item.handEn}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- ================================================================
+           6-CARD INTERACTIVE BLUEPRINT AT A GLANCE
+           ================================================================ -->
+      <section class="mirror-blueprint" aria-labelledby="mirror-blueprint-heading">
+        <div class="mirror-section-head">
+          <div>
+            <p class="mirror-label mirror-label--accent">
+              <span data-i18n-lang="es">Resumen rápido</span>
+              <span data-i18n-lang="en">At a glance</span>
+            </p>
+            <h2 id="mirror-blueprint-heading">
+              <span data-i18n-lang="es">Todo lo que trae el audio</span>
+              <span data-i18n-lang="en">What’s in the audio</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="mirror-blueprint__grid">
+          {blueprintCards.map((card) => (
+            <a
+              class="mirror-bp-card"
+              href={card.chapter ? `#${card.chapter.slug}` : '#beneficios'}
+              data-open-chapter={card.chapter?.slug}
+            >
+              <div class="mirror-bp-card__top">
+                <span class="mirror-bp-card__code">{card.code}</span>
+                <span class="mirror-bp-card__icon" aria-hidden="true">
+                  {card.icon === 'sliders' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <line x1="4" y1="8" x2="20" y2="8" />
+                      <line x1="4" y1="16" x2="20" y2="16" />
+                      <circle cx="9" cy="8" r="2.5" fill="var(--bg)" />
+                      <circle cx="15" cy="16" r="2.5" fill="var(--bg)" />
+                    </svg>
+                  )}
+                  {card.icon === 'strand' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M6 4c4 4 4 12 0 16M12 4c4 4 4 12 0 16M18 4c3 4 3 12 0 16" />
+                    </svg>
+                  )}
+                  {card.icon === 'eye' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M2.5 12S6.5 6.5 12 6.5 21.5 12 21.5 12 17.5 17.5 12 17.5 2.5 12 2.5 12Z" />
+                      <circle cx="12" cy="12" r="2.8" />
+                    </svg>
+                  )}
+                  {card.icon === 'shoulders' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M4 18c0-4.5 3.5-7 8-7s8 2.5 8 7" />
+                      <circle cx="12" cy="7" r="3" />
+                    </svg>
+                  )}
+                  {card.icon === 'wave' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 12h3l2.5-5 3.5 10 3-7 2 2H21" />
+                    </svg>
+                  )}
+                  {card.icon === 'sparkle' && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3c.8 4.4 2.6 6.2 7 7-4.4.8-6.2 2.6-7 7-.8-4.4-2.6-6.2-7-7 4.4-.8 6.2-2.6 7-7Z" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+              <h3>
+                <span data-i18n-lang="es">{card.titleEs}</span>
+                <span data-i18n-lang="en">{card.titleEn}</span>
+              </h3>
+              <p>
+                <span data-i18n-lang="es">{card.descEs}</span>
+                <span data-i18n-lang="en">{card.descEn}</span>
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- ================================================================
+           BENEFITS READER + STICKY TOOLBAR + TAPED POLAROID INTERLUDES
+           ================================================================ -->
+      <section class="mirror-reader" id="beneficios" aria-labelledby="mirror-benefits">
+        <div class="mirror-reader__heading">
+          <div>
+            <p class="mirror-label mirror-label--accent">
+              <span data-i18n-lang="es">Lista completa · {chapters.length} partes</span>
+              <span data-i18n-lang="en">Complete list · {chapters.length} parts</span>
+            </p>
+            <h2 id="mirror-benefits">
+              <span data-i18n-lang="es">Beneficios completos</span>
+              <span data-i18n-lang="en">Full benefits</span>
+            </h2>
+          </div>
+
+          <div class="mirror-heading-formulas">
+            {formulaLinks.map((f) => (
+              <a class="mirror-chip-link" href={f.href}>
+                {f.name} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sticky Reader Controls: Search + Expand/Collapse All + Aa Typography Panel -->
+        <div class="mirror-controls-wrap" role="region" aria-label="Herramientas de lectura" data-label-es="Herramientas de lectura" data-label-en="Reading tools">
+          <div class="mirror-controls">
+            <div class="mirror-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <label class="sr-only" for="mirror-search-input">
+                <span data-i18n-lang="es">{UI.es.inDocSearchPlaceholder}</span>
+                <span data-i18n-lang="en">{UI.en.inDocSearchPlaceholder}</span>
+              </label>
+              <input
+                id="mirror-search-input"
+                type="search"
+                class="mirror-search__input"
+                placeholder={UI.es.inDocSearchPlaceholder}
+                data-placeholder-es={UI.es.inDocSearchPlaceholder}
+                data-placeholder-en={UI.en.inDocSearchPlaceholder}
+                autocomplete="off"
+              />
+              <div class="mirror-search__stepper" id="mirror-search-stepper" hidden>
+                <span class="mirror-search__count" id="mirror-search-count" aria-live="polite"></span>
+                <button type="button" class="mirror-ctrl-btn mirror-ctrl-btn--icon" id="mirror-search-prev" aria-label="Coincidencia anterior" data-label-es="Coincidencia anterior" data-label-en="Previous match" disabled>↑</button>
+                <button type="button" class="mirror-ctrl-btn mirror-ctrl-btn--icon" id="mirror-search-next" aria-label="Siguiente coincidencia" data-label-es="Siguiente coincidencia" data-label-en="Next match" disabled>↓</button>
+              </div>
+            </div>
+
+            <div class="mirror-controls__actions">
+              <button type="button" class="mirror-ctrl-btn" id="mirror-expand-all">
+                <span data-i18n-lang="es">Abrir todo</span>
+                <span data-i18n-lang="en">Expand all</span>
+              </button>
+              <button type="button" class="mirror-ctrl-btn" id="mirror-collapse-all">
+                <span data-i18n-lang="es">Cerrar todo</span>
+                <span data-i18n-lang="en">Collapse all</span>
+              </button>
+              <button
+                type="button"
+                class="mirror-aa-trigger"
+                id="mirror-aa-trigger"
+                aria-expanded="false"
+                aria-controls="mirror-aa-panel"
+                aria-label="Aa Ajustes de lectura" data-label-es="Aa Ajustes de lectura" data-label-en="Reading settings"
+              >
+                Aa
+              </button>
+            </div>
+          </div>
+
+          <div class="mirror-aa-panel" id="mirror-aa-panel" hidden>
+            <div class="mirror-aa-group" role="group" aria-label="Tamaño de letra" data-label-es="Tamaño de letra" data-label-en="Text size">
+              <span class="mirror-aa-group__label">
+                <span data-i18n-lang="es">{UI.es.fontSizeTitle}</span>
+                <span data-i18n-lang="en">{UI.en.fontSizeTitle}</span>
+              </span>
+              <div class="mirror-aa-options">
+                <button type="button" class="mirror-ctrl-btn" id="mirror-font-dec" aria-label="Reducir tamaño de letra" data-label-es="Reducir tamaño de letra" data-label-en="Decrease text size">A−</button>
+                <button type="button" class="mirror-ctrl-btn" id="mirror-font-reset" aria-pressed="true">
+                  <span data-i18n-lang="es">{UI.es.fontReset}</span>
+                  <span data-i18n-lang="en">{UI.en.fontReset}</span>
+                </button>
+                <button type="button" class="mirror-ctrl-btn" id="mirror-font-inc" aria-label="Aumentar tamaño de letra" data-label-es="Aumentar tamaño de letra" data-label-en="Increase text size">A+</button>
+              </div>
+            </div>
+
+            <div class="mirror-aa-group mirror-aa-group--end">
+              <button type="button" class="mirror-ctrl-btn" id="mirror-copy-benefits">
+                <span data-i18n-lang="es" data-copy-label-es>{UI.es.copyBenefits}</span>
+                <span data-i18n-lang="en" data-copy-label-en>{UI.en.copyBenefits}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mirror-reader__grid">
+          <nav class="mirror-toc" aria-label="Índice" data-label-es="Índice" data-label-en="Contents">
+            <p class="mirror-label">
+              <span data-i18n-lang="es">Índice</span>
+              <span data-i18n-lang="en">Contents</span>
+            </p>
+            <ul>
+              {chapters.map((chapter) => (
+                <li>
+                  <a href={`#${chapter.slug}`} data-toc-link={chapter.slug} data-open-chapter={chapter.slug}>
+                    <span class="mirror-toc__num">{chapter.num}</span>
+                    <span data-i18n-lang="es">{chapter.es}</span>
+                    <span data-i18n-lang="en">{chapter.en}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="mirror-benefits" id="benefits-content">
+            <Content />
+            <AudioMethodology entry={entry} embedded />
+
+            <!-- Interleaved Creator Notes + Taped Instant Polaroids -->
+            <div id="mirror-interludes-pool" hidden>
+              {interludes.map((item) => (
+                <aside class="mirror-interlude" data-mirror-interlude data-after-chapter={item.afterChapterIndex}>
+                  <div class="mirror-interlude__copy">
+                    <span class="mirror-interlude__tag">
+                      <span data-i18n-lang="es">{item.tagEs}</span>
+                      <span data-i18n-lang="en">{item.tagEn}</span>
+                    </span>
+                    <p class="mirror-interlude__note">
+                      <span data-i18n-lang="es">{item.noteEs}</span>
+                      <span data-i18n-lang="en">{item.noteEn}</span>
+                    </p>
+                    <span class="mirror-interlude__sig">bbyeunha ♡</span>
+                  </div>
+
+                  <figure class="mirror-polaroid mirror-polaroid--compact" style={`--tilt: ${item.tilt};`}>
+                    <span class:list={['mirror-tape', `mirror-tape--${item.tape}`]} aria-hidden="true"></span>
+                    <div class="mirror-polaroid__photo">
+                      <Image
+                        src={item.img}
+                        alt={item.alt}
+                        widths={[280, 480]}
+                        sizes="(max-width: 650px) 72vw, 220px"
+                        format="webp"
+                        quality={92}
+                        loading="lazy"
+                        style={`object-position: ${item.pos};`}
+                      />
+                    </div>
+                    <figcaption class="mirror-polaroid__caption">
+                      <span class="mirror-polaroid__hand" data-i18n-lang="es">{item.handEs}</span>
+                      <span class="mirror-polaroid__hand" data-i18n-lang="en">{item.handEn}</span>
+                    </figcaption>
+                  </figure>
+                </aside>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Editorial Colophon -->
+      <footer class="mirror-colophon">
+        <div class="mirror-colophon__ornament" aria-hidden="true">✦ · ♡ · ✦</div>
+        <p class="mirror-colophon__quote">the mirror has a type. ♡</p>
+        <p class="mirror-colophon__sub">
+          <span data-i18n-lang="es">the diaries library · compartido con cariño por bbyeunha</span>
+          <span data-i18n-lang="en">the diaries library · shared with love by bbyeunha</span>
+        </p>
+        <div class="mirror-colophon__links">
+          <a class="mirror-chip-link" href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">▶</span>
+            <span data-i18n-lang="es">Escuchar en YouTube</span>
+            <span data-i18n-lang="en">Listen on YouTube</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="mirror-chip-link" href={withBase('/')}>
+            <span aria-hidden="true">←</span>
+            <span data-i18n-lang="es">Volver a la biblioteca</span>
+            <span data-i18n-lang="en">Back to the library</span>
+          </a>
+          <a class="mirror-chip-link" href={withBase('/formulas/')}>
+            <span data-i18n-lang="es">Explorar fórmulas</span>
+            <span data-i18n-lang="en">Explore formulas</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="mirror-chip-link" href="#top">
+            <span aria-hidden="true">↑</span>
+            <span data-i18n-lang="es">{UI.es.backToTop}</span>
+            <span data-i18n-lang="en">{UI.en.backToTop}</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </article>
+
+  <script is:inline>
+    (() => {
+      const prose = document.getElementById('benefits-content');
+      if (!prose) return;
+
+      const progressBar = document.getElementById('mirror-progress-bar');
+      const searchInput = document.getElementById('mirror-search-input');
+      const searchStepper = document.getElementById('mirror-search-stepper');
+      const searchCount = document.getElementById('mirror-search-count');
+      const prevBtn = document.getElementById('mirror-search-prev');
+      const nextBtn = document.getElementById('mirror-search-next');
+      const expandAllBtn = document.getElementById('mirror-expand-all');
+      const collapseAllBtn = document.getElementById('mirror-collapse-all');
+      const aaTrigger = document.getElementById('mirror-aa-trigger');
+      const aaPanel = document.getElementById('mirror-aa-panel');
+      const decBtn = document.getElementById('mirror-font-dec');
+      const resetBtn = document.getElementById('mirror-font-reset');
+      const incBtn = document.getElementById('mirror-font-inc');
+      const copyBtn = document.getElementById('mirror-copy-benefits');
+
+      function updateProgress() {
+        if (!progressBar) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        progressBar.style.width = `${pct.toFixed(2)}%`;
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      // Wrap every h2 chapter section into a collapsible <details class="mirror-chapter" open>
+      const pool = document.getElementById('mirror-interludes-pool');
+      const h2List = Array.from(prose.querySelectorAll(':scope > h2'));
+      const chapterCards = [];
+
+      h2List.forEach((h2, index) => {
+        const slug = h2.getAttribute('id') || `chapter-${index + 1}`;
+        const rawText = (h2.textContent || '').trim();
+        const parts = rawText.split(' / ');
+        const esTitle = (parts[0] || rawText).trim();
+        const enTitle = (parts[1] || esTitle).trim();
+        const numText = String(index + 1).padStart(2, '0');
+
+        const details = document.createElement('details');
+        details.className = 'mirror-chapter';
+        details.id = slug;
+        details.open = true;
+        details.setAttribute('data-mirror-chapter', '');
+        details.setAttribute('data-watermark', numText);
+
+        const summary = document.createElement('summary');
+        summary.className = 'mirror-chapter__summary';
+
+        const headingWrap = document.createElement('div');
+        headingWrap.className = 'mirror-chapter__heading';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'mirror-chapter__num';
+        numSpan.textContent = numText;
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'mirror-chapter__title';
+        const spanEs = document.createElement('span');
+        spanEs.setAttribute('data-i18n-lang', 'es');
+        spanEs.textContent = esTitle;
+        const spanEn = document.createElement('span');
+        spanEn.setAttribute('data-i18n-lang', 'en');
+        spanEn.textContent = enTitle;
+        titleEl.appendChild(spanEs);
+        titleEl.appendChild(spanEn);
+
+        headingWrap.appendChild(numSpan);
+        headingWrap.appendChild(titleEl);
+
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'mirror-chapter__actions';
+
+        const anchorBtn = document.createElement('button');
+        anchorBtn.type = 'button';
+        anchorBtn.className = 'mirror-anchor-btn';
+        anchorBtn.textContent = '#';
+        anchorBtn.dataset.labelEs = `Copiar enlace a ${esTitle}`;
+        anchorBtn.dataset.labelEn = `Copy link to ${enTitle}`;
+        anchorBtn.setAttribute('aria-label', document.documentElement.lang === 'en' ? anchorBtn.dataset.labelEn : anchorBtn.dataset.labelEs);
+        anchorBtn.addEventListener('click', async (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+          history.replaceState(null, '', `#${slug}`);
+          details.open = true;
+          details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!await copyTextSafe(url)) {
+            document.dispatchEvent(new CustomEvent('tdl:manualcopy', { detail: url }));
+            return;
+          }
+          anchorBtn.textContent = '✓';
+          setTimeout(() => {
+            anchorBtn.textContent = '#';
+          }, 1400);
+        });
+
+        const chevron = document.createElement('span');
+        chevron.className = 'mirror-chapter__chevron';
+        chevron.setAttribute('aria-hidden', 'true');
+
+        actionsWrap.appendChild(anchorBtn);
+        actionsWrap.appendChild(chevron);
+
+        summary.appendChild(headingWrap);
+        summary.appendChild(actionsWrap);
+
+        const body = document.createElement('div');
+        body.className = 'mirror-chapter__body';
+
+        const nodesToMove = [];
+        let cursor = h2.nextSibling;
+        while (cursor && cursor !== pool && !(cursor.nodeType === 1 && cursor.tagName === 'H2')) {
+          nodesToMove.push(cursor);
+          cursor = cursor.nextSibling;
+        }
+
+        h2.parentNode?.insertBefore(details, h2);
+        h2.remove();
+        nodesToMove.forEach((n) => body.appendChild(n));
+
+        details.appendChild(summary);
+        details.appendChild(body);
+        chapterCards.push(details);
+      });
+
+      // Interleave the Polaroid notes right after their target chapters
+      const placedInterludes = [];
+      if (pool) {
+        Array.from(pool.querySelectorAll('[data-mirror-interlude]')).forEach((el) => {
+          const afterIdx = Number(el.getAttribute('data-after-chapter'));
+          const anchorCard = chapterCards[afterIdx];
+          if (anchorCard && anchorCard.parentNode) {
+            anchorCard.parentNode.insertBefore(el, anchorCard.nextSibling);
+            placedInterludes.push(el);
+          }
+        });
+        pool.remove();
+      }
+
+      expandAllBtn?.addEventListener('click', () => {
+        chapterCards.forEach((c) => { c.open = true; });
+      });
+      collapseAllBtn?.addEventListener('click', () => {
+        chapterCards.forEach((c) => { c.open = false; });
+      });
+
+      document.querySelectorAll('[data-open-chapter]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetSlug = link.getAttribute('data-open-chapter');
+          if (!targetSlug) return;
+          const targetEl = document.getElementById(targetSlug);
+          if (targetEl && targetEl.tagName === 'DETAILS') {
+            targetEl.open = true;
+          }
+        });
+      });
+
+      if (window.location.hash) {
+        const hashEl = document.getElementById(window.location.hash.slice(1));
+        if (hashEl && hashEl.tagName === 'DETAILS') hashEl.open = true;
+      }
+
+      // Highlight active TOC item cleanly on scroll
+      const tocLinks = new Map();
+      document.querySelectorAll('[data-toc-link]').forEach((link) => {
+        const slug = link.getAttribute('data-toc-link');
+        if (slug) tocLinks.set(slug, link);
+      });
+      if ('IntersectionObserver' in window && tocLinks.size > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((item) => {
+              if (item.isIntersecting) {
+                const id = item.target.getAttribute('id');
+                tocLinks.forEach((link, slug) => {
+                  link.setAttribute('aria-current', String(slug === id));
+                });
+              }
+            });
+          },
+          { rootMargin: '-12% 0px -74% 0px', threshold: 0 }
+        );
+        chapterCards.forEach((c) => observer.observe(c));
+      }
+
+      // Discreet Aa typography drawer
+      if (aaTrigger && aaPanel) {
+        aaTrigger.addEventListener('click', () => {
+          const willOpen = aaPanel.hidden;
+          aaPanel.hidden = !willOpen;
+          aaTrigger.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !aaPanel.hidden) {
+            aaPanel.hidden = true;
+            aaTrigger.setAttribute('aria-expanded', 'false');
+            aaTrigger.focus();
+          }
+        });
+      }
+
+      // Font size scaling
+      const FONT_SIZES = [0.96, 1.05, 1.14, 1.25, 1.38];
+      const defaultIdx = window.innerWidth >= 768 ? 1 : 0;
+      let sizeIndex = defaultIdx;
+
+      try {
+        const savedValue = localStorage.getItem('tdl-font-idx');
+        const saved = savedValue === null ? NaN : Number(savedValue);
+        if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SIZES.length) {
+          sizeIndex = saved;
+        }
+      } catch {}
+
+      function applyFontSize() {
+        prose.style.setProperty('--reading-size', `${FONT_SIZES[sizeIndex]}rem`);
+        if (decBtn) decBtn.disabled = sizeIndex === 0;
+        if (incBtn) incBtn.disabled = sizeIndex === FONT_SIZES.length - 1;
+        if (resetBtn) resetBtn.setAttribute('aria-pressed', String(sizeIndex === defaultIdx));
+        try {
+          localStorage.setItem('tdl-font-idx', String(sizeIndex));
+        } catch {}
+      }
+      applyFontSize();
+
+      decBtn?.addEventListener('click', () => {
+        if (sizeIndex > 0) { sizeIndex -= 1; applyFontSize(); }
+      });
+      resetBtn?.addEventListener('click', () => {
+        sizeIndex = defaultIdx; applyFontSize();
+      });
+      incBtn?.addEventListener('click', () => {
+        if (sizeIndex < FONT_SIZES.length - 1) { sizeIndex += 1; applyFontSize(); }
+      });
+
+      // In-document search
+      let marks = [];
+      let activeIdx = -1;
+
+      function clearMarks() {
+        prose.querySelectorAll('mark.doc-hit').forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(mark.textContent || ''), mark);
+          parent.normalize();
+        });
+        marks = [];
+        activeIdx = -1;
+      }
+
+      function focusMark(idx, shouldScroll = true) {
+        if (marks.length === 0) return;
+        marks.forEach((m) => m.classList.remove('doc-hit--active'));
+        activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+        const target = marks[activeIdx];
+        const parentDetails = target.closest('details');
+        if (parentDetails) parentDetails.open = true;
+        target.classList.add('doc-hit--active');
+        if (shouldScroll) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (searchCount) searchCount.textContent = `${activeIdx + 1} / ${marks.length}`;
+      }
+
+      function runDocSearch(rawQuery) {
+        clearMarks();
+        const query = rawQuery.trim();
+        placedInterludes.forEach((el) => { el.hidden = query.length >= 2; });
+
+        if (query.length < 2) {
+          if (searchStepper) searchStepper.hidden = true;
+          if (searchCount) searchCount.textContent = '';
+          if (prevBtn) prevBtn.disabled = true;
+          if (nextBtn) nextBtn.disabled = true;
+          return;
+        }
+
+        if (searchStepper) searchStepper.hidden = false;
+        const activeLang = document.documentElement.getAttribute('data-lang') || 'es';
+        const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(escaped, 'gi');
+
+        const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest('.mirror-anchor-btn, [data-mirror-interlude], script, style')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            const langHolder = parent.closest('[data-i18n-lang]');
+            if (langHolder && langHolder.getAttribute('data-i18n-lang') !== activeLang) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return regex.test(node.nodeValue || '')
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_SKIP;
+          },
+        });
+
+        const textNodes = [];
+        let current;
+        while ((current = walker.nextNode())) {
+          regex.lastIndex = 0;
+          textNodes.push(current);
+        }
+
+        textNodes.forEach((node) => {
+          const text = node.nodeValue || '';
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          let match;
+          regex.lastIndex = 0;
+          while ((match = regex.exec(text))) {
+            if (match.index > last) {
+              frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'doc-hit';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            marks.push(mark);
+            last = match.index + match[0].length;
+          }
+          if (last < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(last)));
+          }
+          node.parentNode?.replaceChild(frag, node);
+        });
+
+        const hasHits = marks.length > 0;
+        if (prevBtn) prevBtn.disabled = !hasHits;
+        if (nextBtn) nextBtn.disabled = !hasHits;
+        if (hasHits) {
+          focusMark(0, false);
+        } else if (searchCount) {
+          searchCount.textContent = '0';
+        }
+      }
+
+      searchInput?.addEventListener('input', () => runDocSearch(searchInput.value));
+      searchInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && marks.length > 0) {
+          e.preventDefault();
+          focusMark(e.shiftKey ? activeIdx - 1 : activeIdx + 1, true);
+        }
+      });
+      prevBtn?.addEventListener('click', () => focusMark(activeIdx - 1, true));
+      nextBtn?.addEventListener('click', () => focusMark(activeIdx + 1, true));
+      window.addEventListener('tdl:langchange', () => {
+        if (searchInput && searchInput.value.trim()) runDocSearch(searchInput.value);
+      });
+
+      const copyEs = document.querySelector('[data-copy-label-es]');
+      const copyEn = document.querySelector('[data-copy-label-en]');
+      copyBtn?.addEventListener('click', async () => {
+        const clone = prose.cloneNode(true);
+        const activeLang = document.documentElement.getAttribute('data-lang') || 'es';
+        clone.querySelectorAll('.mirror-anchor-btn, [data-mirror-interlude], .mirror-chapter__num').forEach((el) => el.remove());
+        clone.querySelectorAll(`[data-i18n-lang="${activeLang === 'en' ? 'es' : 'en'}"]`).forEach((el) => el.remove());
+        const text = (clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+        const ok = await copyTextSafe(text);
+        if (ok) {
+          if (copyEs) copyEs.textContent = 'Copiado ♡';
+          if (copyEn) copyEn.textContent = 'Copied ♡';
+          setTimeout(() => {
+            if (copyEs) copyEs.textContent = 'Copiar beneficios';
+            if (copyEn) copyEn.textContent = 'Copy benefits';
+          }, 2000);
+        }
+      });
+    })();
+  </script>
+<ManualCopy />
+</BaseLayout>
+
+<style>
+  .mirror-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    z-index: 60;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    pointer-events: none;
+  }
+  .mirror-progress__bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #6e0a17, var(--accent), #ff5c72);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+
+  .mirror-room {
+    position: relative;
+    overflow-x: clip;
+    background:
+      radial-gradient(ellipse 68% 34% at 84% 2%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 46rem),
+      radial-gradient(ellipse 56% 30% at 10% 34%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 44rem),
+      radial-gradient(ellipse 62% 32% at 90% 78%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 46rem),
+      var(--bg);
+    padding: clamp(1.8rem, 4.5vw, 3.8rem) 0 clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .mirror-shell {
+    position: relative;
+    z-index: 1;
+    width: min(92%, 1240px);
+    margin-inline: auto;
+  }
+
+  .mirror-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  }
+  .mirror-back {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .55rem;
+    font-size: .88rem;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color .2s ease;
+  }
+  .mirror-back:hover { color: var(--accent); }
+  .mirror-topbar__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .mirror-topbar__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .mirror-topbar__code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .68rem;
+    letter-spacing: .22em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ==================== REALISTIC ADHESIVE TAPE STRIPS ==================== */
+  .mirror-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 84px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-2.5deg);
+    z-index: 4;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    clip-path: polygon(
+      2% 0%, 98% 2%, 100% 18%, 97% 36%, 100% 54%, 98% 72%, 100% 92%, 96% 100%,
+      3% 98%, 0% 82%, 3% 64%, 0% 46%, 3% 26%, 0% 10%
+    );
+  }
+  .mirror-tape--left {
+    left: 3.2rem;
+    transform: rotate(-3.5deg);
+  }
+  .mirror-tape--masking {
+    background: linear-gradient(135deg, rgba(244, 232, 212, 0.82), rgba(226, 208, 182, 0.72));
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .mirror-tape--crimson {
+    background: linear-gradient(135deg, rgba(224, 34, 60, 0.84), rgba(145, 14, 32, 0.78));
+    border-top: 1px solid rgba(255, 150, 165, 0.36);
+  }
+  .mirror-tape-corner {
+    position: absolute;
+    width: 62px;
+    height: 19px;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(244, 232, 212, 0.8), rgba(224, 206, 180, 0.7));
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    clip-path: polygon(3% 0%, 97% 3%, 100% 95%, 2% 100%);
+  }
+  .mirror-tape-corner--tl {
+    top: 4px;
+    left: -14px;
+    transform: rotate(-38deg);
+  }
+  .mirror-tape-corner--br {
+    bottom: 6px;
+    right: -14px;
+    transform: rotate(-38deg);
+  }
+
+  /* ==================== INSTANT POLAROID PRINT COMPONENT ==================== */
+  .mirror-polaroid {
+    position: relative;
+    margin: 0;
+    padding: .68rem .68rem 1.35rem;
+    background: linear-gradient(180deg, #faf5f2 0%, #efe6e1 100%);
+    border-radius: 3px;
+    box-shadow:
+      0 20px 44px rgba(0, 0, 0, 0.56),
+      0 3px 10px rgba(0, 0, 0, 0.34),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease;
+    text-decoration: none;
+    display: block;
+    color: #20090e;
+  }
+  .mirror-polaroid--interactive:hover,
+  .mirror-polaroid--compact:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.015);
+    box-shadow:
+      0 28px 56px rgba(0, 0, 0, 0.68),
+      0 0 28px color-mix(in srgb, var(--accent) 32%, transparent);
+    z-index: 5;
+  }
+  .mirror-polaroid__photo {
+    position: relative;
+    overflow: hidden;
+    background: #0d0406;
+    border: 1px solid rgba(30, 8, 12, 0.16);
+    aspect-ratio: 4 / 5;
+  }
+  .mirror-polaroid__photo--square {
+    aspect-ratio: 1 / 1;
+  }
+  .mirror-polaroid__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+  }
+  .mirror-polaroid--interactive:hover .mirror-polaroid__photo img {
+    transform: scale(1.035);
+  }
+  .mirror-polaroid__caption {
+    padding: .72rem .3rem 0;
+    text-align: center;
+  }
+  .mirror-polaroid__hand {
+    display: block;
+    font: 600 1.42rem/1.08 'Caveat', cursive;
+    color: #260910;
+    letter-spacing: .01em;
+  }
+  .mirror-polaroid__sub {
+    display: block;
+    margin-top: .22rem;
+    font-family: system-ui, sans-serif;
+    font-size: .73rem;
+    line-height: 1.38;
+    color: #5e3840;
+  }
+
+  /* ==================== REDROOM HERO + VIDEO SHOWCASE ==================== */
+  .mirror-hero {
+    color: #f5edee;
+    display: grid;
+    grid-template-columns: 1.06fr 1fr;
+    min-height: min(41rem, 62vw);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 72% 85% at 14% 20%, #480813 0%, #170509 54%, #070305 100%);
+    border: 1px solid rgba(255, 42, 68, 0.5);
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.75),
+      0 0 46px rgba(217, 27, 50, 0.2);
+  }
+  .mirror-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background:
+      linear-gradient(#ff2a44, #ff2a44) left top / 18px 2px,
+      linear-gradient(#ff2a44, #ff2a44) left top / 2px 18px,
+      linear-gradient(#ff2a44, #ff2a44) right top / 18px 2px,
+      linear-gradient(#ff2a44, #ff2a44) right top / 2px 18px,
+      linear-gradient(#ff2a44, #ff2a44) left bottom / 18px 2px,
+      linear-gradient(#ff2a44, #ff2a44) left bottom / 2px 18px,
+      linear-gradient(#ff2a44, #ff2a44) right bottom / 18px 2px,
+      linear-gradient(#ff2a44, #ff2a44) right bottom / 2px 18px;
+    background-repeat: no-repeat;
+  }
+
+  .mirror-hero__copy {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    padding: clamp(1.9rem, 4.8vw, 4.1rem);
+  }
+
+  .mirror-label,
+  .mirror-audio {
+    font-family: system-ui, sans-serif;
+    font-size: .71rem;
+    font-weight: 650;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .mirror-label--accent { color: var(--accent); margin: 0 0 .45rem; }
+  .mirror-hero .mirror-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: #ff4a60;
+    margin: 0 0 1.05rem;
+  }
+  .mirror-label__dot { color: rgba(245, 237, 238, 0.45); font-size: .65rem; }
+
+  .mirror-hero h1 {
+    font: 500 clamp(3.4rem, 7vw, 7.3rem)/.82 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.055em;
+    margin: 0;
+    white-space: nowrap;
+    text-shadow: 0 8px 34px rgba(217, 27, 50, 0.36);
+  }
+  .mirror-hero h1 em {
+    color: #ff3a54;
+    font-weight: 500;
+  }
+  .mirror-yt-sub {
+    margin: 1.15rem 0 0;
+    font: italic 500 clamp(1.1rem, 1.65vw, 1.35rem)/1.25 'Cormorant Garamond', Georgia, serif;
+    color: #f4bcc5;
+    letter-spacing: .02em;
+  }
+
+  .mirror-hero__frame {
+    position: absolute;
+    inset: 0 0 0 42%;
+  }
+  .mirror-hero__frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(ellipse at 72% 46%, transparent 38%, rgba(16, 4, 7, 0.64) 100%);
+    pointer-events: none;
+  }
+  .mirror-hero__hud {
+    position: absolute;
+    z-index: 3;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .64rem;
+    letter-spacing: .2em;
+    color: rgba(255, 196, 206, 0.9);
+    background: rgba(9, 3, 5, 0.76);
+    border: 1px solid rgba(255, 42, 68, 0.48);
+    padding: .22rem .5rem;
+    pointer-events: none;
+  }
+  .mirror-hero__hud--tl { top: 1.45rem; right: 1.45rem; }
+
+  .mirror-hero__portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 26%;
+    filter: contrast(1.06) saturate(1.06);
+    mask-image: linear-gradient(90deg, transparent 0%, black 24%);
+  }
+
+  .mirror-deck {
+    max-width: 27.5rem;
+    color: #e4cfd3;
+    font-size: clamp(1rem, 1.5vw, 1.14rem);
+    line-height: 1.62;
+    margin: 1.15rem 0 1.4rem;
+  }
+
+  .mirror-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem .75rem;
+    align-items: center;
+  }
+  .mirror-hero .mirror-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    border: 1px solid #ff2a44;
+    color: #fff3f5;
+    font-weight: 600;
+    font-size: .88rem;
+    letter-spacing: .04em;
+    text-decoration: none;
+    padding: .68rem 1.08rem;
+    background: linear-gradient(135deg, #8e0d1c, #490710);
+    box-shadow: 0 0 22px rgba(255, 42, 68, 0.28);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .mirror-hero .mirror-button:hover {
+    background: linear-gradient(135deg, #b81227, #630916);
+    box-shadow: 0 0 30px rgba(255, 42, 68, 0.45);
+    transform: translateY(-1px);
+  }
+  .mirror-button-yt {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .66rem 1.02rem;
+    font-size: .88rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 74, 96, 0.62);
+    background: rgba(34, 7, 13, 0.82);
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+  .mirror-button-yt:hover {
+    border-color: #ff2a44;
+    background: rgba(98, 12, 26, 0.85);
+    transform: translateY(-1px);
+  }
+  .mirror-button-yt__play {
+    color: #ff3a54;
+    font-size: .78rem;
+  }
+  .mirror-button-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: .66rem .95rem;
+    font-size: .86rem;
+    font-weight: 500;
+    color: #f3dce0;
+    text-decoration: none;
+    border: 1px solid rgba(255, 42, 68, 0.34);
+    background: rgba(18, 5, 9, 0.6);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .mirror-button-ghost:hover {
+    border-color: #ff2a44;
+    color: #fff;
+  }
+
+  .mirror-formulas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: 1.25rem;
+  }
+  .mirror-formula-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .42rem .72rem;
+    background: rgba(20, 6, 10, 0.78);
+    border: 1px solid rgba(255, 42, 68, 0.36);
+    text-decoration: none;
+    transition: border-color .2s ease, background .2s ease, transform .18s ease;
+  }
+  .mirror-formula-pill:hover {
+    border-color: #ff2a44;
+    background: rgba(88, 10, 22, 0.72);
+    transform: translateY(-1px);
+  }
+  .mirror-formula-pill__name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .12em;
+    color: #ff4a60;
+  }
+  .mirror-formula-pill__role { font-size: .74rem; color: #d7bfc4; }
+  .mirror-formula-pill__arrow { font-size: .76rem; color: #ff4a60; }
+
+  .mirror-audio { color: #b8989f; margin: 1.05rem 0 0; line-height: 1.6; }
+  .mirror-audio > span[aria-hidden='true'] { padding-inline: .35em; color: #ff2a44; }
+
+  /* Video Edit Showcase + Taped Note Row */
+  .mirror-video-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 1.1rem;
+    margin-top: 1.1rem;
+    align-items: stretch;
+  }
+  .mirror-video-card {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color .22s ease, box-shadow .22s ease;
+  }
+  .mirror-video-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .mirror-video-card__screen {
+    position: relative;
+    height: 100%;
+    min-height: 14rem;
+    overflow: hidden;
+  }
+  .mirror-video-card__screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+  }
+  .mirror-video-card:hover .mirror-video-card__screen img {
+    transform: scale(1.03);
+  }
+  .mirror-video-card__overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1rem 1.15rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(8, 3, 5, 0.92) 72%);
+    color: #f5edee;
+  }
+  .mirror-video-card__play {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #d91b32;
+    border: 1px solid #ff546a;
+    color: #fff;
+    font-size: .95rem;
+    padding-left: .14rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 22px rgba(255, 42, 68, 0.55);
+  }
+  .mirror-video-card__overlay strong {
+    display: block;
+    font: italic 600 1.28rem/1.1 'Cormorant Garamond', Georgia, serif;
+  }
+  .mirror-video-card__overlay span:not(.mirror-video-card__play) {
+    font-size: .8rem;
+    color: #f2bfc7;
+  }
+
+  .mirror-sticky-note {
+    position: relative;
+    padding: 1.5rem 1.5rem 1.45rem;
+    background:
+      radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 58%),
+      var(--surface);
+    border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+    border-left: 3px solid var(--accent);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mirror-sticky-note__kicker {
+    margin: 0 0 .35rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    color: var(--accent);
+  }
+  .mirror-sticky-note__hand {
+    margin: 0 0 .55rem;
+    font: 600 clamp(1.55rem, 2.2vw, 1.85rem)/1.12 'Caveat', cursive;
+    color: var(--text);
+  }
+  .mirror-sticky-note__body {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ==================== KINETIC REDROOM MARQUEE ==================== */
+  .mirror-marquee {
+    margin-top: 1.35rem;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    padding: .58rem 0;
+  }
+  .mirror-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: mirror-scroll 34s linear infinite;
+  }
+  .mirror-marquee__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .mirror-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding-right: 1.4rem;
+    font-family: system-ui, sans-serif;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .24em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .mirror-marquee__star { color: var(--accent); font-size: .72rem; }
+  @keyframes mirror-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mirror-marquee__track { animation: none; }
+  }
+
+  /* ==================== AUTHOR NOTE + TAPED POLAROID ==================== */
+  .mirror-note-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(17rem, .85fr);
+    gap: 1.6rem;
+    align-items: center;
+    margin: clamp(2.6rem, 5.5vw, 4.2rem) 0;
+    scroll-margin-top: 2rem;
+  }
+  .mirror-note-card {
+    position: relative;
+    padding: clamp(1.65rem, 3.2vw, 2.35rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mirror-note-card h2,
+  .mirror-section-head h2,
+  .mirror-reader__heading h2 {
+    margin: 0;
+    font: 500 clamp(2.15rem, 4vw, 3.5rem)/.98 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.035em;
+    color: var(--text);
+  }
+  .mirror-note-card__body {
+    margin-top: 1.1rem;
+  }
+  .mirror-note-card__body p {
+    color: var(--text);
+    opacity: .92;
+    line-height: 1.76;
+    margin: 0 0 .9rem;
+    font-size: 1.01rem;
+  }
+  .mirror-note-card__body p:last-child { margin-bottom: 0; }
+  .mirror-note-card__body a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: .2em;
+  }
+  .mirror-note-card__body a:hover { color: var(--accent); }
+  .mirror-note-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.2rem;
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  }
+  .mirror-note-card__sig {
+    font: 600 1.65rem/1 'Caveat', cursive;
+    color: var(--accent);
+  }
+  .mirror-sister-link {
+    font-size: .82rem;
+    color: var(--muted);
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    text-underline-offset: .22em;
+    transition: color .18s ease;
+  }
+  .mirror-sister-link:hover { color: var(--accent); }
+
+  .mirror-note-polaroid-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    max-width: 21rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .mirror-track-ticket {
+    padding: .75rem 1rem;
+    background: var(--surface);
+    border: 1px dashed color-mix(in srgb, var(--accent) 48%, var(--border));
+  }
+  .mirror-track-ticket__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: .35rem 0;
+    font-size: .82rem;
+  }
+  .mirror-track-ticket__row + .mirror-track-ticket__row {
+    border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  .mirror-track-ticket__row span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .66rem;
+    letter-spacing: .16em;
+    color: var(--muted);
+  }
+  .mirror-track-ticket__row a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mirror-track-ticket__row a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* ==================== PINNED & TAPED POLAROID WALL ==================== */
+  .mirror-board {
+    margin-bottom: clamp(2.8rem, 6vw, 4.4rem);
+  }
+  .mirror-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .mirror-board__hint {
+    margin: 0;
+    font: 600 1.35rem/1.1 'Caveat', cursive;
+    color: var(--accent-soft);
+  }
+  .mirror-board__wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.1rem, 2vw, 1.65rem);
+    padding: clamp(1.4rem, 3vw, 2.3rem);
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 45%, color-mix(in srgb, var(--accent) 11%, var(--surface)), var(--bg));
+    border: 1px solid var(--border);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45);
+  }
+
+  /* ==================== 6-CARD BLUEPRINT GRID ==================== */
+  .mirror-blueprint {
+    margin-bottom: clamp(2.6rem, 5.5vw, 4rem);
+  }
+  .mirror-blueprint__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .8rem;
+  }
+  .mirror-bp-card {
+    display: block;
+    padding: 1.1rem 1.15rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .mirror-bp-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .mirror-bp-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .65rem;
+  }
+  .mirror-bp-card__code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .16em;
+    color: var(--accent);
+  }
+  .mirror-bp-card__icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--accent);
+  }
+  .mirror-bp-card__icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mirror-bp-card h3 {
+    margin: 0 0 .35rem;
+    font: 600 clamp(1.32rem, 2vw, 1.62rem)/1.12 'Cormorant Garamond', Georgia, serif;
+    color: var(--text);
+  }
+  .mirror-bp-card p {
+    margin: 0;
+    font-size: .86rem;
+    line-height: 1.54;
+    color: var(--muted);
+  }
+
+  /* ==================== READER SECTION & STICKY BAR ==================== */
+  .mirror-reader {
+    margin-top: clamp(3rem, 6.5vw, 5rem);
+    scroll-margin-top: 2rem;
+  }
+  .mirror-reader__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+  .mirror-heading-formulas { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mirror-chip-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .42rem .78rem;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .mirror-chip-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .mirror-controls-wrap {
+    position: sticky;
+    top: .75rem;
+    z-index: 30;
+    margin-bottom: 2rem;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  }
+  .mirror-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .7rem 1rem;
+    padding: .65rem .85rem;
+  }
+  .mirror-search {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    flex: 1 1 16rem;
+    min-width: 0;
+    color: var(--muted);
+  }
+  .mirror-search__input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    font: inherit;
+    font-size: .92rem;
+    outline: none;
+  }
+  .mirror-search__input::placeholder { color: var(--muted); opacity: .78; }
+  .mirror-search__stepper { display: inline-flex; align-items: center; gap: .3rem; flex-shrink: 0; }
+  .mirror-search__count {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .74rem;
+    color: var(--accent);
+    padding-inline: .25rem;
+    white-space: nowrap;
+  }
+
+  .mirror-controls__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+  .mirror-ctrl-btn,
+  .mirror-aa-trigger {
+    appearance: none;
+    cursor: pointer;
+    font-family: system-ui, sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--text);
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    border: 1px solid var(--border);
+    padding: .42rem .72rem;
+    transition: border-color .18s ease, background .18s ease, color .18s ease;
+  }
+  .mirror-ctrl-btn:hover:not(:disabled),
+  .mirror-aa-trigger:hover,
+  .mirror-aa-trigger[aria-expanded='true'],
+  .mirror-ctrl-btn[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  }
+  .mirror-ctrl-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .mirror-ctrl-btn--icon { padding: .3rem .52rem; }
+  .mirror-aa-trigger {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: .3rem .72rem;
+  }
+
+  .mirror-aa-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem 1.2rem;
+    padding: .75rem .85rem;
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+  }
+  .mirror-aa-panel[hidden] { display: none; }
+  .mirror-aa-group { display: flex; align-items: center; gap: .65rem; }
+  .mirror-aa-group__label {
+    font-size: .74rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+  }
+  .mirror-aa-options { display: inline-flex; gap: .35rem; }
+
+  /* ==================== READER GRID & TOC ==================== */
+  .mirror-reader__grid {
+    display: grid;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.1fr);
+    gap: clamp(1.7rem, 5vw, 5.5rem);
+    align-items: start;
+  }
+  .mirror-toc {
+    position: sticky;
+    top: 5.5rem;
+    border-top: 2px solid var(--accent);
+    padding-top: 1rem;
+  }
+  .mirror-toc .mirror-label { margin: 0 0 .65rem; color: var(--muted); }
+  .mirror-toc ul { margin: 0; padding: 0; list-style: none; }
+  .mirror-toc li + li { border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+  .mirror-toc a {
+    display: flex;
+    align-items: baseline;
+    gap: .55rem;
+    padding: .56rem 0;
+    font-size: .9rem;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color .18s ease;
+  }
+  .mirror-toc a:hover,
+  .mirror-toc a[aria-current='true'] { color: var(--accent); font-weight: 600; }
+  .mirror-toc__num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .7rem;
+    color: var(--accent);
+    opacity: .75;
+  }
+
+  /* ==================== COLLAPSIBLE CHAPTER CARDS ==================== */
+  .mirror-benefits {
+    --reading-size: 1.05rem;
+    max-width: 74ch;
+    color: var(--text);
+    font-size: var(--reading-size);
+    line-height: 1.76;
+  }
+  .mirror-benefits :global(.mirror-chapter) {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 6rem;
+    transition: border-color .22s ease, box-shadow .22s ease;
+  }
+  .mirror-benefits :global(.mirror-chapter::after) {
+    content: attr(data-watermark);
+    position: absolute;
+    right: .85rem;
+    bottom: -.35rem;
+    font: italic 600 4.5rem/1 'Cormorant Garamond', Georgia, serif;
+    color: var(--accent);
+    opacity: .05;
+    pointer-events: none;
+    user-select: none;
+  }
+  .mirror-benefits :global(.mirror-chapter[open]) {
+    border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  }
+  .mirror-benefits :global(.mirror-chapter__summary) {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.25rem;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, var(--surface)) 0%, var(--surface) 60%);
+    user-select: none;
+  }
+  .mirror-benefits :global(.mirror-chapter__summary::-webkit-details-marker) { display: none; }
+  .mirror-benefits :global(.mirror-chapter__heading) { display: flex; align-items: baseline; gap: .8rem; min-width: 0; }
+  .mirror-benefits :global(.mirror-chapter__num) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .74rem;
+    font-weight: 650;
+    letter-spacing: .16em;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .mirror-benefits :global(.mirror-chapter__title) {
+    margin: 0;
+    font: 500 clamp(1.55rem, 2.8vw, 2.35rem)/1.08 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.025em;
+    color: var(--text);
+  }
+  .mirror-benefits :global(.mirror-chapter__actions) { display: inline-flex; align-items: center; gap: .55rem; flex-shrink: 0; }
+  .mirror-benefits :global(.mirror-anchor-btn) {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .78rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .mirror-benefits :global(.mirror-anchor-btn:hover) { border-color: var(--accent); color: var(--accent); }
+  .mirror-benefits :global(.mirror-chapter__chevron) {
+    width: .58rem;
+    height: .58rem;
+    border-right: 1.8px solid var(--accent);
+    border-bottom: 1.8px solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+    margin-right: .2rem;
+  }
+  .mirror-benefits :global(.mirror-chapter[open] .mirror-chapter__chevron) {
+    transform: rotate(-135deg);
+    margin-top: .25rem;
+  }
+  .mirror-benefits :global(.mirror-chapter__body) {
+    position: relative;
+    z-index: 1;
+    padding: .35rem 1.3rem 1.35rem;
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  }
+
+  /* ==================== INTERLEAVED CREATOR NOTE + TAPED POLAROID ==================== */
+  .mirror-benefits :global(.mirror-interlude) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 215px;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 2.2rem 0 2.4rem;
+    padding: 1.45rem 1.55rem;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 10%, var(--surface)) 0%, var(--bg) 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+    border-left: 3px solid var(--accent);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+  }
+  .mirror-benefits :global(.mirror-interlude[hidden]) { display: none; }
+  .mirror-benefits :global(.mirror-interlude__tag) {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .68rem;
+    font-weight: 650;
+    letter-spacing: .18em;
+    color: var(--accent);
+    margin-bottom: .55rem;
+  }
+  .mirror-benefits :global(.mirror-interlude__note) {
+    margin: 0 0 .65rem;
+    font-size: .97rem;
+    line-height: 1.68;
+    color: var(--text);
+    opacity: .94;
+  }
+  .mirror-benefits :global(.mirror-interlude__sig) {
+    font: 600 1.45rem/1 'Caveat', cursive;
+    color: var(--accent);
+  }
+  .mirror-benefits :global(.mirror-polaroid--compact) {
+    padding: .52rem .52rem 1.05rem;
+  }
+  .mirror-benefits :global(.mirror-polaroid--compact .mirror-polaroid__hand) {
+    font-size: 1.28rem;
+  }
+
+  .mirror-benefits :global(strong) { color: var(--accent-soft); }
+  .mirror-benefits :global(a) {
+    color: var(--link);
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    text-underline-offset: .2em;
+  }
+  .mirror-benefits :global(a:hover) { color: var(--accent); }
+  .mirror-benefits :global(ul) { padding-inline-start: 1.2rem; margin: .7rem 0; }
+  .mirror-benefits :global(li + li) { margin-top: .68rem; }
+  .mirror-benefits :global(li::marker) { color: var(--accent); }
+  .mirror-benefits :global(h3:not(.mirror-chapter__title)) {
+    color: var(--accent);
+    margin: 1.5rem 0 .6rem;
+    font: 600 clamp(1.32rem, 2.3vw, 1.75rem)/1.12 'Cormorant Garamond', Georgia, serif;
+  }
+  .mirror-benefits :global(.mirror-formula-more) { margin: 1rem 0 0; font-size: .9em; font-weight: 600; }
+
+  .mirror-benefits :global(.mirror-combinations),
+  .mirror-benefits :global(.mirror-angles) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 1rem 0 0;
+  }
+  .mirror-benefits :global(.mirror-combinations) { list-style: none; padding: 0; }
+  .mirror-benefits :global(.mirror-combinations li),
+  .mirror-benefits :global(.mirror-angles div) { background: var(--bg); padding: .85rem .95rem 1rem; margin: 0; }
+  .mirror-benefits :global(.mirror-combinations strong),
+  .mirror-benefits :global(.mirror-angles dt) {
+    display: block;
+    color: var(--accent);
+    margin-bottom: .3rem;
+    font: 600 1.28em/1.15 'Cormorant Garamond', Georgia, serif;
+  }
+  .mirror-benefits :global(.mirror-combinations span),
+  .mirror-benefits :global(.mirror-angles dd) { color: var(--text); margin: 0; font-size: .9em; line-height: 1.56; }
+
+  .mirror-benefits :global(mark.doc-hit) {
+    background: color-mix(in srgb, var(--accent) 32%, transparent);
+    color: inherit;
+    padding: 0 .14em;
+    border-radius: 2px;
+  }
+  .mirror-benefits :global(mark.doc-hit--active) { background: var(--accent); color: #fff; }
+
+  /* ==================== CLOSING COLOPHON ==================== */
+  .mirror-colophon {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding: 2.5rem 1.5rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .mirror-colophon__ornament {
+    color: var(--accent);
+    letter-spacing: .4em;
+    font-size: .9rem;
+    margin-bottom: .8rem;
+  }
+  .mirror-colophon__quote {
+    margin: 0;
+    font: italic 500 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 'Cormorant Garamond', Georgia, serif;
+    color: var(--text);
+  }
+  .mirror-colophon__sub {
+    margin: .5rem 0 1.6rem;
+    font-size: .82rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mirror-colophon__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 1020px) {
+    .mirror-board__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mirror-note-spread,
+    .mirror-video-showcase { grid-template-columns: 1fr; }
+    .mirror-video-card__screen { aspect-ratio: 16 / 9; min-height: 0; }
+    .mirror-blueprint__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 820px) {
+    .mirror-topbar__code { font-size: .62rem; letter-spacing: .14em; }
+    .mirror-hero { display: flex; flex-direction: column-reverse; }
+    .mirror-hero__frame { position: relative; inset: auto; height: clamp(17.5rem, 82vw, 27rem); }
+    .mirror-hero__portrait {
+      object-position: 56% 22%;
+      mask-image: linear-gradient(180deg, black 80%, transparent 100%);
+    }
+    .mirror-hero__copy { align-self: stretch; margin-top: -1.35rem; padding: 1.65rem 1.3rem 1.85rem; }
+    .mirror-hero h1 { font-size: clamp(2.95rem, 11.5vw, 5.2rem); white-space: normal; }
+    .mirror-reader__grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .mirror-toc { position: static; }
+    .mirror-toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+    .mirror-toc li + li { border: 0; }
+  }
+
+  @media (max-width: 650px) {
+    .mirror-shell { width: min(93%, 1240px); }
+    .mirror-hero__actions { gap: .55rem; }
+    .mirror-hero .mirror-button,
+    .mirror-button-yt {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: .66rem .88rem;
+      font-size: .84rem;
+    }
+    .mirror-button-ghost {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+    .mirror-video-card__overlay {
+      padding: .75rem .85rem;
+      gap: .65rem;
+    }
+    .mirror-video-card__play { width: 2.2rem; height: 2.2rem; font-size: .82rem; }
+    .mirror-video-card__overlay strong { font-size: 1.08rem; }
+
+    /* Cute 2x2 Instax Polaroid cluster on phone */
+    .mirror-board__wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem .75rem;
+      padding: 1.2rem .8rem 1.15rem;
+    }
+    .mirror-board__wall .mirror-polaroid {
+      padding: .42rem .42rem .85rem;
+    }
+    .mirror-board__wall .mirror-polaroid__hand {
+      font-size: 1.16rem;
+    }
+    .mirror-board__wall .mirror-polaroid__sub {
+      font-size: .68rem;
+      line-height: 1.32;
+    }
+    .mirror-board__wall .mirror-tape {
+      width: 56px;
+      height: 16px;
+      top: -8px;
+    }
+    .mirror-board__wall .mirror-tape-corner {
+      width: 44px;
+      height: 14px;
+    }
+    .mirror-board__wall .mirror-tape-corner--tl { left: -9px; top: 3px; }
+    .mirror-board__wall .mirror-tape-corner--br { right: -9px; bottom: 4px; }
+
+    .mirror-note-polaroid-col {
+      max-width: 16.5rem;
+      margin-top: .35rem;
+    }
+
+    .mirror-blueprint__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .6rem;
+    }
+    .mirror-bp-card { padding: .9rem .88rem 1rem; }
+    .mirror-bp-card h3 { font-size: 1.22rem; }
+    .mirror-bp-card p { font-size: .79rem; line-height: 1.44; }
+
+    .mirror-controls { gap: .55rem; padding: .6rem .7rem; }
+    .mirror-search { flex: 1 1 100%; padding-bottom: .35rem; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+    .mirror-controls__actions { width: 100%; justify-content: space-between; }
+    .mirror-ctrl-btn { flex: 1 1 auto; text-align: center; padding: .4rem .55rem; font-size: .75rem; }
+
+    .mirror-toc ul { grid-template-columns: 1fr; }
+    .mirror-benefits :global(.mirror-chapter__summary) { padding: .9rem 1rem; }
+    .mirror-benefits :global(.mirror-chapter__title) { font-size: clamp(1.35rem, 5.5vw, 1.85rem); }
+    .mirror-benefits :global(.mirror-chapter__body) { padding: .3rem 1rem 1.15rem; }
+
+    .mirror-benefits :global(.mirror-interlude) {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      padding: 1.2rem 1.1rem 1.3rem;
+      gap: 1.2rem;
+    }
+    .mirror-benefits :global(.mirror-polaroid--compact) {
+      max-width: 210px;
+      width: 100%;
+    }
+    .mirror-benefits :global(.mirror-combinations),
+    .mirror-benefits :global(.mirror-angles) { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 370px) {
+    .mirror-board__wall,
+    .mirror-blueprint__grid { grid-template-columns: 1fr; }
+  }
+</style>

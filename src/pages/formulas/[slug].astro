@@ -19,21 +19,22 @@ const subjects = [
   ['Lógica y epistemología','Logic and epistemology'],['Filosofía','Philosophy'],['Matemáticas','Mathematics'],['Física','Physics'],['Química','Chemistry'],['Biología','Biology'],['Anatomía y fisiología','Anatomy and physiology'],['Neurociencia','Neuroscience'],['Psicología','Psychology'],['Economía y finanzas','Economics and finance'],['Historia','History'],['Geografía y geopolítica','Geography and geopolitics'],['Ciencia política','Political science'],['Derecho','Law'],['Astronomía','Astronomy'],['Ingeniería','Engineering'],['Informática','Computer science'],['Lingüística','Linguistics'],['Arte','Art'],['Música','Music'],['Literatura','Literature'],['Aviación','Aviation']
 ];
 ---
-<BaseLayout title={f.name+' — '+f.subtitle+' | The Diaries Library'} description={f.philosophy[0].es+' '+f.philosophy[0].en} ogImage={new URL(image.src,Astro.site).href} pageTheme={{name:f.name,coverLayout:'spread',light,dark}}>
+<BaseLayout canonicalPath={f.slug === 'syneris' ? formulaUrl('syneris').split('#')[0] : undefined} title={f.name+' — '+f.subtitle+' | The Diaries Library'} description={f.philosophy[0].es+' '+f.philosophy[0].en} ogImage={new URL(image.src,Astro.site).href} pageTheme={{name:f.name,coverLayout:'spread',light,dark}}>
 <article class="shell archive dossier" data-edition={f.slug}>
 <a class="back-link" href={withBase('/formulas/')}><Words es="← Archivo de fórmulas" en="← The Formula Archives"/></a>
+{f.slug === 'syneris' && <p><Words es="Edición de archivo." en="Archive edition." /> <a href={formulaUrl('syneris')}><Words es="Ver la aplicación en Project Duval" en="See the application in Project Duval" /> →</a></p>}
 <header class="folio"><div><p class="classification"><Words {...f.category}/> {f.version && ' · '+f.version}</p><h1>{f.name}</h1><p class="motto">{f.subtitle}</p>{f.identity && <p>{f.identity}</p>}</div>
 <figure><Image src={image} alt={f.art.title} widths={[400,700,1000]} sizes="(max-width: 680px) 90vw, 480px" format="webp"/><figcaption><a href={'https://www.clevelandart.org/art/'+f.art.id}>{f.art.title}</a> · Cleveland Museum of Art · CC0</figcaption></figure></header>
 <div class="reading-layout">
 <aside class="contents"><h2><Words es="En estas páginas" en="In these pages"/></h2>
 <ol>{f.principles.map(p=><li><a href={'#'+p.id}><Words {...p.label}/></a></li>)}</ol></aside>
 <div class="manuscript"><p class="opening"><Words {...f.philosophy[0]}/></p>
-{f.slug==='aurelis' && <figure class="radial"><span><Words es="Memoria" en="Memory"/></span><span><Words es="Lenguaje" en="Language"/></span><strong><Words es="Inteligencia" en="Intelligence"/></strong><span><Words es="Creatividad" en="Creativity"/></span><span><Words es="Razonamiento" en="Reasoning"/></span></figure>}
+{f.slug==='aurelis' && <figure class="radial"><span><Words es="Componentes" en="Components"/></span><span><Words es="Relaciones" en="Relationships"/></span><strong><Words es="Objetivo" en="Objective"/></strong><span><Words es="Identidad" en="Identity"/></span><span><Words es="Contexto" en="Context"/></span></figure>}
 {f.slug==='syneris' && <blockquote><Words es="¿Qué me gusta de él y qué quiero vivir yo?" en="What do I like about him, and what do I want that to feel like for me?"/></blockquote>}
-{f.principles.map((p,i)=><section id={p.id} class="passage"><h2><Words {...p.label}/></h2><p><Words {...p.text}/></p>
-{f.slug==='aurelis' && i===6 && <aside class="pencil"><Words es="Algunas cosas me cuesta imaginarlas hasta que encuentro la palabra justa." en="Some things only click for me once I find the right word."/></aside>}
-{f.slug==='semantic-knowledge-integration' && i===6 && <dl class="contrast"><div><dt><Words es="Una capacidad" en="An ability"/></dt><dd><Words es="Qué hago cuando razono." en="What I do when I reason."/></dd></div><div><dt><Words es="Un concepto" en="A concept"/></dt><dd><Words es="Sobre qué estoy razonando." en="What I’m reasoning about."/></dd></div></dl>}
-{f.slug==='semantic-knowledge-integration' && i===7 && <><ul class="subject-map">{subjects.map(([es,en])=><li><Words es={es} en={en}/></li>)}</ul><a href={withBase('/audios/noesis/')+'#volume-iii'}>Volume III — The Encyclopedia of Human Knowledge →</a></>}
+{f.principles.map(p=><section id={p.id} class="passage"><h2><Words {...p.label}/></h2><p><Words {...p.text}/></p>
+{f.slug==='aurelis' && p.id==='making-room-for-different-imaginations' && <aside class="pencil"><Words es="Algunas cosas me cuesta imaginarlas hasta que encuentro la palabra justa." en="Some things only click for me once I find the right word."/></aside>}
+{f.slug==='semantic-knowledge-integration' && p.id==='two-kinds-of-material-i-bring-together' && <dl class="contrast"><div><dt><Words es="Una capacidad" en="An ability"/></dt><dd><Words es="Qué hago cuando razono." en="What I do when I reason."/></dd></div><div><dt><Words es="Un concepto" en="A concept"/></dt><dd><Words es="Sobre qué estoy razonando." en="What I’m reasoning about."/></dd></div></dl>}
+{f.slug==='semantic-knowledge-integration' && p.id==='my-selection-for-noesis' && <><ul class="subject-map">{subjects.map(([es,en])=><li><Words es={es} en={en}/></li>)}</ul><a href={withBase('/audios/noesis/')+'#volume-iii'}>Volume III — The Encyclopedia of Human Knowledge →</a></>}
 </section>)}</div></div>
 {f.version && <section><h2><Words es="Versión pública" en="Public version"/></h2><p>{f.short} {f.version}{f.slug==='aurelis' && <> · <Words es="La estrené en NOESIS." en="I first used it in NOESIS."/></>}</p></section>}
 

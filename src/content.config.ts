@@ -1,3 +1,4 @@
+import { methodologyIds, validateMethodologyRef } from './lib/methodology-registry';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
@@ -20,7 +21,7 @@ const audios = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/audios' }),
   schema: ({ image }) =>
     z.object({
-      formulaRefs: z.array(z.object({ slug: z.string(), role: z.enum(['main', 'reinforcement', 'technique']), version: z.string().optional() })).default([]),
+      formulaRefs: z.array(z.object({ slug: z.enum(methodologyIds), role: z.enum(['main', 'reinforcement', 'technique']), version: z.string().optional(), application: z.object({ es: z.string().trim().min(1), en: z.string().trim().min(1) }) }).refine(validateMethodologyRef, 'Methodology role or version does not match the registry')).min(1).refine(refs => new Set(refs.map(ref => ref.slug)).size === refs.length && refs.filter(ref => ref.role === 'main').length <= 1, 'Duplicate methodology or multiple primary credits'),
       issue: z.string(),
       series: z.string(),
       code: z.string(),

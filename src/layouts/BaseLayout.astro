@@ -21,12 +21,13 @@ interface Props {
   ogImage?: string;
   pageTheme?: PublicationTheme;
   bodyClass?: string;
+  canonicalPath?: string;
   defaultTheme?: 'light' | 'dark';
 }
 
 const { title, description, ogImage, pageTheme, bodyClass, defaultTheme } = Astro.props;
 const defaultMode = defaultTheme || pageTheme?.defaultMode || '';
-const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const canonicalUrl = Astro.site ? new URL(Astro.props.canonicalPath ?? Astro.url.pathname, Astro.site).toString() : undefined;
 
 const displayFonts = {
   cormorant: "'Cormorant Garamond', Georgia, serif",
@@ -156,6 +157,9 @@ const themeStyle = pageTheme && {
             );
           });
 
+          document.querySelectorAll('[data-label-es][data-label-en]').forEach(el => {
+            el.setAttribute('aria-label', el.dataset[lang === 'en' ? 'labelEn' : 'labelEs']);
+          });
           syncThemeButton();
           window.dispatchEvent(new CustomEvent('tdl:langchange', { detail: { lang } }));
         }
