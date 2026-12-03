@@ -601,6 +601,10 @@ a:hover .link-arrow {
   border-bottom: 1px solid var(--border);
 }
 
+.pub-item[data-entry-id="face-card"] .pub-spread__index-row {
+  justify-content: flex-start;
+}
+
 .pub-spread__num {
   font-family: var(--font-display);
   font-style: italic;

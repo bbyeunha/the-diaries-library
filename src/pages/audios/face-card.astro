@@ -45,67 +45,67 @@ const chapters = headings
 
 const formulaLinks = entry.data.formulaRefs.map((ref) => ({
   name: [methodologyRegistry[ref.slug].name, ref.version].filter(Boolean).join(' '),
-  href: formulaUrl(ref.slug),
+  href: formulaUrl(ref.slug, ref.version),
   roleEs: { main: 'Composición', technique: 'Técnica', reinforcement: 'Continuidad' }[ref.role],
   roleEn: { main: 'Composition', technique: 'Technique', reinforcement: 'Continuity' }[ref.role],
 }));
 
 const contactPrints = [
-  {image:pinkShades, es:'cero culpa', en:'who, me?', altEs:'Por encima de las gafas', altEn:'Over the shades', chapter:chapters[2].slug, position:'50% 25%'},
-  {image:flash, es:'sin avisar', en:'last night in vice', altEs:'Retrato con flash', altEn:'Flash portrait', chapter:chapters[4].slug, position:'50% 22%'},
-  {image:carPonytail, es:'de copiloto', en:'riding shotgun', altEs:'Por encima del hombro', altEn:'Over her shoulder', chapter:chapters[5].slug, position:'50% 22%'},
-  {image:neonSleek, es:'pasada la una', en:'last call', altEs:'Raya al centro', altEn:'Center part', chapter:chapters[5].slug, position:'50% 18%'},
-  {image:bandanaChains, es:'calor de vice', en:'silver on black', altEs:'Pañuelo y cadenas', altEn:'Bandana and chains', chapter:chapters[6].slug, position:'50% 20%'},
+  {image:pinkShades, es:'yo ni estaba ahí', en:'who, me?', altEs:'Por encima de las gafas', altEn:'Over the shades', chapter:chapters[2].slug, position:'50% 25%'},
+  {image:flash, es:'se me fue el flash', en:'last night in vice', altEs:'Retrato con flash', altEn:'Flash portrait', chapter:chapters[4].slug, position:'50% 22%'},
+  {image:carPonytail, es:'yo voy adelante', en:'riding shotgun', altEs:'Por encima del hombro', altEn:'Over her shoulder', chapter:chapters[5].slug, position:'50% 22%'},
+  {image:neonSleek, es:'cinco minutos más', en:'last call', altEs:'Raya al centro', altEn:'Center part', chapter:chapters[5].slug, position:'50% 18%'},
+  {image:bandanaChains, es:'hoy me puse todas', en:'silver on black', altEs:'Pañuelo y cadenas', altEn:'Bandana and chains', chapter:chapters[6].slug, position:'50% 20%'},
 ];
 
 const chargeRows = [
   {
     chapter: chapters[0],
     code: 'REF-01',
-    titleEs: 'A tu manera',
-    titleEn: 'On your terms',
-    descEs: 'Te quedas con todo o agarras nada más lo que te guste, cero presión.',
-    descEn: 'Take the whole look or just cherry-pick the bits you actually want.',
+    titleEs: 'A tu gusto',
+    titleEn: 'Selective intent',
+    descEs: 'Parecido completo o detalles sueltos: sus ojos, sus lunares o solo su vibra.',
+    descEn: 'Full look or individual picks: her eyes, beauty marks or just her presence.',
   },
   {
     chapter: chapters[1],
     code: 'REF-02',
-    titleEs: 'Pómulos y contorno',
-    titleEn: 'Face card math',
-    descEs: 'Óvalo suave, pómulos altos y esa línea de la mandíbula cuando gira de lado.',
-    descEn: 'High cheekbones, soft jaw & that clean angle when she turns her head.',
+    titleEs: 'Contorno del rostro',
+    titleEn: 'Facial structure',
+    descEs: 'Óvalo definido, pómulos altos, mandíbula suave y mentón compacto de frente y tres cuartos.',
+    descEn: 'Softly angular oval line, high cheekbones, balanced jaw and compact rounded chin.',
   },
   {
     chapter: chapters[2],
     code: 'REF-03',
-    titleEs: 'La mirada',
-    titleEn: 'The stare',
-    descEs: 'Ojos almendrados, café bien oscuro al sol y cejas con ese arco que habla solo.',
-    descEn: 'Deep brown almond eyes, lifted lashes & brows that do half the talking.',
+    titleEs: 'Mirada almendrada',
+    titleEn: 'Almond deep-brown gaze',
+    descEs: 'Iris marrón oscuro cálido, pestañas levantadas y cejas oscuras de arco limpio.',
+    descEn: 'Warm deep-brown irises under any light, curled lashes and full arched brows.',
   },
   {
     chapter: chapters[4],
     code: 'REF-04',
-    titleEs: 'Los tres lunares',
-    titleEn: 'Three little marks',
-    descEs: 'Piel cálida y sus tres marquitas de siempre junto al labio, mejilla y mentón.',
-    descEn: 'Warm glow plus those exact three beauty marks in all the right spots.',
+    titleEs: 'Piel y lunares',
+    titleEn: 'Skin & beauty marks',
+    descEs: 'Tono cálido luminoso con sus tres marquitas asimétricas junto al labio, mejilla y mentón.',
+    descEn: 'Warm radiant skin with her three asymmetrical marks near lip, cheek and chin.',
   },
   {
     chapter: chapters[5],
     code: 'REF-05',
-    titleEs: 'Pelo y silueta',
-    titleEn: 'Hair & curves',
-    descEs: 'Raya al centro o coleta con rizos, cintura marcada y paso seguro.',
-    descEn: 'Sleek middle part or messy curls, toned waist & an unbothered walk.',
+    titleEs: 'Cabello y silueta',
+    titleEn: 'Hair & silhouette',
+    descEs: 'Melena lisa pulida o coleta alta con rizos, hombros atléticos, cintura definida y curvas naturales.',
+    descEn: 'Sleek middle part or bouncy curly ponytail paired with toned athletic curves.',
   },
   {
     chapter: chapters[7],
     code: 'REF-06',
-    titleEs: 'Voz y chispa',
-    titleEn: 'Voice & edge',
-    descEs: 'Risa fácil, respuestas rápidas y esa seguridad tranquila sin forzar nada.',
-    descEn: 'Quick comeback, easy laugh & calm confidence without trying too hard.',
+    titleEs: 'Voz, risa y refuerzo',
+    titleEn: 'Voice, wit & carry-over',
+    descEs: 'Respuestas rápidas, risa natural, escenas cotidianas y continuidad mientras descansas.',
+    descEn: 'Quick wit, easy laughter, everyday scenes and calm reinforcement while you rest.',
   },
 ];
 
@@ -118,8 +118,8 @@ const interludes = [
     noteEn: 'I like this shot because she looks like she’s about to say something.',
     img: detail,
     alt: 'Primer plano de los ojos, labios y lunares de Lucía Caminos.',
-    handEs: 'un detalle suyo ♡',
-    handEn: 'signature detail ♡',
+    handEs: 'esa mirada ♡',
+    handEn: 'caught that look ♡',
     tilt: '-2.1deg',
     tape: 'masking',
     pos: '50% 34%',
@@ -132,8 +132,8 @@ const interludes = [
     noteEn: 'I love the ponytail, but I keep coming back to the shot with her hair down.',
     img: garage,
     alt: 'Lucía Caminos con ondas sueltas fuera de cámara.',
-    handEs: 'desde cualquier ángulo',
-    handEn: 'from every angle',
+    handEs: 'me gusta más suelto',
+    handEn: 'hair down, hands down',
     tilt: '2.3deg',
     tape: 'noir',
     pos: '50% 20%',
@@ -317,7 +317,7 @@ const ogImage = Astro.site ? new URL(cover.src, Astro.site).href : cover.src;
 
           <dl class="mugshot-vitals">
             <div>
-              <dt><span data-i18n-lang="es">Altura</span><span data-i18n-lang="en">Height</span></dt>
+              <dt><span data-i18n-lang="es">Altura en la ficha</span><span data-i18n-lang="en">File height</span></dt>
               <dd>5′3″</dd>
             </div>
             <div>
@@ -403,10 +403,10 @@ const ogImage = Astro.site ? new URL(cover.src, Astro.site).href : cover.src;
           </h2>
 
           <div class="case-memo__body" data-i18n-lang="es" lang="es">
-            <p>si este expediente fuera de verdad, ya le faltaría una foto. la del coche me la guardaría en la funda del celular ♡</p>
+            <p>Después del audio de Jason me pidieron uno de Lucía. Quise darle su propio expediente en Vice City. Eso sí, si me dejan escoger una foto, la del auto termina en la funda de mi celular ♡</p>
           </div>
           <div class="case-memo__body" data-i18n-lang="en" lang="en">
-            <p>if this were a real case file, it’d already be one photo short. the one in the car belongs in the back of my phone case ♡</p>
+            <p>After Jason, someone asked if I’d do Lucia too. I gave her a Vice City file of her own. Pretty sure it’d already be one photo short, though. The car shot belongs in my phone case ♡</p>
           </div>
         </div>
       </section>
@@ -660,6 +660,7 @@ const ogImage = Astro.site ? new URL(cover.src, Astro.site).href : cover.src;
             <span data-i18n-lang="es">Volver a la biblioteca</span>
             <span data-i18n-lang="en">Back to the library</span>
           </a>
+          <a class="vcpd-chip-link" href={withBase('/audios/the-mirror-has-a-type/')}>Jason Duval ↗</a>
           <a class="vcpd-chip-link" href={withBase('/formulas/')}>
             <span data-i18n-lang="es">Explorar fórmulas</span>
             <span data-i18n-lang="en">Explore formulas</span>
