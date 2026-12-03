@@ -1,0 +1,90 @@
+---
+import Words from './Words.astro';
+import { formulaUrl } from '../lib/formulas';
+import { withBase } from '../lib/site';
+
+const parts = [
+  { id:'origin', es:'De dónde salió', en:'The Origin' },
+  { id:'philosophy', es:'Por qué escribo así', en:'The Philosophy' },
+  { id:'evolution', es:'Las versiones', en:'The Evolution' },
+  { id:'architecture', es:'Por dentro', en:'Inside the Architecture' },
+  { id:'current', es:'Dónde estoy ahora', en:'The Current Chapter' },
+  { id:'audio-collection', es:'Los audios', en:'The Audio Collection' },
+  { id:'development-notes', es:'Notas de desarrollo', en:'Development Notes' },
+];
+
+const stages = [
+  ['Selective Intent','Antes de nombrar un solo rasgo dejo espacio para elegir, combinar, excluir y conservar.','You get first pick. Keep what you love, skip a feature or choose your own combination.'],
+  ['Receptivity','Pienso en quien viene cansado, tiene dudas o le cuesta imaginar la escena. También hay sitio para escuchar así.','I write with tired days in mind, including the ones when picturing a scene feels like work.'],
+  ['Core','Escribo una frase corta que me recuerde qué quiero describir. En Lucía puede ser simplemente la forma de sus ojos.','I give myself one short line to come back to. For Lucia that might be the shape of her eyes.'],
+  ['Expansion','A esa forma le añado el pliegue del párpado, la inclinación de las comisuras y la distancia hasta la ceja.','Then I look closer. Where does the lid crease? How far is the brow from the outer corner?'],
+  ['Embodiment','Paso de la foto al gesto. Miro qué ocurre con esos detalles cuando se vuelve hacia alguien o le da la risa.','I put the still down and watch her turn to someone. The same details look a little different when she laughs.'],
+  ['Experience','Una pregunta, un cumplido o dos líneas de conversación me permiten volver al rasgo en otro momento. Con RECURSIA retomo un motivo. Con ENI le doy una escena.','I can come back to a feature through a question, a compliment or a couple of lines of dialogue. RECURSIA lets a motif return. ENI gives it a scene to live in.'],
+  ['Amplification','A veces exagero a propósito, como cuando digo que una sonrisa ilumina toda la habitación. Uso esa imagen por lo que expresa.','Sometimes I go big on purpose. Saying a smile lights up a room tells you how it feels to catch it.'],
+  ['Continuity','Con CONTINUUM II vuelvo a lo que elegiste. La melodía puede servirte de recuerdo si te gusta esa asociación. También puedes descansar o cambiar de idea.','With CONTINUUM II I circle back to your choices. The tune can be a little reminder if you like that association. Take a break or change your mind whenever you like.'],
+];
+import chapters from '../data/aurelis-chapters.json';
+---
+<nav class="aurelis-contents" aria-label="AURELIS">
+  <ol>{parts.map(part => <li><a href={'#'+part.id}><Words es={part.es} en={part.en} /></a></li>)}</ol>
+</nav>
+<div class="aurelis-essay">
+  <section id="origin" class="passage">
+    <h2><Words es={parts[0].es} en={parts[0].en} /></h2>
+    <p><Words es="Llegué a la comunidad de subliminales alrededor de 2019. Al principio hacía audios para mí. Podía pasar horas investigando un detalle y aun así quería que el audio fuera cortito, de esos que puedo poner mientras hago cualquier otra cosa." en="I found the subliminal community around 2019. Back then I made audios for myself. I could happily spend hours looking up one detail and still want the finished track short enough to play while I got on with my day." /></p>
+    <p class="opening"><Words es="Me cuesta imaginar una cara de memoria. Si escribo solo «su mirada», me sirve mucho más sentarme a ver cómo cae el párpado y qué pasa con la ceja cuando sonríe. De esa costumbre salió AURELIS." en="I have a hard time picturing a face from memory. If all I’ve written is ‘their gaze,’ it helps me to sit down and see where the lid falls and what the brow does when they smile. AURELIS grew out of that habit." /></p>
+  </section>
+  <section id="philosophy" class="passage">
+    <h2><Words es={parts[1].es} en={parts[1].en} /></h2>
+    <p><Words es="Cuando quiero escribir sobre recordar mejor, me pregunto qué quiero recordar y en qué momento me haría falta. Puede ser una palabra que se me escapa al hablar o una idea que quiero explicar mañana con mis propias palabras. Ese paso de una idea grande a sus partes es lo que llamo expansión." en="When I sit down to write about remembering better, I ask what I want to remember and when I’ll need it. It might be a word that escapes me in conversation or an idea I want to explain in my own words tomorrow. That move from a big idea to its parts is what I call expansion." /></p>
+  </section>
+  <section id="evolution" class="passage">
+    <h2><Words es={parts[2].es} en={parts[2].en} /></h2>
+    <nav class="version-nav" aria-label="AURELIS"><span>{chapters.map((c,i) => <>{i > 0 && ' · '}<a href={'#'+c.id}>AURELIS {c.version}</a></>)}</span></nav>
+    <ol class="aurelis-timeline">
+      {chapters.map(c => <li id={c.id}>
+        <p class="classification">AURELIS {c.version}</p>
+        <h3><Words es={c.es} en={c.en} /></h3>
+        <div lang="es" data-i18n-lang="es">{c.storyEs.map(line => <p>{line}</p>)}</div>
+        <div lang="en" data-i18n-lang="en">{c.storyEn.map(line => <p>{line}</p>)}</div>
+        {c.version !== '3.2' && <details><summary><Words es="En mi cuaderno" en="From my notebook" /></summary>
+          {c.version === '3.3' && <><p><Words es="Para NOESIS separé recordar, comprender y explicar. Después busqué situaciones donde se cruzaran. Explicarle una idea a alguien de memoria me permite trabajar las tres en una misma escena. Al releer reviso qué falta, qué se repite y si alguna frase contradice una preferencia que dejé abierta al principio." en="For NOESIS I pulled recall, understanding and explanation apart, then looked for where they meet. Walking a friend through an idea from memory gives all three a place in one scene. On a reread I check for gaps, repeats and anything that quietly overrides an earlier choice." /></p><p><Words es="En Jason conservé ese orden y pasé del perfil en reposo al movimiento al hablar. Usé RECURSIA y ENI como recursos opcionales para retomar un detalle y darle una escena, y CONTINUUM II para el refuerzo." en="With Jason I kept that structure and followed his profile from a still into a conversation. RECURSIA and ENI were optional ways to bring a detail back and give it a setting. CONTINUUM II carried the reinforcement." /></p></>}
+          {c.version === 'IV' && <>{stages.map(([name,es,en]) => <section><h4>{name}</h4><p><Words es={es} en={en} /></p></section>)}<p><a href="#recursia">RECURSIA</a> · <a href="#eni">ENI</a> · <a href={formulaUrl('continuum','II')}>CONTINUUM II</a></p></>}
+        </details>}
+      </li>)}
+    </ol>
+    <h3 id="proposal-4-0"><Words es="Las tres etapas, de un vistazo" en="The editions at a glance" /></h3>
+    <dl class="edition-index"><dt>3.2</dt><dd><Words es="De una idea vaga al detalle escrito. Conservo su nombre en mis apuntes tempranos. Su aplicación pública queda por documentar." en="From a vague idea to a detail on paper. The name survives in my early notes. A public release is still undocumented." /></dd><dt>3.3</dt><dd><Words es="Conservé el detalle y organicé las relaciones entre rasgos para encontrar vacíos y repeticiones. Mi base estable para NOESIS y Jason." en="I kept the detail and mapped how the parts fit, which made gaps and repeats easier to spot. My stable edition for NOESIS and Jason." /></dd><dt>IV</dt><dd><Words es="Conservé esa estructura y adelanté la elección de preferencias. En Lucía probé ocho funciones de escritura y otra forma de montar las voces. Sigue en pruebas." en="I kept that structure, moved choice to the opening and tried eight writing functions alongside a new vocal edit. Experimental, first used in Lucia." /></dd></dl>
+  </section>
+  <section id="architecture" class="passage">
+    <h2><Words es={parts[3].es} en={parts[3].en} /></h2>
+    <p><Words es="Así paso de una intención a una frase. Aquí están los principios que uso al escribir y las dos técnicas que sigo probando dentro de AURELIS." en="Here’s how I get from an intention to a sentence. These are the principles I write with and the two techniques I’m still trying out within AURELIS." /></p>
+    <slot name="principles" />
+  </section>
+  <section id="current" class="passage">
+    <h2><Words es={parts[4].es} en={parts[4].en} /></h2>
+    <p><Words es="Para mis audios anteriores sigo citando la edición con la que los escribí. Hoy conviven 3.3, mi base estable, y el ensayo de IV en Lucía. Revisar un guion o cambiar cómo lo mezclo también tiene su propia historia." en="For earlier audios I still credit the edition I wrote them with. Today I have 3.3 as my stable baseline and the IV trial in Lucia. Revising a script or changing its mix has a history of its own too." /></p>
+  </section>
+  <section id="audio-collection" class="passage">
+    <h2><Words es={parts[5].es} en={parts[5].en} /></h2>
+    <p><Words es="Estrené 3.3 con NOESIS y volví a usarla para Jason. Preparé la ficha de Lucía como primera aplicación de IV para la colección." en="I first used 3.3 in NOESIS and came back to it for Jason. I put together Lucia’s file as the collection’s first application of IV." /></p>
+    <slot name="audios" />
+  </section>
+  <section id="development-notes" class="passage">
+    <h2><Words es={parts[6].es} en={parts[6].en} /></h2>
+    <p><Words es="En Lucía pude cotejar el orden del guion con el montaje. Quiero guardar aquí qué probé en cada edición y qué pude comprobar, para poder volver a esas decisiones cuando empiece el siguiente audio." en="For Lucia I was able to check the script order against the edit. I want to keep a record here of what I tried in each edition and what I could verify, so I can come back to those choices when I start the next audio." /></p>
+    <p><a href={withBase('/audios/face-card/') + '#methodology'}><Words es="Ver cómo hice el audio de Lucía" en="See how I made Lucia’s audio" /></a></p>
+  </section>
+</div>
+<style>
+.aurelis-contents { margin: 2rem 0; padding-block: 1rem; border-block: 1px solid var(--border); }
+.aurelis-contents ol { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; padding: 0; margin: 0; list-style: none; }
+.aurelis-essay { max-width: 72ch; margin-inline: auto; }
+.aurelis-timeline { padding-left: 1.5rem; list-style: none; border-left: 1px solid var(--border); }
+.aurelis-timeline li { position: relative; padding-bottom: 2rem; scroll-margin-top: 2rem; }
+.aurelis-timeline li::before { position: absolute; left: -1.82rem; top: .4rem; width: .55rem; height: .55rem; background: var(--accent); content: ""; border-radius: 50%; }
+.aurelis-timeline h3 { font-size: clamp(1.7rem,4vw,2.4rem); margin: .3rem 0; }
+.version-nav { margin: 1rem 0 2rem; } .aurelis-timeline p { line-height: 1.7; } .aurelis-timeline h4 { margin-bottom: 0; } .edition-index dt { font-weight: bold; margin-top: 1rem; } .edition-index dd { margin: .35rem 0; }
+details { margin-block: .75rem; padding: .75rem; border-block: 1px solid var(--border); }
+summary { cursor: pointer; }
+</style>

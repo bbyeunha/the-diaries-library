@@ -3,7 +3,7 @@ import appliedArchitectures from '../data/applied-architectures.json';
 import catalog from '../data/formulas.json';
 import { withBase } from './site';
 
-import { isMethodologyId, methodologyRegistry } from './methodology-registry';
+import { isMethodologyId, methodologyRegistry, versionAnchors } from './methodology-registry';
 export { appliedArchitectures };
 export { archiveMethods, methodologyRegistry } from './methodology-registry';
 export const formulas = catalog.entries.map(entry => {
@@ -12,10 +12,11 @@ export const formulas = catalog.entries.map(entry => {
   return { ...entry, name, version };
 });
 export const archiveCopy = catalog.archive;
-export function formulaUrl(slug: string) {
+export function formulaUrl(slug: string, version?: string) {
   if (!isMethodologyId(slug)) throw new Error('Unknown methodology: ' + slug);
   const method = methodologyRegistry[slug];
-  return withBase(method.path) + (method.anchor ? '#' + method.anchor : '');
+  const anchor = (version ? versionAnchors[slug]?.[version] : undefined) ?? method.anchor;
+  return withBase(method.path) + (anchor ? '#' + anchor : '');
 }
 export function relatedAudios(slug: string, audios: CollectionEntry<'audios'>[]) {
   return audios.filter(audio => audio.data.formulaRefs.some(ref => ref.slug === slug));
@@ -37,6 +38,6 @@ export function appliedMethods(
 
     const ref = refs.find(ref => ref.slug === slug);
     if (!ref) throw new Error('Missing applied credit: ' + slug);
-    return { slug, name: ref?.version ? method.name + ' ' + ref.version : method.name, description };
+    return { slug, version: ref.version, name: ref?.version ? method.name + ' ' + ref.version : method.name, description };
   });
 }
