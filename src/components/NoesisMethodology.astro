@@ -1,12 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import Words from './Words.astro';
-import { appliedArchitectures, formulaUrl, methodologyRegistry } from '../lib/formulas';
+import type { CollectionEntry } from 'astro:content';
+import { appliedArchitectures, formulaUrl, appliedMethods } from '../lib/formulas';
 import manuscript from '../assets/audios/noesis/euler.jpg';
 import '../styles/formulas.css';
 import '../styles/applied-architectures.css';
 
+const { entry } = Astro.props as { entry: CollectionEntry<"audios"> };
 const architecture = appliedArchitectures.noesis;
+const methods = appliedMethods(architecture, [entry]);
 ---
 <div class="noesis-methodology-dossier">
   <header class="applied-front">
@@ -25,8 +28,8 @@ const architecture = appliedArchitectures.noesis;
   <section id="convergence" class="convergence" aria-labelledby="convergence-heading">
     <h3 id="convergence-heading"><Words es="Cómo se unen las metodologías" en="How the methods fit together" /></h3>
     <ul class="convergence-map">
-      {Object.entries(architecture.parts).map(([slug, description]) => (
-        <li><a href={formulaUrl(slug)}>{methodologyRegistry[slug as keyof typeof architecture.parts].name}</a><p><Words {...description} /></p></li>
+      {methods.map(({ slug, version, name, description }) => (
+        <li><a href={formulaUrl(slug, version)}>{name}</a><p><Words {...description} /></p></li>
       ))}
     </ul>
     <p class="convergence-result">{architecture.name}</p>

@@ -182,7 +182,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
                       <span data-i18n-lang="en">{entry.data.category.en}</span>
                     </span>
                     <span aria-hidden="true">·</span>
-                    {primary ? <a class="pub-spread__formula" href={formulaUrl(primary.slug)}><span class="sr-only" data-i18n-lang="es">Fórmula de </span><span class="sr-only" data-i18n-lang="en">Formula for </span>{entry.data.series}</a> : <span>{entry.data.series}</span>}
+                    {primary ? <a class="pub-spread__formula" href={formulaUrl(primary.slug, primary.version)}><span class="sr-only" data-i18n-lang="es">Fórmula de </span><span class="sr-only" data-i18n-lang="en">Formula for </span>{entry.data.series}</a> : <span>{entry.data.series}</span>}
                   </div>
                 </div>
 
@@ -203,7 +203,7 @@ function buildSearchCorpus(entry: (typeof allAudios)[number]): string {
                   {entry.data.formula && (
                     <>
                       {' · '}
-                      {primary ? <a href={formulaUrl(primary.slug)}>{entry.data.formula}</a> : entry.data.formula}
+                      {primary ? <a href={formulaUrl(primary.slug, primary.version)}>{entry.data.formula}</a> : entry.data.formula}
                     </>
                   )}
                 </p>

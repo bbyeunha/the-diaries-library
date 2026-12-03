@@ -28,8 +28,8 @@ const featured = archiveMethods.map(id => {
             <div><h2>{f.name}</h2><i>{f.subtitle}</i></div>
           </a>
           <div class="catalog-entry__copy">
-            <p class="classification"><Words {...f.category} /> {f.version && ' · ' + f.version}</p>
-            <p><Words {...f.philosophy[0]} /></p>
+            <p class="classification"><Words {...f.category} /> {f.slug !== 'aurelis' && f.version && ' · ' + f.version}</p>
+            <p><Words {...(f.slug === "aurelis" ? f.philosophy[1] : f.philosophy[0])} /></p>
             <a href={formulaUrl(f.slug)}><Words es={'Explorar ' + f.short} en={'Explore ' + f.short} /> →</a>
           </div>
         </article>

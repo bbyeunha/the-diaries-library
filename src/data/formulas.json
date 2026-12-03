@@ -1,13 +1,13 @@
 {
   "archive": {
     "intro": {
-      "es": "me cuesta un montón visualizar, así que si quiero que algo quede claro, me toca escribir hasta el último detalle. aquí les cuento por qué cada audio me llevó a escribirlo de una forma distinta.",
-      "en": "I’m terrible at picturing things in my head, so if I want something to feel clear, I have to write it down in ridiculous detail. Here’s what made me approach each audio differently."
+      "es": "Aquí guardo las ideas que me ayudan a escribir mis audios. Algunas aparecieron porque quería describir algo con más calma. Otras salieron de volver a un mismo guion y probar qué pasaba si cambiaba una frase.",
+      "en": "This is where I keep the ideas that help me write my audios. Some came from wanting to slow down and describe something properly. Others came from opening the same script again and seeing what happened when I changed a line."
     },
     "note": [
       {
-        "es": "Experimento con distintas formas de escribir mis audios. Sus efectos carecen de validación científica.",
-        "en": "I experiment with different ways of writing my audios. Their effects have not been scientifically validated."
+        "es": "Puedo mostrarles cómo escribo y qué reviso en cada montaje. Las preguntas sobre sus efectos siguen abiertas.",
+        "en": "I can show you how I write and what I check in each edit. Questions about their effects are still open."
       }
     ]
   },
@@ -18,8 +18,8 @@
       "short": "AURELIS",
       "version": "3.3",
       "category": {
-        "es": "Arquitectura general",
-        "en": "General architecture"
+        "es": "ARQUITECTURA GENERAL",
+        "en": "GENERAL ARCHITECTURE"
       },
       "role": "main",
       "subtitle": "the architecture of expansion.",
@@ -32,7 +32,7 @@
         "#F3EBDD"
       ],
       "art": {
-        "title": "The Court of Heaven — Initial G",
+        "title": "The Court of Heaven · Don Silvestro dei Gherarducci, 1371–77",
         "id": "1930.105"
       },
       "related": [
@@ -44,6 +44,10 @@
         {
           "es": "si escribo «quiero mejorar mi memoria» todavía me queda casi todo por decidir. lo mismo me pasa con «quiero tener más presencia» o «quiero aprender otro idioma». AURELIS empieza ahí, cuando me siento a descubrir qué hay dentro de esa idea.",
           "en": "when i write “i want a better memory,” i’ve still got most of the decisions ahead of me. same goes for “i want more presence” or “i want to learn another language.” AURELIS starts there, when i sit down to figure out what’s inside the idea."
+        },
+        {
+          "es": "Cuando hacía audios para mí, a veces bastaba una palabra para saber qué quería decir. Al compartirlos empecé a preguntarme qué podía imaginar alguien que solo tuviera mis palabras. Así fue cambiando AURELIS.",
+          "en": "My earliest scripts made perfect sense to an audience of one. Sharing them made me read them with fresh eyes. AURELIS grew out of all the little things I realized I’d left between the lines."
         }
       ],
       "principles": [
@@ -347,6 +351,10 @@
         {
           "es": "me gusta cuando vuelvo a una idea después de una pausa y encuentro por dónde seguir. me pasa con un tema que estudio, con una rutina que ajusto y con cosas que aprendo al trabajar. a ese regreso, y a lo que puedo conservar mientras avanzo, le hice un espacio con CONTINUUM.",
           "en": "i love coming back to an idea after a break and knowing where to pick it up. it happens with things i study, routines i adjust, and things i learn at work. CONTINUUM makes room for that return and for what i want to keep along the way."
+        },
+        {
+          "es": "En NOESIS, por ejemplo, me interesa que una idea reaparezca después de la primera lectura. Puedo encontrarla al día siguiente en una conversación y probar a explicarla con otras palabras. En el guion, escribo ese regreso como una situación concreta.",
+          "en": "In NOESIS, for example, I wanted an idea to show up again after the first reading. I might come across it in conversation the next day and try to explain it in different words. In the script, I write that return as a concrete situation."
         }
       ],
       "principles": [
@@ -505,6 +513,10 @@
         {
           "es": "a veces quiero escribir sobre las ganas de aprender y también meter un tema que me da curiosidad de verdad. con SKI le hago espacio a ese contenido, ya sea una palabra en otro idioma, una relación entre conceptos o una explicación breve sobre algo que encontré leyendo.",
           "en": "sometimes i want to write about loving to learn and also include something i’m genuinely curious about. SKI makes room for that material, whether it’s a word in another language, a link between concepts or a short explanation of something i came across while reading."
+        },
+        {
+          "es": "En NOESIS separé «explico por qué creo algo» de «una premisa es una razón que sostiene una conclusión». Lo primero me ayuda a escribir una capacidad. Lo segundo me pide comprobar qué significa la palabra antes de ponerla en el guion.",
+          "en": "In NOESIS I separated “I explain why I believe something” from “a premise is a reason that supports a conclusion.” The first helps me write about an ability. The second gives me a word to check before putting it in the script."
         }
       ],
       "principles": [

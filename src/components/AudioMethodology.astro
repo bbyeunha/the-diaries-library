@@ -19,7 +19,7 @@ const refs = entry.data.formulaRefs;
         const name = [method.name, ref.version].filter(Boolean).join(' ');
         return (
           <div>
-            <dt><a href={formulaUrl(ref.slug)}>{name}</a></dt>
+            <dt><a href={formulaUrl(ref.slug, ref.version)}>{name}</a></dt>
             <dd><Words {...ref.application} /></dd>
           </div>
         );

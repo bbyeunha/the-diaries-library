@@ -44,7 +44,7 @@ const dark = { bg: ink, surface: shadow, text: paper, muted: parchment, accent: 
       <ul class="convergence-map">
         {methods.map(method => (
           <li>
-            <a href={formulaUrl(method.slug)}>{method.name} <span aria-hidden="true">↗</span></a>
+            <a href={formulaUrl(method.slug, method.version)}>{method.name} <span aria-hidden="true">↗</span></a>
             <p><Words {...method.description} /></p>
           </li>
         ))}
