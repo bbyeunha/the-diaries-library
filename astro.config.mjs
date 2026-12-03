@@ -5,6 +5,9 @@ export default defineConfig({
   base: '/the-diaries-library',
   output: 'static',
   trailingSlash: 'ignore',
+  devToolbar: {
+    enabled: false,
+  },
   image: {
     layout: 'constrained',
     responsiveStyles: true,
