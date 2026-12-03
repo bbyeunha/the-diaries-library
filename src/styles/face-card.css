@@ -1,0 +1,1250 @@
+.face-card-page {
+  --booking-bg: #0c0c0e;
+  --booking-surface: #17171b;
+  --booking-text: #f2f0eb;
+  --booking-muted: #afada7;
+  --booking-accent: #efece6;
+  --booking-border: #3b3a3f;
+  --booking-paper: #e4e1d9;
+  --booking-ink: #141416;
+  --booking-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  background: var(--booking-bg);
+  color: var(--booking-text);
+}
+
+html[data-theme="light"] .face-card-page {
+  --booking-bg: #e9e6df;
+  --booking-surface: #f4f2ed;
+  --booking-text: #151517;
+  --booking-muted: #4e4d49;
+  --booking-accent: #141416;
+  --booking-border: #b2afa7;
+}
+
+.face-card-page :is(.masthead, .site-footer) {
+  background: var(--booking-bg);
+  color: var(--booking-text);
+  border-color: var(--booking-border);
+}
+.face-card-page :is(.masthead, .site-footer) :is(a, button) {
+  color: var(--booking-text);
+}
+
+.vcpd-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  background: color-mix(in srgb, var(--booking-text) 14%, transparent);
+  pointer-events: none;
+}
+.vcpd-progress__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--booking-muted), var(--booking-text));
+}
+
+.vcpd-room {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(1.5rem, 3.8vw, 3rem) 0 clamp(3.5rem, 7vw, 6.2rem);
+}
+
+.vcpd-shell {
+  position: relative;
+  z-index: 1;
+  width: min(92%, 1240px);
+  margin-inline: auto;
+}
+
+/* ==================== TOPBAR & WANTED BANNER ==================== */
+.vcpd-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--booking-border);
+}
+.vcpd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: system-ui, sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--booking-muted);
+}
+.vcpd-back:hover { color: var(--booking-text); }
+.vcpd-topbar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--booking-mono);
+  font-size: .72rem;
+  letter-spacing: .15em;
+  color: var(--booking-muted);
+}
+.vcpd-topbar__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--booking-text);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--booking-text) 70%, transparent);
+}
+
+.wanted-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem 1.1rem;
+  padding: .58rem 1rem;
+  margin-bottom: clamp(1.6rem, 3.5vw, 2.6rem);
+  background: var(--booking-text);
+  color: var(--booking-bg);
+  font: 700 .78rem/1.2 var(--booking-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.wanted-banner__sep { opacity: .45; }
+
+/* ==================== SECTION 1: HERO + ARCHIVAL MUGSHOT SHEET ==================== */
+.vcpd-hero {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.24fr);
+  gap: clamp(2rem, 5vw, 4.2rem);
+}
+.vcpd-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .85rem;
+  font: 700 .76rem/1.3 var(--booking-mono);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--booking-muted);
+}
+.vcpd-hero h1 {
+  color: var(--booking-text);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.5rem, 6.5vw, 6.2rem);
+  font-weight: 500;
+  line-height: .82;
+  letter-spacing: -.045em;
+  margin: 0 0 1.2rem;
+}
+.vcpd-hero h1 em { font-style: italic; font-weight: 400; }
+.vcpd-subtitle {
+  font: italic 600 clamp(1.3rem, 2.1vw, 1.78rem)/1.2 "Cormorant Garamond", Georgia, serif;
+  border-top: 1px solid var(--booking-border);
+  width: fit-content;
+  padding-top: .65rem;
+  margin: 0 0 .85rem;
+  color: var(--booking-text);
+}
+.vcpd-description {
+  color: var(--booking-muted);
+  font: 400 1.02rem/1.62 Lora, Georgia, serif;
+  max-width: 37ch;
+  margin: 0 0 1.4rem;
+}
+
+.vcpd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1.3rem;
+}
+.vcpd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .75rem 1.05rem;
+  font: 700 .82rem/1.2 var(--booking-mono);
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: opacity .18s ease, border-color .18s ease;
+}
+.vcpd-btn--yt {
+  background: var(--booking-text);
+  color: var(--booking-bg);
+}
+.vcpd-btn--yt:hover { opacity: .85; }
+.vcpd-btn--outline {
+  background: var(--booking-surface);
+  color: var(--booking-text);
+  border: 1px solid var(--booking-border);
+}
+.vcpd-btn--outline:hover { border-color: var(--booking-text); }
+
+.vcpd-stamp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: 1.15rem;
+}
+.vcpd-stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .34rem .62rem;
+  border: 1px dashed var(--booking-border);
+  background: var(--booking-surface);
+  color: var(--booking-text);
+  text-decoration: none;
+  font-size: .72rem;
+  transition: border-color .18s ease;
+}
+.vcpd-stamp-pill:hover { border-color: var(--booking-text); }
+.vcpd-stamp-pill__name {
+  font-family: var(--booking-mono);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.vcpd-stamp-pill__role { color: var(--booking-muted); }
+
+.vcpd-meta-line {
+  margin: 0;
+  font-family: var(--booking-mono);
+  font-size: .76rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--booking-muted);
+}
+
+/* Archival Police Identification Sheet (No tape here, metallic paperclip + fingerprints) */
+.mugshot-sheet {
+  position: relative;
+  background: var(--booking-paper);
+  color: var(--booking-ink);
+  border: 1px solid #aaa79e;
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .52);
+  padding: .78rem;
+  transform: rotate(.25deg);
+}
+.mugshot-sheet__clip {
+  position: absolute;
+  top: -24px;
+  left: 20px;
+  width: 34px;
+  height: 70px;
+  z-index: 8;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, .5));
+  pointer-events: none;
+}
+.mugshot-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  padding: .25rem .3rem .65rem 2.75rem;
+  border-bottom: 2px solid #171717;
+  margin-bottom: .6rem;
+}
+.mugshot-sheet__head h2 {
+  margin: 0;
+  color: #141416;
+  font: 700 .88rem/1.15 var(--booking-mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.mugshot-sheet__head span {
+  display: block;
+  font: 700 .66rem/1.3 var(--booking-mono);
+  letter-spacing: .14em;
+  color: #504e48;
+}
+.mugshot-sheet__badge {
+  background: #141416;
+  color: #e4e1d9 !important;
+  padding: .35rem .62rem;
+  flex-shrink: 0;
+}
+
+.mugshot-lineup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px minmax(0, .92fr);
+  background: #141417;
+  border: 1.5px solid #171717;
+}
+.mugshot-cam { margin: 0; min-width: 0; position: relative; }
+.mugshot-cam figcaption {
+  background: #141417;
+  color: #f1eee7;
+  display: flex;
+  justify-content: space-between;
+  gap: .35rem;
+  padding: .42rem .55rem;
+  font: 700 .68rem/1.2 var(--booking-mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-bottom: 1px solid rgba(240, 239, 234, .18);
+  white-space: nowrap;
+}
+.mugshot-cam__frame { position: relative; overflow: hidden; }
+.mugshot-cam img {
+  width: 100%;
+  height: clamp(275px, 29vw, 405px);
+  display: block;
+  object-fit: cover;
+}
+.mugshot-cam--front img { object-position: 50% 12%; }
+.mugshot-cam--angle img { object-position: 54% 26%; }
+
+.mugshot-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.mugshot-grid-lines span {
+  display: block;
+  border-top: 1px solid rgba(240, 239, 234, .3);
+}
+
+.mugshot-pole {
+  background: #101013;
+  border-left: 1px solid rgba(240, 239, 234, .28);
+  border-right: 1px solid rgba(240, 239, 234, .28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding-top: 1.65rem;
+  color: #f0efea;
+  font: 700 .62rem/1 var(--booking-mono);
+}
+.mugshot-watermark {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 88px;
+  height: auto;
+  transform: rotate(-10deg);
+  opacity: .56;
+  pointer-events: none;
+}
+
+.mugshot-placard {
+  position: absolute;
+  z-index: 4;
+  bottom: .75rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.6deg);
+  width: max-content;
+  max-width: calc(100% - 1.2rem);
+  padding: .42rem clamp(.75rem, 2vw, 1.5rem) .48rem;
+  border: 1px solid #686868;
+  background: #141417;
+  color: #f4f2ed;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, .55);
+}
+.mugshot-placard__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 700 .66rem/1.2 var(--booking-mono);
+  letter-spacing: .12em;
+  color: #cfccc4;
+}
+.mugshot-placard strong {
+  display: block;
+  border-top: 1px solid #595960;
+  margin-top: .22rem;
+  padding-top: .16rem;
+  font: 600 clamp(1.32rem, 2.5vw, 2.15rem)/1.04 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .07em;
+}
+
+.mugshot-vitals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin: .65rem 0 0;
+  padding: .5rem .25rem;
+  border-top: 1px solid #aaa79e;
+  border-bottom: 1px solid #aaa79e;
+  font-family: var(--booking-mono);
+}
+.mugshot-vitals div + div {
+  border-left: 1px solid #aaa79e;
+  padding-left: .55rem;
+}
+.mugshot-vitals dt {
+  font-size: .64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #504e48;
+}
+.mugshot-vitals dd {
+  margin: .18rem 0 0;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #141416;
+}
+
+.mugshot-prints {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .6rem;
+}
+.mugshot-print-box {
+  border: 1px solid #96938a;
+  background: rgba(255, 255, 255, .36);
+  padding: .28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+}
+.mugshot-print-box svg { width: 34px; height: 38px; }
+.mugshot-print-box span {
+  font: 700 .62rem/1 var(--booking-mono);
+  letter-spacing: .08em;
+  color: #27272d;
+}
+
+/* ==================== SECTION 2: YOUTUBE EVIDENCE CARD + TYPEWRITTEN MEMO ==================== */
+.evidence-locker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3.8vw, 2.8rem);
+  align-items: stretch;
+  margin-top: clamp(3rem, 6vw, 4.8rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--booking-border);
+  scroll-margin-top: 2rem;
+}
+
+.yt-evidence-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--booking-surface);
+  border: 1px solid var(--booking-border);
+  padding: .65rem;
+  text-decoration: none;
+  color: var(--booking-text);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.yt-evidence-card:hover {
+  border-color: var(--booking-text);
+  transform: translateY(-2px);
+}
+.yt-evidence-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 0 .2rem .55rem;
+  font: 700 .7rem/1.2 var(--booking-mono);
+  letter-spacing: .12em;
+  color: var(--booking-muted);
+}
+.yt-evidence-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--booking-border);
+  background: #0a0a0c;
+}
+.yt-evidence-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+.yt-evidence-card:hover .yt-evidence-card__media img { transform: scale(1.03); }
+.yt-evidence-card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 11, .92) 60%);
+  color: #f2f0eb;
+}
+.yt-evidence-card__play {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 50%;
+  border: 1.5px solid #f2f0eb;
+  background: rgba(12, 12, 14, .82);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .92rem;
+  flex-shrink: 0;
+}
+.yt-evidence-card__overlay strong {
+  display: block;
+  font: italic 600 1.25rem/1.15 "Cormorant Garamond", Georgia, serif;
+}
+.yt-evidence-card__overlay span {
+  font: 700 .72rem/1.3 var(--booking-mono);
+  letter-spacing: .08em;
+  color: #cfccc4;
+}
+
+.case-memo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.3rem, 2.8vw, 1.9rem);
+  background: var(--booking-surface);
+  border: 1px solid var(--booking-border);
+  border-left: 3px solid var(--booking-text);
+}
+.case-memo__header {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .65rem;
+  margin-bottom: .85rem;
+  border-bottom: 1px dashed var(--booking-border);
+  font: 700 .72rem/1.2 var(--booking-mono);
+  letter-spacing: .12em;
+  color: var(--booking-muted);
+}
+.case-memo h2 {
+  margin: 0 0 .85rem;
+  font: 500 clamp(1.85rem, 3.2vw, 2.7rem)/1.02 "Cormorant Garamond", Georgia, serif;
+  color: var(--booking-text);
+}
+.case-memo__body p {
+  margin: 0 0 .85rem;
+  font-size: .98rem;
+  line-height: 1.66;
+  color: var(--booking-muted);
+}
+.case-memo__body a { color: var(--booking-text); text-underline-offset: .2em; }
+.case-memo__heads-up {
+  margin: .5rem 0 1rem;
+  padding: .85rem 1rem;
+  background: color-mix(in srgb, var(--booking-text) 6%, var(--booking-bg));
+  border: 1px solid var(--booking-border);
+  font-size: .9rem;
+  line-height: 1.56;
+  color: var(--booking-text);
+}
+.case-memo__heads-up strong {
+  display: block;
+  font: 700 .72rem/1.3 var(--booking-mono);
+  letter-spacing: .12em;
+  color: var(--booking-muted);
+  margin-bottom: .3rem;
+}
+.case-memo__footer {
+  padding-top: .75rem;
+  border-top: 1px solid color-mix(in srgb, var(--booking-border) 60%, transparent);
+}
+.vcpd-inline-link {
+  font-family: var(--booking-mono);
+  font-size: .74rem;
+  color: var(--booking-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--booking-border);
+  padding-bottom: 2px;
+}
+.vcpd-inline-link:hover { color: var(--booking-text); border-bottom-color: var(--booking-text); }
+
+/* ==================== SECTION 3: EVIDENCE PINBOARD & CHARGE SHEET ==================== */
+.evidence-pinboard {
+  margin-top: clamp(3rem, 6vw, 4.8rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--booking-border);
+  scroll-margin-top: 2rem;
+}
+.vcpd-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.45rem;
+}
+.vcpd-section-head h2 {
+  margin: 0;
+  font: 500 clamp(2.1rem, 4vw, 3.4rem)/1 "Cormorant Garamond", Georgia, serif;
+  color: var(--booking-text);
+}
+.evidence-pinboard__hint {
+  margin: 0;
+  font: 600 1.4rem/1 "Caveat", cursive;
+  color: var(--booking-muted);
+}
+
+.pinboard-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--booking-surface);
+  border: 1px solid var(--booking-border);
+}
+
+.pinboard-polaroids {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.vcpd-polaroid {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: .58rem .58rem 1.18rem;
+  background: var(--booking-paper);
+  color: var(--booking-ink);
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .44);
+  transform: rotate(var(--tilt, 0deg));
+  text-decoration: none;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.vcpd-polaroid--link:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .62);
+}
+.vcpd-polaroid__photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #101013;
+  border: 1px solid rgba(18, 18, 22, .22);
+}
+.vcpd-polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.08);
+}
+.vcpd-polaroid__tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  background: rgba(12, 12, 14, .82);
+  color: #f0efea;
+  font: 700 .62rem/1.3 var(--booking-mono);
+  letter-spacing: .12em;
+}
+.vcpd-polaroid__caption { padding-top: .56rem; text-align: center; }
+.vcpd-polaroid__hand { font: 600 1.44rem/1.05 "Caveat", cursive; color: #16161a; }
+
+.vcpd-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 22px;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, .35);
+}
+.vcpd-tape--masking {
+  background: linear-gradient(135deg, rgba(242, 238, 228, .88), rgba(212, 207, 196, .74));
+  border-top: 1px solid rgba(255, 255, 255, .65);
+}
+.vcpd-tape--noir {
+  background: linear-gradient(135deg, rgba(46, 46, 52, .88), rgba(24, 24, 28, .84));
+  border-top: 1px solid rgba(240, 239, 234, .28);
+}
+.vcpd-tape-corner {
+  position: absolute;
+  width: 54px;
+  height: 17px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(242, 238, 228, .86), rgba(212, 207, 196, .72));
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .3);
+}
+.vcpd-tape-corner--tl { left: -12px; top: 5px; transform: rotate(-32deg); }
+.vcpd-tape-corner--br { right: -12px; bottom: 7px; transform: rotate(-32deg); }
+
+.pinboard-plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+}
+.evidence-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem;
+  background: var(--booking-bg);
+  border: 1px solid var(--booking-border);
+  text-decoration: none;
+  color: var(--booking-text);
+  transition: border-color .2s ease;
+}
+.evidence-plate:hover { border-color: var(--booking-text); }
+.evidence-plate__photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--booking-border);
+}
+.evidence-plate__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.08);
+}
+.evidence-plate__meta span {
+  display: block;
+  font: 700 .66rem/1.3 var(--booking-mono);
+  letter-spacing: .14em;
+  color: var(--booking-muted);
+  margin-bottom: .35rem;
+}
+.evidence-plate__meta strong {
+  display: block;
+  font: 600 1.4rem/1.12 "Cormorant Garamond", Georgia, serif;
+}
+
+/* Ruled Charge Sheet Ledger */
+.charge-ledger {
+  border: 1px solid var(--booking-border);
+  background: var(--booking-bg);
+}
+.charge-ledger__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem 1rem;
+  background: var(--booking-text);
+  color: var(--booking-bg);
+  font: 700 .72rem/1.2 var(--booking-mono);
+  letter-spacing: .14em;
+}
+.charge-ledger__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.charge-ledger__list li + li {
+  border-top: 1px solid color-mix(in srgb, var(--booking-border) 65%, transparent);
+}
+.charge-ledger__list a {
+  display: grid;
+  grid-template-columns: 78px minmax(9rem, .7fr) minmax(0, 1.5fr) 24px;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .85rem 1rem;
+  text-decoration: none;
+  color: var(--booking-text);
+  transition: background .18s ease;
+}
+.charge-ledger__list a:hover {
+  background: color-mix(in srgb, var(--booking-text) 6%, transparent);
+}
+.charge-ledger__code {
+  font: 700 .72rem/1 var(--booking-mono);
+  letter-spacing: .12em;
+  color: var(--booking-muted);
+}
+.charge-ledger__name {
+  font: 600 1.3rem/1.15 "Cormorant Garamond", Georgia, serif;
+}
+.charge-ledger__desc {
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--booking-muted);
+}
+.charge-ledger__go {
+  text-align: right;
+  font-family: var(--booking-mono);
+  color: var(--booking-muted);
+}
+
+/* ==================== SECTION 4: FULL BENEFITS DOSSIER ==================== */
+.dossier-reader {
+  margin-top: clamp(3rem, 6vw, 4.8rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--booking-border);
+  scroll-margin-top: 1.5rem;
+}
+.dossier-reader__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--booking-border);
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.45rem;
+}
+.dossier-reader__heading h2 {
+  margin: 0;
+  font: 500 clamp(2.1rem, 4vw, 3.5rem)/1 "Cormorant Garamond", Georgia, serif;
+  color: var(--booking-text);
+}
+.dossier-heading-formulas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vcpd-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .42rem .78rem;
+  font-family: var(--booking-mono);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--booking-text);
+  background: var(--booking-surface);
+  border: 1px solid var(--booking-border);
+}
+.vcpd-chip-link:hover { border-color: var(--booking-text); }
+
+.dossier-controls-wrap {
+  position: sticky;
+  top: .75rem;
+  z-index: 30;
+  margin-bottom: 2rem;
+  background: color-mix(in srgb, var(--booking-surface) 94%, transparent);
+  border: 1px solid var(--booking-border);
+  border-top: 2px solid var(--booking-text);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
+}
+.dossier-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem 1rem;
+  padding: .65rem .85rem;
+}
+.dossier-search {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex: 1 1 16rem;
+  min-width: 0;
+  color: var(--booking-muted);
+}
+.dossier-search__input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--booking-text);
+  font: inherit;
+  font-size: .92rem;
+  outline: none;
+}
+.dossier-search__input::placeholder { color: var(--booking-muted); opacity: .78; }
+.dossier-search__stepper { display: inline-flex; align-items: center; gap: .3rem; flex-shrink: 0; }
+.dossier-search__count {
+  font-family: var(--booking-mono);
+  font-size: .74rem;
+  color: var(--booking-text);
+  padding-inline: .25rem;
+  white-space: nowrap;
+}
+
+.dossier-controls__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.dossier-ctrl-btn,
+.dossier-aa-trigger {
+  appearance: none;
+  cursor: pointer;
+  font-family: system-ui, sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--booking-text);
+  background: color-mix(in srgb, var(--booking-bg) 75%, transparent);
+  border: 1px solid var(--booking-border);
+  padding: .42rem .72rem;
+}
+.dossier-ctrl-btn:hover:not(:disabled),
+.dossier-aa-trigger:hover,
+.dossier-aa-trigger[aria-expanded='true'],
+.dossier-ctrl-btn[aria-pressed='true'] {
+  border-color: var(--booking-text);
+  background: color-mix(in srgb, var(--booking-text) 10%, var(--booking-bg));
+}
+.dossier-ctrl-btn:disabled { opacity: .4; cursor: not-allowed; }
+.dossier-ctrl-btn--icon { padding: .3rem .52rem; }
+.dossier-aa-trigger {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: .3rem .72rem;
+}
+.dossier-aa-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.2rem;
+  padding: .75rem .85rem;
+  border-top: 1px solid var(--booking-border);
+  background: color-mix(in srgb, var(--booking-bg) 82%, transparent);
+}
+.dossier-aa-panel[hidden] { display: none; }
+.dossier-aa-group { display: flex; align-items: center; gap: .65rem; }
+.dossier-aa-group__label {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--booking-muted);
+}
+.dossier-aa-options { display: inline-flex; gap: .35rem; }
+
+.dossier-reader__grid {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 1fr) minmax(0, 3.1fr);
+  gap: clamp(1.7rem, 5vw, 5.2rem);
+  align-items: start;
+}
+.dossier-toc {
+  position: sticky;
+  top: 7.4rem;
+  border-top: 2px solid var(--booking-text);
+  padding-top: 1rem;
+}
+.dossier-toc .vcpd-kicker { margin-bottom: .65rem; }
+.dossier-toc ul { margin: 0; padding: 0; list-style: none; }
+.dossier-toc li + li { border-top: 1px solid color-mix(in srgb, var(--booking-border) 55%, transparent); }
+.dossier-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .56rem 0;
+  font-size: .9rem;
+  text-decoration: none;
+  color: var(--booking-muted);
+}
+.dossier-toc a:hover,
+.dossier-toc a[aria-current='true'] { color: var(--booking-text); font-weight: 600; }
+.dossier-toc__num {
+  font-family: var(--booking-mono);
+  font-size: .68rem;
+  color: var(--booking-muted);
+  flex-shrink: 0;
+}
+
+.dossier-benefits {
+  --reading-size: 1.05rem;
+  max-width: 74ch;
+  color: var(--booking-text);
+  font-size: var(--reading-size);
+  line-height: 1.76;
+}
+.dossier-benefits .dossier-chapter {
+  position: relative;
+  overflow: hidden;
+  background: var(--booking-surface);
+  border: 1px solid var(--booking-border);
+  margin-bottom: 1.25rem;
+  scroll-margin-top: 6rem;
+}
+.dossier-benefits .dossier-chapter::after {
+  content: attr(data-watermark);
+  position: absolute;
+  right: .85rem;
+  bottom: -.35rem;
+  font: italic 600 4.5rem/1 "Cormorant Garamond", Georgia, serif;
+  color: var(--booking-text);
+  opacity: .05;
+  pointer-events: none;
+  user-select: none;
+}
+.dossier-benefits .dossier-chapter__summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--booking-text) 6%, var(--booking-surface)) 0%, var(--booking-surface) 60%);
+  user-select: none;
+}
+.dossier-benefits .dossier-chapter__summary::-webkit-details-marker { display: none; }
+.dossier-benefits .dossier-chapter__heading { display: flex; align-items: baseline; gap: .8rem; min-width: 0; }
+.dossier-benefits .dossier-chapter__num {
+  font-family: var(--booking-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--booking-muted);
+  flex-shrink: 0;
+}
+.dossier-benefits .dossier-chapter__title {
+  margin: 0;
+  font: 500 clamp(1.5rem, 2.7vw, 2.25rem)/1.08 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.02em;
+  color: var(--booking-text);
+}
+.dossier-benefits .dossier-chapter__actions { display: inline-flex; align-items: center; gap: .55rem; flex-shrink: 0; }
+.dossier-benefits .dossier-anchor-btn {
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--booking-border);
+  color: var(--booking-muted);
+  font-family: var(--booking-mono);
+  font-size: .78rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dossier-benefits .dossier-anchor-btn:hover { border-color: var(--booking-text); color: var(--booking-text); }
+.dossier-benefits .dossier-chapter__chevron {
+  width: .58rem;
+  height: .58rem;
+  border-right: 1.8px solid var(--booking-text);
+  border-bottom: 1.8px solid var(--booking-text);
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+  margin-right: .2rem;
+}
+.dossier-benefits .dossier-chapter[open] .dossier-chapter__chevron {
+  transform: rotate(-135deg);
+  margin-top: .25rem;
+}
+.dossier-benefits .dossier-chapter__body {
+  position: relative;
+  z-index: 1;
+  padding: .45rem 1.3rem 1.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--booking-border) 65%, transparent);
+}
+.dossier-benefits .dossier-chapter__body ul { padding-inline-start: 1.2rem; margin: .7rem 0; }
+.dossier-benefits .dossier-chapter__body li + li { margin-top: .68rem; }
+.dossier-benefits .dossier-chapter__body strong { color: var(--booking-text); }
+.dossier-benefits .dossier-chapter__body blockquote {
+  background: var(--booking-paper);
+  color: var(--booking-ink);
+  border-left: 3px solid #2e2e34;
+  margin: 1rem 0 .25rem;
+  padding: .95rem 1.2rem;
+}
+.dossier-benefits .dossier-chapter__body blockquote p {
+  font: italic 600 1.42rem/1.22 "Cormorant Garamond", Georgia, serif;
+  margin: 0 0 .45rem;
+}
+.dossier-benefits .dossier-chapter__body cite {
+  font: 700 .78rem/1.3 var(--booking-mono);
+  color: #4f4e4a;
+  font-style: normal;
+}
+
+.dossier-benefits .booking-combinations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--booking-border);
+  border: 1px solid var(--booking-border);
+  list-style: none;
+  padding: 0;
+  margin: 1.05rem 0 0;
+}
+.dossier-benefits .booking-combinations li {
+  background: var(--booking-bg);
+  padding: .85rem .95rem 1rem;
+  margin: 0;
+}
+.dossier-benefits .booking-combinations strong {
+  display: block;
+  margin-bottom: .3rem;
+  font: 600 1.28rem/1.15 "Cormorant Garamond", Georgia, serif;
+}
+.dossier-benefits .booking-combinations span {
+  font-size: .9rem;
+  line-height: 1.54;
+  color: var(--booking-muted);
+}
+
+.dossier-benefits .dossier-interlude {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 215px;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 2.2rem 0 2.4rem;
+  padding: 1.45rem 1.55rem;
+  background: var(--booking-surface);
+  border: 1px solid var(--booking-border);
+  border-left: 3px solid var(--booking-text);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .26);
+}
+.dossier-benefits .dossier-interlude[hidden] { display: none; }
+.dossier-benefits .dossier-interlude__tag {
+  display: inline-block;
+  font-family: var(--booking-mono);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--booking-muted);
+  margin-bottom: .5rem;
+}
+.dossier-benefits .dossier-interlude__note {
+  margin: 0 0 .6rem;
+  font-size: .97rem;
+  line-height: 1.66;
+  color: var(--booking-text);
+}
+.dossier-benefits .dossier-interlude__sig {
+  font: 600 1.45rem/1 "Caveat", cursive;
+  color: var(--booking-text);
+}
+.dossier-benefits .vcpd-polaroid--compact { padding: .48rem .48rem 1rem; }
+.dossier-benefits .vcpd-polaroid--compact .vcpd-polaroid__hand { font-size: 1.25rem; }
+
+.dossier-benefits mark.doc-hit {
+  background: color-mix(in srgb, var(--booking-text) 24%, transparent);
+  color: inherit;
+  padding: 0 .14em;
+}
+.dossier-benefits mark.doc-hit--active {
+  background: var(--booking-text);
+  color: var(--booking-bg);
+}
+
+/* ==================== SECTION 5: CASE CLOSED COLOPHON ==================== */
+.vcpd-colophon {
+  margin-top: clamp(3.5rem, 7vw, 5.2rem);
+  padding: 2.4rem 1.4rem 1.4rem;
+  text-align: center;
+  border-top: 1px solid var(--booking-border);
+}
+.vcpd-colophon__stamp {
+  width: 112px;
+  height: auto;
+  color: var(--booking-muted);
+  opacity: .55;
+  transform: rotate(-8deg);
+  margin: 0 auto .9rem;
+  display: block;
+}
+.vcpd-colophon__quote {
+  margin: 0;
+  font: italic 500 clamp(1.8rem, 3.2vw, 2.55rem)/1.1 "Cormorant Garamond", Georgia, serif;
+  color: var(--booking-text);
+}
+.vcpd-colophon__sub {
+  margin: .5rem 0 1.6rem;
+  font: 700 .78rem/1.3 var(--booking-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--booking-muted);
+}
+.vcpd-colophon__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1020px) {
+  .vcpd-hero,
+  .evidence-locker,
+  .pinboard-plates { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .vcpd-topbar__code { font-size: .64rem; letter-spacing: .12em; }
+  .dossier-reader__grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .dossier-toc { position: static; }
+  .dossier-toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .dossier-toc li + li { border: 0; }
+  .charge-ledger__list a {
+    grid-template-columns: 64px minmax(0, 1fr) 20px;
+    gap: .25rem .7rem;
+  }
+  .charge-ledger__desc {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .vcpd-shell { width: min(93%, 1240px); }
+  .wanted-banner { font-size: .66rem; letter-spacing: .1em; padding: .5rem .65rem; gap: .3rem .6rem; }
+  .vcpd-hero h1 { font-size: clamp(3.15rem, 12vw, 4.8rem); }
+  .vcpd-actions .vcpd-btn { flex: 1 1 auto; justify-content: center; padding: .68rem .85rem; }
+
+  .mugshot-sheet { transform: none; }
+  .mugshot-cam img { height: clamp(210px, 50vw, 330px); }
+  .mugshot-vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .mugshot-vitals div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .mugshot-prints { gap: .35rem; }
+
+  .pinboard-polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+  .pinboard-polaroids .vcpd-polaroid:last-child {
+    grid-column: 1 / -1;
+    max-width: 14.5rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .evidence-plate { grid-template-columns: 1fr; }
+
+  .dossier-controls { gap: .55rem; padding: .6rem .7rem; }
+  .dossier-search { flex: 1 1 100%; padding-bottom: .35rem; border-bottom: 1px solid color-mix(in srgb, var(--booking-border) 60%, transparent); }
+  .dossier-controls__actions { width: 100%; justify-content: space-between; }
+  .dossier-ctrl-btn { flex: 1 1 auto; text-align: center; padding: .4rem .55rem; font-size: .75rem; }
+
+  .dossier-toc ul { grid-template-columns: 1fr; }
+  .dossier-benefits .dossier-chapter__summary { padding: .9rem 1rem; }
+  .dossier-benefits .dossier-chapter__title { font-size: clamp(1.32rem, 5.4vw, 1.8rem); }
+  .dossier-benefits .dossier-chapter__body { padding: .35rem 1rem 1.15rem; }
+  .dossier-benefits .booking-combinations { grid-template-columns: 1fr; }
+  .dossier-benefits .dossier-interlude {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 1.2rem 1.1rem 1.3rem;
+    gap: 1.15rem;
+  }
+  .dossier-benefits .vcpd-polaroid--compact { max-width: 210px; width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .mugshot-sheet__head { padding-left: 2.35rem; }
+  .mugshot-cam figcaption { font-size: .6rem; padding: .35rem .38rem; }
+  .mugshot-placard strong { font-size: 1.25rem; }
+}
+
+@media (max-width: 370px) {
+  .pinboard-polaroids { grid-template-columns: 1fr; }
+}
+/* Prints filed together on one photographic contact sheet. */
+.pinboard-polaroids { background:#202022; padding:clamp(.65rem,1.6vw,1.3rem); gap:3px; border-block:5px double #898781; }
+.pinboard-polaroids .vcpd-polaroid { margin:0; padding:.38rem; transform:none; border-radius:0; box-shadow:none; background:#202022; }
+.pinboard-polaroids .vcpd-polaroid__caption { text-align:left; padding:.55rem .15rem; border-bottom:1px solid #777; }
+.pinboard-polaroids .vcpd-polaroid__hand { font:500 .9rem/1.35 'Courier New',monospace; color:#eeeae3; }
+.pinboard-polaroids .vcpd-polaroid:hover,.pinboard-polaroids .vcpd-polaroid:focus-visible { background:#38383a; }

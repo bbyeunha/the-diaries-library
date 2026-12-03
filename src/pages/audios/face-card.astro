@@ -1,0 +1,1083 @@
+---
+import '@fontsource/caveat/latin-400.css';
+import '@fontsource/caveat/latin-600.css';
+
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import AudioMethodology from '../../components/AudioMethodology.astro';
+import FaceCardContactSheet from '../../components/FaceCardContactSheet.astro';
+import FaceCardBackdrop from '../../components/FaceCardBackdrop.astro';
+import ManualCopy from '../../components/ManualCopy.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formulaUrl, methodologyRegistry } from '../../lib/formulas';
+import { withBase } from '../../lib/site';
+import { UI } from '../../lib/i18n';
+
+import front from '../../assets/audios/face-card/front.webp';
+import lookback from '../../assets/audios/face-card/lookback.webp';
+import detail from '../../assets/audios/face-card/detail.webp';
+import flash from '../../assets/audios/face-card/flash.webp';
+import garage from '../../assets/audios/face-card/garage.webp';
+import neonSleek from '../../assets/audios/face-card/neon-sleek.jpg';
+import pinkShades from '../../assets/audios/face-card/pink-shades.jpg';
+import carPonytail from '../../assets/audios/face-card/car-ponytail.jpg';
+import bandanaChains from '../../assets/audios/face-card/bandana-chains.jpg';
+import '../../styles/face-card.css';
+
+const entry = await getEntry('audios', 'face-card');
+if (!entry) throw new Error('Missing Face Card edition');
+const { description, cover, theme } = entry.data;
+const { Content, headings } = await render(entry);
+
+const youtubeUrl = entry.data.youtubeUrl || 'https://youtu.be/TpofIaWAunE';
+
+const chapters = headings
+  .filter(({ depth }) => depth === 2)
+  .map(({ slug, text }, idx) => {
+    const [es, en] = text.split(' / ');
+    return {
+      slug,
+      num: String(idx + 1).padStart(2, '0'),
+      es: es?.trim() || text,
+      en: (en ?? es)?.trim() || text,
+    };
+  });
+
+const formulaLinks = entry.data.formulaRefs.map((ref) => ({
+  name: [methodologyRegistry[ref.slug].name, ref.version].filter(Boolean).join(' '),
+  href: formulaUrl(ref.slug),
+  roleEs: { main: 'Composición', technique: 'Técnica', reinforcement: 'Continuidad' }[ref.role],
+  roleEn: { main: 'Composition', technique: 'Technique', reinforcement: 'Continuity' }[ref.role],
+}));
+
+const contactPrints = [
+  {image:pinkShades, es:'cero culpa', en:'who, me?', altEs:'Por encima de las gafas', altEn:'Over the shades', chapter:chapters[2].slug, position:'50% 25%'},
+  {image:flash, es:'sin avisar', en:'last night in vice', altEs:'Retrato con flash', altEn:'Flash portrait', chapter:chapters[4].slug, position:'50% 22%'},
+  {image:carPonytail, es:'de copiloto', en:'riding shotgun', altEs:'Por encima del hombro', altEn:'Over her shoulder', chapter:chapters[5].slug, position:'50% 22%'},
+  {image:neonSleek, es:'pasada la una', en:'last call', altEs:'Raya al centro', altEn:'Center part', chapter:chapters[5].slug, position:'50% 18%'},
+  {image:bandanaChains, es:'calor de vice', en:'silver on black', altEs:'Pañuelo y cadenas', altEn:'Bandana and chains', chapter:chapters[6].slug, position:'50% 20%'},
+];
+
+const chargeRows = [
+  {
+    chapter: chapters[0],
+    code: 'REF-01',
+    titleEs: 'A tu manera',
+    titleEn: 'On your terms',
+    descEs: 'Te quedas con todo o agarras nada más lo que te guste, cero presión.',
+    descEn: 'Take the whole look or just cherry-pick the bits you actually want.',
+  },
+  {
+    chapter: chapters[1],
+    code: 'REF-02',
+    titleEs: 'Pómulos y contorno',
+    titleEn: 'Face card math',
+    descEs: 'Óvalo suave, pómulos altos y esa línea de la mandíbula cuando gira de lado.',
+    descEn: 'High cheekbones, soft jaw & that clean angle when she turns her head.',
+  },
+  {
+    chapter: chapters[2],
+    code: 'REF-03',
+    titleEs: 'La mirada',
+    titleEn: 'The stare',
+    descEs: 'Ojos almendrados, café bien oscuro al sol y cejas con ese arco que habla solo.',
+    descEn: 'Deep brown almond eyes, lifted lashes & brows that do half the talking.',
+  },
+  {
+    chapter: chapters[4],
+    code: 'REF-04',
+    titleEs: 'Los tres lunares',
+    titleEn: 'Three little marks',
+    descEs: 'Piel cálida y sus tres marquitas de siempre junto al labio, mejilla y mentón.',
+    descEn: 'Warm glow plus those exact three beauty marks in all the right spots.',
+  },
+  {
+    chapter: chapters[5],
+    code: 'REF-05',
+    titleEs: 'Pelo y silueta',
+    titleEn: 'Hair & curves',
+    descEs: 'Raya al centro o coleta con rizos, cintura marcada y paso seguro.',
+    descEn: 'Sleek middle part or messy curls, toned waist & an unbothered walk.',
+  },
+  {
+    chapter: chapters[7],
+    code: 'REF-06',
+    titleEs: 'Voz y chispa',
+    titleEn: 'Voice & edge',
+    descEs: 'Risa fácil, respuestas rápidas y esa seguridad tranquila sin forzar nada.',
+    descEn: 'Quick comeback, easy laugh & calm confidence without trying too hard.',
+  },
+];
+
+const interludes = [
+  {
+    afterChapterIndex: 2, // After Mirada, pestañas y cejas
+    tagEs: 'PRECINCT NOTE · 01',
+    tagEn: 'PRECINCT NOTE · 01',
+    noteEs: 'Me gusta esta toma porque parece que está a punto de decir algo.',
+    noteEn: 'I like this shot because she looks like she’s about to say something.',
+    img: detail,
+    alt: 'Primer plano de los ojos, labios y lunares de Lucía Caminos.',
+    handEs: 'un detalle suyo ♡',
+    handEn: 'signature detail ♡',
+    tilt: '-2.1deg',
+    tape: 'masking',
+    pos: '50% 34%',
+  },
+  {
+    afterChapterIndex: 5, // After Cabello y versatilidad
+    tagEs: 'PRECINCT NOTE · 02',
+    tagEn: 'PRECINCT NOTE · 02',
+    noteEs: 'Me gusta la coleta, pero para la ficha siempre vuelvo a la melena suelta.',
+    noteEn: 'I love the ponytail, but I keep coming back to the shot with her hair down.',
+    img: garage,
+    alt: 'Lucía Caminos con ondas sueltas fuera de cámara.',
+    handEs: 'desde cualquier ángulo',
+    handEn: 'from every angle',
+    tilt: '2.3deg',
+    tape: 'noir',
+    pos: '50% 20%',
+  },
+];
+
+const pageTitle = 'face card: wanted in vice city. ♡ lucia caminos look-alike | The Diaries Library';
+const ogImage = Astro.site ? new URL(cover.src, Astro.site).href : cover.src;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description.es}
+  ogImage={ogImage}
+  pageTheme={theme}
+  bodyClass="face-card-page"
+>
+  <div class="vcpd-progress" aria-hidden="true">
+    <div class="vcpd-progress__bar" id="vcpd-progress-bar"></div>
+  </div>
+
+  <article class="vcpd-room" id="top">
+    <FaceCardBackdrop />
+
+    <div class="vcpd-shell">
+      <div class="vcpd-topbar">
+        <a class="vcpd-back" href={withBase('/')}>
+          <span aria-hidden="true">←</span>
+          <span data-i18n-lang="es">Volver a la biblioteca</span>
+          <span data-i18n-lang="en">Back to the library</span>
+        </a>
+        <div class="vcpd-topbar__meta">
+          <span class="vcpd-topbar__dot" aria-hidden="true"></span>
+          <span class="vcpd-topbar__code">BOOKING NO. 006874392 · VCPD</span>
+        </div>
+      </div>
+
+      <!-- Full-width WANTED Police Header Banner -->
+      <div class="wanted-banner" aria-label="Ficha de búsqueda" data-label-es="Ficha de búsqueda" data-label-en="Wanted notice">
+        <span>WANTED · VICE CITY POLICE DEPT.</span>
+        <span class="wanted-banner__sep" aria-hidden="true">✦</span>
+        <span>CAMINOS, LUCIA</span>
+        <span class="wanted-banner__sep" aria-hidden="true">✦</span>
+        <span class="wanted-banner__status">
+          <span data-i18n-lang="es">SE BUSCA</span>
+          <span data-i18n-lang="en">WANTED</span>
+        </span>
+      </div>
+
+      <!-- ================================================================
+           SECTION 1: WANTED HERO + ARCHIVAL MUGSHOT BOOKING CARD (WITH FINGERPRINTS)
+           ================================================================ -->
+      <header class="vcpd-hero">
+        <div class="vcpd-hero__copy">
+          <p class="vcpd-kicker">
+            <span>THE DIARIES LIBRARY</span>
+            <span aria-hidden="true">·</span>
+            <span>FILE 004</span>
+          </p>
+          <h1>face card:<br /><em>wanted in<br />vice city.</em></h1>
+          <p class="vcpd-subtitle">♡ lucia caminos look-alike</p>
+
+          <p class="vcpd-description" data-i18n-lang="es">{description.es}</p>
+          <p class="vcpd-description" data-i18n-lang="en">{description.en}</p>
+
+          <nav class="vcpd-actions" aria-label="Acciones del expediente" data-label-es="Acciones del expediente" data-label-en="Case actions">
+            <a class="vcpd-btn vcpd-btn--yt" href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">▶</span>
+              <span data-i18n-lang="es">Escuchar en YouTube</span>
+              <span data-i18n-lang="en">Listen on YouTube</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="vcpd-btn vcpd-btn--outline" href="#beneficios">
+              <span data-i18n-lang="es">Leer expediente</span>
+              <span data-i18n-lang="en">Read the dossier</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </nav>
+
+          <div class="vcpd-stamp-pills" aria-label="Fórmulas aplicadas" data-label-es="Fórmulas aplicadas" data-label-en="Applied formulas">
+            {formulaLinks.map((f) => (
+              <a class="vcpd-stamp-pill" href={f.href}>
+                <span class="vcpd-stamp-pill__name">{f.name}</span>
+                <span class="vcpd-stamp-pill__role" data-i18n-lang="es">{f.roleEs}</span>
+                <span class="vcpd-stamp-pill__role" data-i18n-lang="en">{f.roleEn}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+
+          <p class="vcpd-meta-line">
+            02:06 <span aria-hidden="true">/</span>
+            <span data-i18n-lang="es">Copia 1:1 personalizable</span>
+            <span data-i18n-lang="en">Customizable 1:1 look-alike</span>
+          </p>
+        </div>
+
+        <!-- Physical Police Identification Sheet with Paperclip, Twin Lineup, Placard & Inked Fingerprints -->
+        <section class="mugshot-sheet" aria-labelledby="booking-lineup">
+          <svg class="mugshot-sheet__clip" viewBox="0 0 38 78" aria-hidden="true">
+            <path d="M 12 24 V 58 A 7 7 0 0 0 26 58 V 16 A 10 10 0 0 0 6 16 V 56" fill="none" stroke="#f0efea" stroke-width="3.4" stroke-linecap="round" />
+            <path d="M 12 24 V 58 A 7 7 0 0 0 26 58 V 16 A 10 10 0 0 0 6 16 V 56" fill="none" stroke="#575760" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+
+          <header class="mugshot-sheet__head">
+            <div>
+              <h2 id="booking-lineup">Vice City Police Department</h2>
+              <span>IDENTIFICATION BUREAU · BOOKING UNIT</span>
+            </div>
+            <span class="mugshot-sheet__badge">WANTED FILE</span>
+          </header>
+
+          <div class="mugshot-lineup">
+            <figure class="mugshot-cam mugshot-cam--front">
+              <figcaption>
+                <span>CAM A</span>
+                <span data-i18n-lang="es">Frontal</span>
+                <span data-i18n-lang="en">Front</span>
+              </figcaption>
+              <div class="mugshot-cam__frame">
+                <Image
+                  src={front}
+                  alt="Retrato frontal de Lucía Caminos"
+                  data-alt-es="Retrato frontal de Lucía Caminos"
+                  data-alt-en="Front portrait of Lucia Caminos"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <div class="mugshot-grid-lines" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </figure>
+
+            <!-- Center Police Height Stadiometer Pole -->
+            <div class="mugshot-pole" aria-hidden="true">
+              <span>5′3″</span>
+              <span>5′1″</span>
+              <span>4′11″</span>
+              <span>4′9″</span>
+              <span>4′7″</span>
+              <span>4′5″</span>
+            </div>
+
+            <figure class="mugshot-cam mugshot-cam--angle">
+              <figcaption>
+                <span>CAM B</span>
+                <span data-i18n-lang="es">Tres cuartos</span>
+                <span data-i18n-lang="en">Three-quarter view</span>
+              </figcaption>
+              <div class="mugshot-cam__frame">
+                <Image
+                  src={lookback}
+                  alt="Lucía Caminos mira por encima del hombro"
+                  data-alt-es="Lucía Caminos mira por encima del hombro"
+                  data-alt-en="Lucia looks over her shoulder"
+                  loading="eager"
+                />
+                <div class="mugshot-grid-lines" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <svg class="mugshot-watermark" viewBox="0 0 180 100" aria-hidden="true">
+                  <rect x="6" y="6" width="168" height="88" rx="10" fill="rgba(9,9,11,0.52)" stroke="#f0efea" stroke-width="3" stroke-dasharray="10 3" />
+                  <rect x="13" y="13" width="154" height="74" rx="6" fill="none" stroke="#f0efea" stroke-width="1.2" />
+                  <text x="28" y="46" fill="#f0efea" font-family="sans-serif" font-weight="700" font-size="24" letter-spacing="2">VICE</text>
+                  <text x="28" y="74" fill="#f0efea" font-family="sans-serif" font-weight="700" font-size="24" letter-spacing="2">CITY</text>
+                  <path d="M134 78 Q136 52 130 32" fill="none" stroke="#f0efea" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M130 32 Q112 28 104 42 M130 32 Q116 42 110 54 M130 32 Q148 26 158 38 M130 32 Q146 42 152 54" fill="none" stroke="#f0efea" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+            </figure>
+
+            <div class="mugshot-placard">
+              <div class="mugshot-placard__top">
+                <span>VCPD // 006874392</span>
+                <span>♡</span>
+              </div>
+              <strong>CAMINOS, LUCIA</strong>
+            </div>
+          </div>
+
+          <dl class="mugshot-vitals">
+            <div>
+              <dt><span data-i18n-lang="es">Altura</span><span data-i18n-lang="en">Height</span></dt>
+              <dd>5′3″</dd>
+            </div>
+            <div>
+              <dt><span data-i18n-lang="es">Ojos</span><span data-i18n-lang="en">Eyes</span></dt>
+              <dd><span data-i18n-lang="es">Marrón oscuro</span><span data-i18n-lang="en">Deep brown</span></dd>
+            </div>
+            <div>
+              <dt><span data-i18n-lang="es">Pelo</span><span data-i18n-lang="en">Hair</span></dt>
+              <dd><span data-i18n-lang="es">Castaño oscuro</span><span data-i18n-lang="en">Dark brown</span></dd>
+            </div>
+            <div>
+              <dt><span data-i18n-lang="es">Audio</span><span data-i18n-lang="en">Track</span></dt>
+              <dd>02:06</dd>
+            </div>
+          </dl>
+
+          <div class="mugshot-prints" aria-hidden="true">
+            {['R. THUMB', 'R. INDEX', 'L. THUMB', 'L. INDEX'].map((finger, idx) => (
+              <div class="mugshot-print-box">
+                <svg viewBox="0 0 42 46">
+                  <g fill="none" stroke="#1b1b20" stroke-width="1.15" transform={`translate(${idx % 2}, ${idx > 1 ? 1 : 0})`}>
+                    <ellipse cx="21" cy="23" rx="4" ry="7" />
+                    <ellipse cx="21" cy="23" rx="7.5" ry="11" stroke-dasharray="18 3" />
+                    <ellipse cx="21" cy="23" rx="11" ry="15" stroke-dasharray="24 4" />
+                    <ellipse cx="21" cy="23" rx="14.5" ry="18.5" stroke-dasharray="16 5" />
+                    <path d="M 7 37 Q 21 44 35 37" />
+                  </g>
+                </svg>
+                <span>{finger}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </header>
+
+      <!-- ================================================================
+           SECTION 2: EVIDENCE LOCKER (YOUTUBE CASE CARD + TYPEWRITTEN MEMO)
+           ================================================================ -->
+      <section class="evidence-locker" id="nota-autora" aria-labelledby="locker-note-heading">
+        <a
+          class="yt-evidence-card"
+          href={youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir el video de Lucía en YouTube"
+          data-label-es="Abrir el video de Lucía en YouTube"
+          data-label-en="Open Lucia video on YouTube"
+        >
+          <div class="yt-evidence-card__top">
+            <span>VCPD ARCHIVE · CASE 006874392</span>
+            <span>YOUTUBE · 02:06</span>
+          </div>
+          <div class="yt-evidence-card__media">
+            <Image
+              src={cover}
+              alt="Portada de face card: wanted in vice city. con Lucía Caminos en blanco y negro frente a escala de altura."
+              data-alt-es="Portada de face card: wanted in vice city. con Lucía Caminos en blanco y negro frente a escala de altura."
+              data-alt-en="Cover for face card: wanted in vice city. featuring Lucia Caminos in black and white against a height chart."
+              widths={[560, 960, 1280]}
+              sizes="(max-width: 960px) 92vw, 48vw"
+              format="webp"
+              quality={92}
+            />
+            <div class="yt-evidence-card__overlay">
+              <span class="yt-evidence-card__play" aria-hidden="true">▶</span>
+              <div>
+                <strong>face card: wanted in vice city. ♡</strong>
+                <span data-i18n-lang="es">Escuchar el audio en YouTube ↗</span>
+                <span data-i18n-lang="en">Listen to the audio on YouTube ↗</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <div class="case-memo">
+          <div class="case-memo__header">
+            <span>006874392</span>
+          </div>
+
+          <h2 id="locker-note-heading">
+            <span data-i18n-lang="es">al dorso</span>
+            <span data-i18n-lang="en">on the back</span>
+          </h2>
+
+          <div class="case-memo__body" data-i18n-lang="es" lang="es">
+            <p>si este expediente fuera de verdad, ya le faltaría una foto. la del coche me la guardaría en la funda del celular ♡</p>
+          </div>
+          <div class="case-memo__body" data-i18n-lang="en" lang="en">
+            <p>if this were a real case file, it’d already be one photo short. the one in the car belongs in the back of my phone case ♡</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 3: POLICE EVIDENCE PINBOARD + RULED CHARGE SHEET
+           ================================================================ -->
+      <section class="evidence-pinboard" id="fotos" aria-labelledby="pinboard-heading">
+        <div class="vcpd-section-head">
+          <div>
+            <p class="vcpd-kicker">
+              <span data-i18n-lang="es">Archivo fotográfico · VCPD</span>
+              <span data-i18n-lang="en">Photo archive · VCPD</span>
+            </p>
+            <h2 id="pinboard-heading">
+              <span data-i18n-lang="es">Hoja de contactos</span>
+              <span data-i18n-lang="en">Contact sheet</span>
+            </h2>
+          </div>
+
+        </div>
+
+        <div class="pinboard-canvas">
+          <FaceCardContactSheet prints={contactPrints} />
+
+          <!-- Ruled Police Charge Ledger (Distinct from Jason's 6-card grid) -->
+          <div class="charge-ledger">
+            <div class="charge-ledger__head">
+              <span>CHARGE SHEET // 006874392</span>
+              <span>
+                <span data-i18n-lang="es">ÍNDICE DE RASGOS</span>
+                <span data-i18n-lang="en">FEATURE INDEX</span>
+              </span>
+            </div>
+            <ul class="charge-ledger__list">
+              {chargeRows.map((row) => (
+                <li>
+                  <a
+                    href={row.chapter ? `#${row.chapter.slug}` : '#beneficios'}
+                    data-open-chapter={row.chapter?.slug}
+                  >
+                    <span class="charge-ledger__code">{row.code}</span>
+                    <strong class="charge-ledger__name">
+                      <span data-i18n-lang="es">{row.titleEs}</span>
+                      <span data-i18n-lang="en">{row.titleEn}</span>
+                    </strong>
+                    <span class="charge-ledger__desc">
+                      <span data-i18n-lang="es">{row.descEs}</span>
+                      <span data-i18n-lang="en">{row.descEn}</span>
+                    </span>
+                    <span class="charge-ledger__go" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 4: FULL BENEFITS DOSSIER + STICKY SEARCH / AA / COLLAPSE CONTROLS
+           ================================================================ -->
+      <section class="dossier-reader" id="beneficios" aria-labelledby="dossier-benefits-heading">
+        <div class="dossier-reader__heading">
+          <div>
+            <p class="vcpd-kicker">
+              <span data-i18n-lang="es">Expediente completo · 157 afirmaciones</span>
+              <span data-i18n-lang="en">Complete file · 157 affirmations</span>
+            </p>
+            <h2 id="dossier-benefits-heading">
+              <span data-i18n-lang="es">Señas particulares</span>
+              <span data-i18n-lang="en">Distinguishing features</span>
+            </h2>
+          </div>
+
+          <div class="dossier-heading-formulas">
+            {formulaLinks.map((f) => (
+              <a class="vcpd-chip-link" href={f.href}>
+                {f.name} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="dossier-controls-wrap" role="region" aria-label="Herramientas de lectura" data-label-es="Herramientas de lectura" data-label-en="Reading tools">
+          <div class="dossier-controls">
+            <div class="dossier-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <label class="sr-only" for="dossier-search-input">
+                <span data-i18n-lang="es">{UI.es.inDocSearchPlaceholder}</span>
+                <span data-i18n-lang="en">{UI.en.inDocSearchPlaceholder}</span>
+              </label>
+              <input
+                id="dossier-search-input"
+                type="search"
+                class="dossier-search__input"
+                placeholder={UI.es.inDocSearchPlaceholder}
+                data-placeholder-es={UI.es.inDocSearchPlaceholder}
+                data-placeholder-en={UI.en.inDocSearchPlaceholder}
+                autocomplete="off"
+              />
+              <div class="dossier-search__stepper" id="dossier-search-stepper" hidden>
+                <span class="dossier-search__count" id="dossier-search-count" aria-live="polite"></span>
+                <button type="button" class="dossier-ctrl-btn dossier-ctrl-btn--icon" id="dossier-search-prev" aria-label="Coincidencia anterior" data-label-es="Coincidencia anterior" data-label-en="Previous match" disabled>↑</button>
+                <button type="button" class="dossier-ctrl-btn dossier-ctrl-btn--icon" id="dossier-search-next" aria-label="Siguiente coincidencia" data-label-es="Siguiente coincidencia" data-label-en="Next match" disabled>↓</button>
+              </div>
+            </div>
+
+            <div class="dossier-controls__actions">
+              <button type="button" class="dossier-ctrl-btn" id="dossier-expand-all">
+                <span data-i18n-lang="es">Abrir todo</span>
+                <span data-i18n-lang="en">Expand all</span>
+              </button>
+              <button type="button" class="dossier-ctrl-btn" id="dossier-collapse-all">
+                <span data-i18n-lang="es">Cerrar todo</span>
+                <span data-i18n-lang="en">Collapse all</span>
+              </button>
+              <button
+                type="button"
+                class="dossier-aa-trigger"
+                id="dossier-aa-trigger"
+                aria-expanded="false"
+                aria-controls="dossier-aa-panel"
+                aria-label="Aa Ajustes de lectura"
+                data-label-es="Aa Ajustes de lectura"
+                data-label-en="Reading settings"
+              >
+                Aa
+              </button>
+            </div>
+          </div>
+
+          <div class="dossier-aa-panel" id="dossier-aa-panel" hidden>
+            <div class="dossier-aa-group" role="group" aria-label="Tamaño de letra" data-label-es="Tamaño de letra" data-label-en="Text size">
+              <span class="dossier-aa-group__label">
+                <span data-i18n-lang="es">{UI.es.fontSizeTitle}</span>
+                <span data-i18n-lang="en">{UI.en.fontSizeTitle}</span>
+              </span>
+              <div class="dossier-aa-options">
+                <button type="button" class="dossier-ctrl-btn" id="dossier-font-dec" aria-label="Reducir tamaño de letra" data-label-es="Reducir tamaño de letra" data-label-en="Decrease text size">A−</button>
+                <button type="button" class="dossier-ctrl-btn" id="dossier-font-reset" aria-pressed="true">
+                  <span data-i18n-lang="es">{UI.es.fontReset}</span>
+                  <span data-i18n-lang="en">{UI.en.fontReset}</span>
+                </button>
+                <button type="button" class="dossier-ctrl-btn" id="dossier-font-inc" aria-label="Aumentar tamaño de letra" data-label-es="Aumentar tamaño de letra" data-label-en="Increase text size">A+</button>
+              </div>
+            </div>
+
+            <div class="dossier-aa-group">
+              <button type="button" class="dossier-ctrl-btn" id="dossier-copy-benefits">
+                <span data-i18n-lang="es" data-copy-label-es>{UI.es.copyBenefits}</span>
+                <span data-i18n-lang="en" data-copy-label-en>{UI.en.copyBenefits}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dossier-reader__grid">
+          <nav class="dossier-toc" aria-label="Índice" data-label-es="Índice" data-label-en="Contents">
+            <p class="vcpd-kicker">
+              <span data-i18n-lang="es">Índice</span>
+              <span data-i18n-lang="en">Contents</span>
+            </p>
+            <ul>
+              {chapters.map((chapter) => (
+                <li>
+                  <a href={`#${chapter.slug}`} data-toc-link={chapter.slug} data-open-chapter={chapter.slug}>
+                    <span class="dossier-toc__num">FILE {chapter.num}</span>
+                    <span data-i18n-lang="es">{chapter.es}</span>
+                    <span data-i18n-lang="en">{chapter.en}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="dossier-benefits" id="benefits-content">
+            <Content />
+
+            <AudioMethodology entry={entry} embedded />
+
+            <div id="dossier-interludes-pool" hidden>
+              {interludes.map((item) => (
+                <aside class="dossier-interlude" data-dossier-interlude data-after-chapter={item.afterChapterIndex}>
+                  <div class="dossier-interlude__copy">
+                    <span class="dossier-interlude__tag">
+                      <span data-i18n-lang="es">{item.tagEs}</span>
+                      <span data-i18n-lang="en">{item.tagEn}</span>
+                    </span>
+                    <p class="dossier-interlude__note">
+                      <span data-i18n-lang="es">{item.noteEs}</span>
+                      <span data-i18n-lang="en">{item.noteEn}</span>
+                    </p>
+                  </div>
+
+                  <figure class="vcpd-polaroid vcpd-polaroid--compact" style={`--tilt: ${item.tilt};`}>
+                    <span class:list={['vcpd-tape', `vcpd-tape--${item.tape}`]} aria-hidden="true"></span>
+                    <div class="vcpd-polaroid__photo">
+                      <Image
+                        src={item.img}
+                        alt={item.alt}
+                        widths={[280, 480]}
+                        sizes="(max-width: 650px) 72vw, 220px"
+                        format="webp"
+                        quality={92}
+                        loading="lazy"
+                        style={`object-position: ${item.pos};`}
+                      />
+                    </div>
+                    <figcaption class="vcpd-polaroid__caption">
+                      <span class="vcpd-polaroid__hand" data-i18n-lang="es">{item.handEs}</span>
+                      <span class="vcpd-polaroid__hand" data-i18n-lang="en">{item.handEn}</span>
+                    </figcaption>
+                  </figure>
+                </aside>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 5: CASE CLOSED COLOPHON WITH VICE CITY STAMP
+           ================================================================ -->
+      <footer class="vcpd-colophon">
+        <svg class="vcpd-colophon__stamp" viewBox="0 0 180 100" aria-hidden="true">
+          <rect x="6" y="6" width="168" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 3" />
+          <rect x="13" y="13" width="154" height="74" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <text x="28" y="46" fill="currentColor" font-family="sans-serif" font-weight="700" font-size="24" letter-spacing="2">VICE</text>
+          <text x="28" y="74" fill="currentColor" font-family="sans-serif" font-weight="700" font-size="24" letter-spacing="2">CITY</text>
+          <path d="M134 78 Q136 52 130 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M130 32 Q112 28 104 42 M130 32 Q116 42 110 54 M130 32 Q148 26 158 38 M130 32 Q146 42 152 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <p class="vcpd-colophon__quote">face card: wanted in vice city. ♡</p>
+        <p class="vcpd-colophon__sub">
+          <span data-i18n-lang="es">lo hice para mí. te lo dejo aquí ♡</span>
+          <span data-i18n-lang="en">i made it for myself. i’m leaving it here for you ♡</span>
+        </p>
+        <div class="vcpd-colophon__links">
+          <a class="vcpd-chip-link" href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">▶</span>
+            <span data-i18n-lang="es">Escuchar en YouTube</span>
+            <span data-i18n-lang="en">Listen on YouTube</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="vcpd-chip-link" href={withBase('/')}>
+            <span aria-hidden="true">←</span>
+            <span data-i18n-lang="es">Volver a la biblioteca</span>
+            <span data-i18n-lang="en">Back to the library</span>
+          </a>
+          <a class="vcpd-chip-link" href={withBase('/formulas/')}>
+            <span data-i18n-lang="es">Explorar fórmulas</span>
+            <span data-i18n-lang="en">Explore formulas</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="vcpd-chip-link" href="#top">
+            <span aria-hidden="true">↑</span>
+            <span data-i18n-lang="es">{UI.es.backToTop}</span>
+            <span data-i18n-lang="en">{UI.en.backToTop}</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </article>
+
+  <script is:inline>
+    (() => {
+      const prose = document.getElementById('benefits-content');
+      if (!prose) return;
+
+      const progressBar = document.getElementById('vcpd-progress-bar');
+      const searchInput = document.getElementById('dossier-search-input');
+      const searchStepper = document.getElementById('dossier-search-stepper');
+      const searchCount = document.getElementById('dossier-search-count');
+      const prevBtn = document.getElementById('dossier-search-prev');
+      const nextBtn = document.getElementById('dossier-search-next');
+      const expandAllBtn = document.getElementById('dossier-expand-all');
+      const collapseAllBtn = document.getElementById('dossier-collapse-all');
+      const aaTrigger = document.getElementById('dossier-aa-trigger');
+      const aaPanel = document.getElementById('dossier-aa-panel');
+      const decBtn = document.getElementById('dossier-font-dec');
+      const resetBtn = document.getElementById('dossier-font-reset');
+      const incBtn = document.getElementById('dossier-font-inc');
+      const copyBtn = document.getElementById('dossier-copy-benefits');
+
+      function updateProgress() {
+        if (!progressBar) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        progressBar.style.width = `${pct.toFixed(2)}%`;
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      function syncPhotoDescriptions() {
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+        document.querySelectorAll('.vcpd-shell img[data-alt-es][data-alt-en]').forEach((photo) => {
+          photo.alt = (lang === 'en' ? photo.dataset.altEn : photo.dataset.altEs) ?? photo.alt;
+        });
+      }
+      syncPhotoDescriptions();
+      window.addEventListener('tdl:langchange', syncPhotoDescriptions);
+
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      // Wrap every h2 chapter heading into a collapsible <details class="dossier-chapter" open>
+      const pool = document.getElementById('dossier-interludes-pool');
+      const h2List = Array.from(prose.querySelectorAll(':scope > h2'));
+      const chapterCards = [];
+
+      h2List.forEach((h2, index) => {
+        const slug = h2.getAttribute('id') || `chapter-${index + 1}`;
+        const rawText = (h2.textContent || '').trim();
+        const parts = rawText.split(' / ');
+        const esTitle = (parts[0] || rawText).trim();
+        const enTitle = (parts[1] || esTitle).trim();
+        const numText = String(index + 1).padStart(2, '0');
+
+        const details = document.createElement('details');
+        details.className = 'dossier-chapter';
+        details.id = slug;
+        details.open = true;
+        details.setAttribute('data-dossier-chapter', '');
+        details.setAttribute('data-watermark', numText);
+
+        const summary = document.createElement('summary');
+        summary.className = 'dossier-chapter__summary';
+
+        const headingWrap = document.createElement('div');
+        headingWrap.className = 'dossier-chapter__heading';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'dossier-chapter__num';
+        numSpan.textContent = `FILE ${numText}`;
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'dossier-chapter__title';
+        const spanEs = document.createElement('span');
+        spanEs.setAttribute('data-i18n-lang', 'es');
+        spanEs.textContent = esTitle;
+        const spanEn = document.createElement('span');
+        spanEn.setAttribute('data-i18n-lang', 'en');
+        spanEn.textContent = enTitle;
+        titleEl.appendChild(spanEs);
+        titleEl.appendChild(spanEn);
+
+        headingWrap.appendChild(numSpan);
+        headingWrap.appendChild(titleEl);
+
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'dossier-chapter__actions';
+
+        const anchorBtn = document.createElement('button');
+        anchorBtn.type = 'button';
+        anchorBtn.className = 'dossier-anchor-btn';
+        anchorBtn.textContent = '#';
+        anchorBtn.dataset.labelEs = `Copiar enlace a ${esTitle}`;
+        anchorBtn.dataset.labelEn = `Copy link to ${enTitle}`;
+        anchorBtn.setAttribute('aria-label', document.documentElement.lang === 'en' ? anchorBtn.dataset.labelEn : anchorBtn.dataset.labelEs);
+        anchorBtn.addEventListener('click', async (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+          history.replaceState(null, '', `#${slug}`);
+          details.open = true;
+          details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!await copyTextSafe(url)) {
+            document.dispatchEvent(new CustomEvent('tdl:manualcopy', { detail: url }));
+            return;
+          }
+          anchorBtn.textContent = '✓';
+          setTimeout(() => {
+            anchorBtn.textContent = '#';
+          }, 1400);
+        });
+
+        const chevron = document.createElement('span');
+        chevron.className = 'dossier-chapter__chevron';
+        chevron.setAttribute('aria-hidden', 'true');
+
+        actionsWrap.appendChild(anchorBtn);
+        actionsWrap.appendChild(chevron);
+
+        summary.appendChild(headingWrap);
+        summary.appendChild(actionsWrap);
+
+        const body = document.createElement('div');
+        body.className = 'dossier-chapter__body';
+
+        const nodesToMove = [];
+        let cursor = h2.nextSibling;
+        while (cursor && cursor !== pool && !(cursor.nodeType === 1 && cursor.tagName === 'H2') && !cursor.classList?.contains('audio-methodology')) {
+          nodesToMove.push(cursor);
+          cursor = cursor.nextSibling;
+        }
+
+        h2.parentNode?.insertBefore(details, h2);
+        h2.remove();
+        nodesToMove.forEach((n) => body.appendChild(n));
+
+        details.appendChild(summary);
+        details.appendChild(body);
+        chapterCards.push(details);
+      });
+
+      const placedInterludes = [];
+      if (pool) {
+        Array.from(pool.querySelectorAll('[data-dossier-interlude]')).forEach((el) => {
+          const afterIdx = Number(el.getAttribute('data-after-chapter'));
+          const anchorCard = chapterCards[afterIdx];
+          if (anchorCard && anchorCard.parentNode) {
+            anchorCard.parentNode.insertBefore(el, anchorCard.nextSibling);
+            placedInterludes.push(el);
+          }
+        });
+        pool.remove();
+      }
+
+      expandAllBtn?.addEventListener('click', () => {
+        chapterCards.forEach((c) => { c.open = true; });
+      });
+      collapseAllBtn?.addEventListener('click', () => {
+        chapterCards.forEach((c) => { c.open = false; });
+      });
+
+      document.querySelectorAll('[data-open-chapter]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetSlug = link.getAttribute('data-open-chapter');
+          if (!targetSlug) return;
+          const targetEl = document.getElementById(targetSlug);
+          if (targetEl && targetEl.tagName === 'DETAILS') {
+            targetEl.open = true;
+          }
+        });
+      });
+
+      if (window.location.hash) {
+        const hashEl = document.getElementById(window.location.hash.slice(1));
+        if (hashEl && hashEl.tagName === 'DETAILS') hashEl.open = true;
+      }
+
+      const tocLinks = new Map();
+      document.querySelectorAll('[data-toc-link]').forEach((link) => {
+        const slug = link.getAttribute('data-toc-link');
+        if (slug) tocLinks.set(slug, link);
+      });
+      if ('IntersectionObserver' in window && tocLinks.size > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((item) => {
+              if (item.isIntersecting) {
+                const id = item.target.getAttribute('id');
+                tocLinks.forEach((link, slug) => {
+                  link.setAttribute('aria-current', String(slug === id));
+                });
+              }
+            });
+          },
+          { rootMargin: '-12% 0px -74% 0px', threshold: 0 }
+        );
+        chapterCards.forEach((c) => observer.observe(c));
+      }
+
+      if (aaTrigger && aaPanel) {
+        aaTrigger.addEventListener('click', () => {
+          const willOpen = aaPanel.hidden;
+          aaPanel.hidden = !willOpen;
+          aaTrigger.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !aaPanel.hidden) {
+            aaPanel.hidden = true;
+            aaTrigger.setAttribute('aria-expanded', 'false');
+            aaTrigger.focus();
+          }
+        });
+      }
+
+      const FONT_SIZES = [0.96, 1.05, 1.14, 1.25, 1.38];
+      const defaultIdx = window.innerWidth >= 768 ? 1 : 0;
+      let sizeIndex = defaultIdx;
+
+      try {
+        const savedValue = localStorage.getItem('tdl-font-idx');
+        const saved = savedValue === null ? NaN : Number(savedValue);
+        if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SIZES.length) {
+          sizeIndex = saved;
+        }
+      } catch {}
+
+      function applyFontSize() {
+        prose.style.setProperty('--reading-size', `${FONT_SIZES[sizeIndex]}rem`);
+        if (decBtn) decBtn.disabled = sizeIndex === 0;
+        if (incBtn) incBtn.disabled = sizeIndex === FONT_SIZES.length - 1;
+        if (resetBtn) resetBtn.setAttribute('aria-pressed', String(sizeIndex === defaultIdx));
+        try {
+          localStorage.setItem('tdl-font-idx', String(sizeIndex));
+        } catch {}
+      }
+      applyFontSize();
+
+      decBtn?.addEventListener('click', () => {
+        if (sizeIndex > 0) { sizeIndex -= 1; applyFontSize(); }
+      });
+      resetBtn?.addEventListener('click', () => {
+        sizeIndex = defaultIdx; applyFontSize();
+      });
+      incBtn?.addEventListener('click', () => {
+        if (sizeIndex < FONT_SIZES.length - 1) { sizeIndex += 1; applyFontSize(); }
+      });
+
+      let marks = [];
+      let activeIdx = -1;
+
+      function clearMarks() {
+        prose.querySelectorAll('mark.doc-hit').forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(mark.textContent || ''), mark);
+          parent.normalize();
+        });
+        marks = [];
+        activeIdx = -1;
+      }
+
+      function focusMark(idx, shouldScroll = true) {
+        if (marks.length === 0) return;
+        marks.forEach((m) => m.classList.remove('doc-hit--active'));
+        activeIdx = ((idx % marks.length) + marks.length) % marks.length;
+        const target = marks[activeIdx];
+        const parentDetails = target.closest('details');
+        if (parentDetails) parentDetails.open = true;
+        target.classList.add('doc-hit--active');
+        if (shouldScroll) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (searchCount) searchCount.textContent = `${activeIdx + 1} / ${marks.length}`;
+      }
+
+      function runDocSearch(rawQuery) {
+        clearMarks();
+        const query = rawQuery.trim();
+        placedInterludes.forEach((el) => { el.hidden = query.length >= 2; });
+
+        if (query.length < 2) {
+          if (searchStepper) searchStepper.hidden = true;
+          if (searchCount) searchCount.textContent = '';
+          if (prevBtn) prevBtn.disabled = true;
+          if (nextBtn) nextBtn.disabled = true;
+          return;
+        }
+
+        if (searchStepper) searchStepper.hidden = false;
+        const activeLang = document.documentElement.getAttribute('data-lang') || 'es';
+        const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(escaped, 'gi');
+
+        const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest('.dossier-anchor-btn, [data-dossier-interlude], script, style')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            const langHolder = parent.closest('[data-i18n-lang]');
+            if (langHolder && langHolder.getAttribute('data-i18n-lang') !== activeLang) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return regex.test(node.nodeValue || '')
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_SKIP;
+          },
+        });
+
+        const textNodes = [];
+        let current;
+        while ((current = walker.nextNode())) {
+          regex.lastIndex = 0;
+          textNodes.push(current);
+        }
+
+        textNodes.forEach((node) => {
+          const text = node.nodeValue || '';
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          let match;
+          regex.lastIndex = 0;
+          while ((match = regex.exec(text))) {
+            if (match.index > last) {
+              frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'doc-hit';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            marks.push(mark);
+            last = match.index + match[0].length;
+          }
+          if (last < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(last)));
+          }
+          node.parentNode?.replaceChild(frag, node);
+        });
+
+        const hasHits = marks.length > 0;
+        if (prevBtn) prevBtn.disabled = !hasHits;
+        if (nextBtn) nextBtn.disabled = !hasHits;
+        if (hasHits) {
+          focusMark(0, false);
+        } else if (searchCount) {
+          searchCount.textContent = '0';
+        }
+      }
+
+      searchInput?.addEventListener('input', () => runDocSearch(searchInput.value));
+      searchInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && marks.length > 0) {
+          e.preventDefault();
+          focusMark(e.shiftKey ? activeIdx - 1 : activeIdx + 1, true);
+        }
+      });
+      prevBtn?.addEventListener('click', () => focusMark(activeIdx - 1, true));
+      nextBtn?.addEventListener('click', () => focusMark(activeIdx + 1, true));
+      window.addEventListener('tdl:langchange', () => {
+        if (searchInput && searchInput.value.trim()) runDocSearch(searchInput.value);
+      });
+
+      const copyEs = document.querySelector('[data-copy-label-es]');
+      const copyEn = document.querySelector('[data-copy-label-en]');
+      copyBtn?.addEventListener('click', async () => {
+        const clone = prose.cloneNode(true);
+        const activeLang = document.documentElement.getAttribute('data-lang') || 'es';
+        clone.querySelectorAll('.dossier-anchor-btn, [data-dossier-interlude], .dossier-chapter__num').forEach((el) => el.remove());
+        clone.querySelectorAll(`[data-i18n-lang="${activeLang === 'en' ? 'es' : 'en'}"]`).forEach((el) => el.remove());
+        const text = (clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+        const ok = await copyTextSafe(text);
+        if (ok) {
+          if (copyEs) copyEs.textContent = 'Copiado ♡';
+          if (copyEn) copyEn.textContent = 'Copied ♡';
+          setTimeout(() => {
+            if (copyEs) copyEs.textContent = 'Copiar beneficios';
+            if (copyEn) copyEn.textContent = 'Copy benefits';
+          }, 2000);
+        }
+      });
+    })();
+  </script>
+
+  <ManualCopy />
+</BaseLayout>
