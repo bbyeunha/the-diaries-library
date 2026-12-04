@@ -1248,3 +1248,39 @@ html[data-theme="light"] .face-card-page {
 .pinboard-polaroids .vcpd-polaroid__caption { text-align:left; padding:.55rem .15rem; border-bottom:1px solid #777; }
 .pinboard-polaroids .vcpd-polaroid__hand { font:500 .9rem/1.35 'Courier New',monospace; color:#eeeae3; }
 .pinboard-polaroids .vcpd-polaroid:hover,.pinboard-polaroids .vcpd-polaroid:focus-visible { background:#38383a; }
+
+/* Editorial overview and listening notes */
+.yt-evidence-card { scroll-margin-top: 2rem; }
+.face-card-overview,
+.face-card-listening {
+  margin-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--booking-border);
+  padding-top: clamp(1.25rem, 3vw, 2.25rem);
+  color: var(--booking-text);
+}
+.face-card-overview h2,
+.face-card-listening h2 {
+  margin: 0 0 1.15rem;
+  font: 500 clamp(1.8rem, 4vw, 2.75rem)/1.12 var(--font-display);
+}
+.face-card-overview ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.25rem, 4vw, 3rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.face-card-overview li {
+  border-top: 1px solid var(--booking-border);
+  padding: .95rem 0 1.1rem;
+}
+.face-card-overview li h3 { margin: 0 0 .35rem; font-size: 1.12rem; }
+.face-card-overview p,
+.face-card-listening p { margin: 0; line-height: 1.6; }
+.face-card-listening p { max-width: 70ch; }
+.face-card-method .audio-methodology { max-width: none; }
+.face-card-method .audio-methodology > p { max-width: 68ch; line-height: 1.6; }
+@media (max-width: 640px) {
+  .face-card-overview ul { grid-template-columns: minmax(0, 1fr); }
+}

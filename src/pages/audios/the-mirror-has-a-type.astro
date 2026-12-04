@@ -43,7 +43,7 @@ const youtubeUrl = entry.data.youtubeUrl || 'https://www.youtube.com/watch?v=tsK
 
 const formulaLinks = entry.data.formulaRefs.map(ref => ({
   name: [methodologyRegistry[ref.slug].name, ref.version].filter(Boolean).join(' '),
-  href: formulaUrl(ref.slug),
+  href: formulaUrl(ref.slug, ref.version),
   roleEs: { main: 'Composición', technique: 'Técnica', reinforcement: 'Continuidad' }[ref.role],
   roleEn: { main: 'Composition', technique: 'Technique', reinforcement: 'Continuity' }[ref.role],
 }));
@@ -63,7 +63,7 @@ const polaroidWall = [
   {
     image: deckNight,
     alt: 'Jason Duval de noche junto al agua.',
-    handEs: 'en el muelle',
+    handEs: 'me quedé en el muelle',
     handEn: 'side b',
     chapter: chapters[3],
     tilt: '-2.4deg',
@@ -73,7 +73,7 @@ const polaroidWall = [
   {
     image: saluteClose,
     alt: 'Primer plano de Jason Duval.',
-    handEs: 'mi debilidad',
+    handEs: 'esta va primero ♡',
     handEn: 'my favorite, obviously',
     chapter: chapters[2],
     tilt: '2deg',
@@ -83,8 +83,8 @@ const polaroidWall = [
   {
     image: dockCap,
     alt: 'Jason Duval mirando sobre el hombro al sol.',
-    handEs: 'sin posar',
-    handEn: 'one for the collection',
+    handEs: 'justo cuando volteó',
+    handEn: 'over the shoulder. yep.',
     chapter: chapters[1],
     tilt: '-1.7deg',
     tape: 'corners',
@@ -93,7 +93,7 @@ const polaroidWall = [
   {
     image: daylight,
     alt: 'Jason Duval bajo el sol de Leonida.',
-    handEs: 'agosto en leonida',
+    handEs: 'una tarde en Leonida',
     handEn: 'leonida, august',
     chapter: chapters[3],
     tilt: '2.2deg',
@@ -168,8 +168,8 @@ const interludes = [
     noteEn: 'yes, even the bit of hair sticking out of his cap made it in. by the end i was looking for it in every photo lol',
     img: profile,
     alt: 'Jason Duval de perfil.',
-    handEs: 'entre tú y yo',
-    handEn: 'between us',
+    handEs: 'ahí está el mechón',
+    handEn: 'found it again lol',
     tilt: '-2.2deg',
     tape: 'masking',
     pos: '50% 18%',
@@ -387,7 +387,7 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
                 holiii ♡ alguien me pidió un look-alike de jason duval y me pareció muy buena idea. después de <a href={withBase('/audios/project-duval/')}>project duval</a> pensé que ya me sabía la cara de este hombre de memoria. terminé escribiendo sobre la columela JAJAJAJ.
               </p>
               <p>
-                a mí me cuesta visualizar, así que escribí con <a href={formulaUrl('aurelis')}>AURELIS 3.3</a> hasta cómo le cae el pelo sobre la frente. también incluí el cuerpo, la voz y esa pausa que hace como si todavía estuviera pensando si te va a contestar.
+                a mí me cuesta visualizar, así que escribí con <a href={formulaUrl('aurelis', '3.3')}>AURELIS 3.3</a> hasta cómo le cae el pelo sobre la frente. también incluí el cuerpo, la voz y esa pausa que hace como si todavía estuviera pensando si te va a contestar.
               </p>
               <p>
                 puedes imaginar el parecido completo o escoger lo que te gusta. yo entiendo perfectamente a quien vino solo por la voz ♡
@@ -399,7 +399,7 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
                 hiii ♡ someone asked for a jason duval look-alike and i was so down. after <a href={withBase('/audios/project-duval/')}>project duval</a> i thought i knew this man’s face by heart. somehow i still ended up writing about his columella lol.
               </p>
               <p>
-                i have a hard time picturing faces, so when i wrote this with <a href={formulaUrl('aurelis')}>AURELIS 3.3</a> i got specific, right down to the hair falling across his forehead. his build and voice are in here too, even that pause where you’re half wondering if he’s going to answer.
+                i have a hard time picturing faces, so when i wrote this with <a href={formulaUrl('aurelis', '3.3')}>AURELIS 3.3</a> i got specific, right down to the hair falling across his forehead. his build and voice are in here too, even that pause where you’re half wondering if he’s going to answer.
               </p>
               <p>
                 you can picture the whole look or pick your favorite bits. if you came here just for the voice, i get it ♡
@@ -444,11 +444,11 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
             </div>
             <div class="mirror-track-ticket__row">
               <span>MAIN</span>
-              <a href={formulaUrl('aurelis')}>AURELIS 3.3 ↗</a>
+              <a href={formulaUrl('aurelis', '3.3')}>AURELIS 3.3 ↗</a>
             </div>
             <div class="mirror-track-ticket__row">
               <span>BOOSTER</span>
-              <a href={formulaUrl('continuum')}>CONTINUUM II ↗</a>
+              <a href={formulaUrl('continuum', 'II')}>CONTINUUM II ↗</a>
             </div>
           </div>
         </aside>
@@ -775,6 +775,7 @@ const ogImage = Astro.site ? new URL(entry.data.cover.src, Astro.site).href : en
             <span data-i18n-lang="es">Volver a la biblioteca</span>
             <span data-i18n-lang="en">Back to the library</span>
           </a>
+          <a class="mirror-chip-link" href={withBase('/audios/face-card/')}>Lucía Caminos ↗</a>
           <a class="mirror-chip-link" href={withBase('/formulas/')}>
             <span data-i18n-lang="es">Explorar fórmulas</span>
             <span data-i18n-lang="en">Explore formulas</span>

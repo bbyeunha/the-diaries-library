@@ -33,7 +33,7 @@ import ephemerisImg from '../../assets/audios/noesis/ephemeris.jpg';
 import psycheImg from '../../assets/audios/noesis/psyche.jpg';
 import quantumImg from '../../assets/audios/noesis/quantum.jpg';
 
-const chapterFormulas: Record<string, [string, string]> = { '51': ['aurelis','AURELIS 3.3'], '52': ['semantic-knowledge-integration','Semantic Knowledge Integration'], '53': ['continuum','CONTINUUM II'] };
+const chapterFormulas: Record<string, [string, string, string?]> = { '51': ['aurelis','AURELIS 3.3','3.3'], '52': ['semantic-knowledge-integration','Semantic Knowledge Integration'], '53': ['continuum','CONTINUUM II','II'] };
 
 const PLATES: Record<NoesisPlateKey, ImageMetadata> = {
   euler: eulerImg,
@@ -135,7 +135,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
         <span data-i18n-lang="es">Volver a The Diaries Library</span>
         <span data-i18n-lang="en">Back to The Diaries Library</span>
       </a>
-      <span>PROJECT 002 · CODEX POLYMATHEIA · <a href={formulaUrl('aurelis')}> AURELIS 3.3</a></span>
+      <span>PROJECT 002 · CODEX POLYMATHEIA · <a href={formulaUrl('aurelis', '3.3')}> AURELIS 3.3</a></span>
     </div>
 
     <!-- ================================================================
@@ -178,7 +178,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
                 <span data-i18n-lang="es">Fórmula</span>
                 <span data-i18n-lang="en">Formula</span>
               </dt>
-              <dd class="noesis-hero__ledger-value"><a href={formulaUrl('aurelis')}> AURELIS 3.3</a> — <a href={formulaUrl('continuum')}> CONTINUUM II</a></dd>
+              <dd class="noesis-hero__ledger-value"><a href={formulaUrl('aurelis', '3.3')}> AURELIS 3.3</a> — <a href={formulaUrl('continuum', 'II')}> CONTINUUM II</a></dd>
             </div>
             <div class="noesis-hero__ledger-item">
               <dt class="noesis-hero__ledger-label">
@@ -317,11 +317,11 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
           </h2>
 
           <div class="noesis-note__body" data-i18n-lang="es" lang="es">
-            <p>holiii, probablemente este sea uno de los audios que más ilusión me ha hecho crear.</p>
+            <p>holiii ♡ me costó elegir dónde terminar este audio. cada vez que cerraba un tema se me ocurría otro que quería meter.</p>
             <p>
               siempre he querido ser esa persona que sabe un poquito de absolutamente todo, que puede participar en cualquier conversación y que encuentra interesante hasta el tema más inesperado JAJAJA.
             </p>
-            <p>así que decidí hacer un audio para eso.</p>
+            <p>así que decidí hacer un audio para eso. si hay un tema que te pique la curiosidad, puedes empezar por ese volumen.</p>
             <p>
               noesis nació de mi fascinación por la inteligencia, la memoria, la curiosidad y la polimatía. quería explorar diferentes formas de inteligencia y reunir la mayor cantidad posible de disciplinas dentro de un mismo audio.
             </p>
@@ -329,7 +329,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
               además de las afirmaciones habituales, incluí pequeñas definiciones y conocimientos reales de diferentes áreas, desde filosofía y matemáticas hasta neurociencia, astronomía, economía, arte y aviación.
             </p>
             <p>
-              este es también el primer audio desarrollado con <a href={formulaUrl('aurelis')}> AURELIS 3.3</a>, una fórmula experimental que he creado para mis propios audios, con afirmaciones absurdamente detalladas y refuerzos integrados.
+              este es también el primer audio desarrollado con <a href={formulaUrl('aurelis', '3.3')}> AURELIS 3.3</a>, la edición con la que separé ideas que al principio tenía todas juntas, como recordar una explicación y poder darla yo misma.
             </p>
             <p>
               como siempre, lo hice principalmente para mí y decidí compartirlo por amor al arte. espero que disfruten explorando este pequeño archivo de conocimiento tanto como yo disfruté creándolo. ♡
@@ -337,11 +337,11 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
           </div>
 
           <div class="noesis-note__body" data-i18n-lang="en" lang="en">
-            <p>hiii, this is probably one of the audios i've been most excited to create.</p>
+            <p>hiii ♡ picking a stopping point for this one was half the battle. every subject sent me down another rabbit hole.</p>
             <p>
               i've always wanted to be the kind of person who knows a little bit about absolutely everything, who can jump into any conversation and find even the most random, unexpected topics fascinating lol.
             </p>
-            <p>so i decided to make an audio for exactly that.</p>
+            <p>so i made an audio for that. if one subject catches your eye, you can start with that volume.</p>
             <p>
               noesis came straight out of my obsession with intelligence, memory, curiosity, and polymathy. i wanted to explore all kinds of intelligence and pack as many disciplines as humanly possible into one single audio.
             </p>
@@ -349,7 +349,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
               on top of regular affirmations, i slipped in short definitions and real foundational concepts from all over the map—from philosophy and math to neuroscience, astronomy, economics, art, and aviation.
             </p>
             <p>
-              this is also my very first audio built on <a href={formulaUrl('aurelis')}> AURELIS 3.3</a>, an experimental formula i designed for my own audios with ridiculously detailed affirmations and built-in boosters.
+              this is also my very first audio built on <a href={formulaUrl('aurelis', '3.3')}> AURELIS 3.3</a>, the edition i used to separate ideas i’d initially lumped together, like remembering an explanation and being able to give it myself.
             </p>
             <p>
               as always, i made it mainly for myself and decided to put it out there just for the love of the craft. hope you have as much fun digging through this little knowledge archive as i had making it. ♡
@@ -633,7 +633,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
                           </summary>
 
                           <div class="noesis-chapter__body">
-                            {chapterFormulas[ch.number] && <a href={formulaUrl(chapterFormulas[ch.number][0])}>{chapterFormulas[ch.number][1]} →</a>}
+                            {chapterFormulas[ch.number] && <a href={formulaUrl(chapterFormulas[ch.number][0], chapterFormulas[ch.number][2])}>{chapterFormulas[ch.number][1]} →</a>}
                             {ch.intro && (
                               <p class={isAviation ? 'noesis-author-whisper' : 'noesis-chapter__intro'}>
                                 <span data-i18n-lang="es">{ch.intro.es}</span>
@@ -797,7 +797,7 @@ function buildChapterSearchText(ch: (typeof ALL_VOLUMES)[number]['chapters'][num
     <!-- ================================================================
          CLOSING PAGE — Classical Colophon
          ================================================================ -->
-    <div class="noesis-shell"><AudioMethodology entry={entry}><NoesisMethodology /></AudioMethodology></div>
+    <div class="noesis-shell"><AudioMethodology entry={entry}><NoesisMethodology entry={entry} /></AudioMethodology></div>
 
     <footer class="noesis-shell noesis-colophon">
       <div class="noesis-colophon__ornament" aria-hidden="true">✦ · ✦ · ✦</div>

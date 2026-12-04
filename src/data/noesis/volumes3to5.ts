@@ -988,8 +988,8 @@ export const VOLUMES_3_TO_5: NoesisVolume[] = [
         id: 'chapter-51',
         title: { es: 'AURELIS 3.3', en: 'AURELIS 3.3' },
         intro: {
-          es: 'AURELIS 3.3 es la arquitectura experimental de afirmaciones que creé para mis propios audios, pensada para organizar capas multidimensionales y absurdamente detalladas dentro de una misma experiencia de escucha.',
-          en: 'AURELIS 3.3 is an experimental affirmation architecture I developed for my own audios, designed to organize multidimensional, ridiculously detailed affirmations into one cohesive listening experience.',
+          es: 'Con AURELIS 3.3 ordené las capas de NOESIS. Separé cada capacidad en detalles que pudiera reconocer y volver a reunir dentro del mismo audio.',
+          en: 'I used AURELIS 3.3 to organize the layers in NOESIS. I broke each ability into details I could recognize and bring together in the same audio.',
         },
         items: {
           es: [

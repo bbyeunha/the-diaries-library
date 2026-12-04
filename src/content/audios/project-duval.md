@@ -12,8 +12,8 @@ category:
   es: "Love & Relationships"
   en: "Love & Relationships"
 description:
-  es: "Jason Duval carbon copy, desired boyfriend, princess treatment & self concept."
-  en: "Jason Duval carbon copy, desired boyfriend, princess treatment & self concept."
+  es: "Partí de lo que me gusta de Jason y me puse a escribir cómo me gustaría que se sintiera salir con alguien así. También dejé espacio para elegir qué rasgos, gestos y formas de cariño encajan contigo."
+  en: "I started with what I like about Jason and wrote about what I’d want it to feel like to date someone like him. I left room to choose the traits, gestures and kinds of affection that fit your life."
 publishedAt: 2026-05-01
 languages: ["es", "en"]
 cover: "../../assets/audios/project-duval/presence.jpg"
@@ -27,8 +27,8 @@ externalLabel:
   en: "Read the full benefits on Rentry"
 mode: "summary"
 summaryNote:
-  es: "holiii, esta vez les dejo los beneficios súper resumidos por aquí. me tardé demasiado haciendo el rentry como para dejarlo cogiendo polvo ahí abandonado 💔 si quieren leer hasta el último detalle, les dejo la versión completa."
-  en: "hiii, i'm keeping the benefits short and sweet here. i spent way too long on that rentry to let it collect dust 💔 if you want the full ride, it's all there."
+  es: "holiii, esta vez les dejo los beneficios súper resumidos por aquí. con todo lo que escribí en el rentry, me daría pena dejarlo guardado 💔 si quieren leer hasta el último detalle, les dejo la versión completa."
+  en: "hiii, i'm keeping the benefits short and sweet here. i spent way too long on that rentry to let it collect dust 💔 if you’re here for every last detail, that’s where i put them."
 listeningNotes:
   es:
     - "Audífonos opcionales"

@@ -11,7 +11,7 @@ import { UI } from '../../lib/i18n';
 export async function getStaticPaths() {
   const audios = await getCollection('audios');
   return audios
-    .filter((entry) => !['noesis', 'the-mirror-has-a-type'].includes(entry.id))
+    .filter((entry) => !['noesis', 'the-mirror-has-a-type', 'face-card'].includes(entry.id))
     .map((entry) => ({
       params: { slug: entry.id },
       props: { entry },
