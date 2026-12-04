@@ -5,14 +5,16 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   embedded?: boolean;
+  intro?: { es: string; en: string };
   entry: CollectionEntry<'audios'>;
 }
-const { entry, embedded } = Astro.props;
+const { entry, embedded, intro } = Astro.props;
 const refs = entry.data.formulaRefs;
 ---
 {refs.length > 0 && (
   <section class="audio-methodology" id="methodology" aria-labelledby={embedded ? undefined : "methodology-heading"}>
     {!embedded && <h2 id="methodology-heading"><Words es="Cómo lo hice" en="How I made it" /></h2>}
+    {intro && <p><Words {...intro} /></p>}
     <dl>
       {refs.map(ref => {
         const method = methodologyRegistry[ref.slug];

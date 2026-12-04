@@ -21,13 +21,13 @@ formulaRefs:
     role: main
     version: "IV"
     application:
-      es: "Empecé dejando espacio para elegir. Después escribí la misma mirada de frente, al sonreír y dentro de una escena."
-      en: "I made room for choice first. Then I wrote the same gaze straight on, in a smile and in a scene."
+      es: "Primero escribí qué puedes elegir y qué puedes conservar. Después pasé al detalle visual, llevé los rasgos a escenas y reuní todo en una misma imagen."
+      en: "I started with what you can pick and keep. Then I got into the visual details, worked them into scenes, and brought the look together."
   - slug: recursia
     role: technique
     application:
-      es: "Vuelve a los rasgos que elegiste en contextos distintos, primero en reposo y luego al sonreír, conversar y caminar."
-      en: "Revisits your chosen features in different contexts, first at rest and then as you smile, talk and walk."
+      es: "Volví a una misma mirada en reposo, al sonreír y en plena conversación, para que siga siendo reconocible cuando cambia la escena."
+      en: "I brought the same gaze back at rest, in a smile, and mid-conversation so it feels familiar as the setting changes."
   - slug: eni
     role: technique
     application:
@@ -37,8 +37,8 @@ formulaRefs:
     role: reinforcement
     version: "II"
     application:
-      es: "En el cierre vuelvo a tus preferencias, al descanso y a la canción como recuerdo si te gusta esa asociación."
-      en: "I wind things down with room to rest, change your mind and use the song as a reminder if that feels right."
+      es: "En el cierre retomé lo que elegiste y lo llevé a momentos cotidianos, como arreglarte o volver a escuchar la canción."
+      en: "At the end I brought your picks back into everyday moments, like getting ready or hearing the song again."
 listeningNotes:
   es: ["Copia 1:1 personalizable", "Visualización opcional", "Volumen cómodo"]
   en: ["Customizable 1:1 copy", "Optional visualization", "Comfortable volume"]
