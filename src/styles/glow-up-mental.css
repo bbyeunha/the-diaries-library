@@ -1,0 +1,1307 @@
+/* ==========================================================================
+   BBYEUNHA TIMES · AUTHENTIC NEW YORK TIMES BROADSHEET EDITION
+   ========================================================================== */
+
+body.bbyeunha-edition {
+  --bt-desk: #e5e1d8;
+  --bt-paper: #f8f6f1;
+  --bt-paper-alt: #f0ede5;
+  --bt-ink: #121212;
+  --bt-muted: #52504c;
+  --bt-faint: #78746d;
+  --bt-rule: #cfcac0;
+  --bt-rule-strong: #121212;
+  --bt-hl: #f2d35b;
+  --bt-hl-active: #e6bd28;
+  --bt-accent: #121212;
+  --bt-chip-bg: #f3f0e8;
+  --bt-shadow: rgba(18, 18, 18, 0.12);
+  background: var(--bt-desk);
+  color: var(--bt-ink);
+}
+
+html[data-theme='dark'] body.bbyeunha-edition {
+  --bt-desk: #0b0b0a;
+  --bt-paper: #151513;
+  --bt-paper-alt: #1d1d1a;
+  --bt-ink: #f2efe8;
+  --bt-muted: #aeaaa1;
+  --bt-faint: #848078;
+  --bt-rule: #32312d;
+  --bt-rule-strong: #ddd8ce;
+  --bt-hl: rgba(242, 211, 91, 0.28);
+  --bt-hl-active: rgba(242, 211, 91, 0.5);
+  --bt-accent: #ebd06b;
+  --bt-chip-bg: #1e1e1b;
+  --bt-shadow: rgba(0, 0, 0, 0.6);
+}
+
+body.bbyeunha-edition main#main-content {
+  background: var(--bt-desk);
+  color: var(--bt-ink);
+  padding-bottom: 3.5rem;
+}
+
+/* Global site header & footer synced cleanly to NYT paper in Light & Dark */
+body.bbyeunha-edition .masthead {
+  background: color-mix(in srgb, var(--bt-paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bt-rule);
+  color: var(--bt-ink);
+  --text: var(--bt-ink);
+  --muted: var(--bt-muted);
+  --accent: var(--bt-ink);
+  --border: var(--bt-rule);
+}
+
+body.bbyeunha-edition .site-footer {
+  background: var(--bt-paper);
+  border-top: 1px solid var(--bt-rule);
+  color: var(--bt-ink);
+  --text: var(--bt-ink);
+  --muted: var(--bt-muted);
+  --border: var(--bt-rule);
+}
+
+/* Reading Progress Hairline */
+.bt-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.bt-progress__bar {
+  height: 100%;
+  width: 0%;
+  background: var(--bt-rule-strong);
+  transition: width 80ms linear;
+}
+
+/* Broadsheet Paper Sheet */
+.bt-sheet {
+  position: relative;
+  isolation: isolate;
+  width: min(96%, 1200px);
+  margin: 1.4rem auto 0;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.022) 0%,
+      transparent 6%,
+      transparent 49.55%,
+      rgba(0, 0, 0, 0.045) 50%,
+      rgba(255, 255, 255, 0.04) 50.25%,
+      transparent 51%,
+      transparent 94%,
+      rgba(0, 0, 0, 0.022) 100%
+    ),
+    var(--bt-paper);
+  border: 1px solid var(--bt-rule);
+  box-shadow:
+    0 2px 0 var(--bt-paper-alt),
+    0 3px 0 var(--bt-rule),
+    0 14px 36px var(--bt-shadow);
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.bt-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.19;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+html[data-theme='dark'] .bt-sheet::after {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+/* Top Utility Bar */
+.bt-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--bt-rule);
+  font: 600 0.7rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+.bt-back,
+.bt-topbar__audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--bt-ink);
+  text-decoration: none;
+}
+
+.bt-back:hover,
+.bt-topbar__audio:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   ICONIC NYT BLACKLETTER NAMEPLATE + EARS + DATELINE + SECTION STRIP
+   ========================================================================== */
+.bt-nameplate {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) 1fr minmax(150px, 210px);
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.35rem 0 0.85rem;
+}
+
+.bt-ear--motto {
+  border: 1px solid var(--bt-rule-strong);
+  padding: 0.55rem 0.65rem;
+  text-align: center;
+}
+
+.bt-ear--motto p {
+  margin: 0;
+  font: italic 0.92rem/1.25 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-ear--edition {
+  border-block: 1px solid var(--bt-rule);
+  padding: 0.45rem 0.3rem;
+  text-align: right;
+}
+
+.bt-ear--edition strong {
+  display: block;
+  font: 700 0.66rem/1.25 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-ear--edition span {
+  display: block;
+  margin-top: 0.18rem;
+  font: italic 0.86rem/1.25 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+}
+
+.bt-brand {
+  text-align: center;
+  font: 400 clamp(2.85rem, 6.2vw, 5.15rem)/0.95 'UnifrakturMaguntia', Georgia, serif;
+  letter-spacing: 0.01em;
+  color: var(--bt-ink);
+}
+
+.bt-dateline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--bt-rule-strong);
+  border-bottom: 3px double var(--bt-rule-strong);
+  font: 700 0.69rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.4rem;
+  padding: 0.52rem 0;
+  border-bottom: 1px solid var(--bt-rule);
+  font: 600 0.72rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bt-section-nav a {
+  color: var(--bt-muted);
+  text-decoration: none;
+}
+
+.bt-section-nav a:hover {
+  color: var(--bt-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Front Page Banner Screamer Headline */
+.bt-headline-block {
+  text-align: center;
+  padding: clamp(1.3rem, 2.6vw, 2.1rem) 0 1.45rem;
+  border-bottom: 1px solid var(--bt-rule-strong);
+}
+
+.bt-headline {
+  margin: 0;
+  font: 900 clamp(2.25rem, 5.8vw, 4.55rem)/0.98 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.025em;
+  color: var(--bt-ink);
+}
+
+.bt-hl {
+  font-style: normal;
+  padding: 0 0.14em;
+  background: linear-gradient(180deg, transparent 16%, var(--bt-hl) 17% 89%, transparent 90%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.bt-short-rule {
+  width: 52px;
+  height: 1px;
+  border: 0;
+  background: var(--bt-rule-strong);
+  margin: 0.95rem auto 0.85rem;
+}
+
+.bt-deck {
+  max-width: 45rem;
+  margin: 0 auto;
+  font: italic 400 clamp(1.12rem, 1.9vw, 1.4rem)/1.36 'Playfair Display', 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   FRONT PAGE A1 · 3-COLUMN NYT BROADSHEET GRID
+   ========================================================================== */
+.bt-lead {
+  display: grid;
+  grid-template-columns: 1.18fr 1.15fr 0.78fr;
+  gap: 1.5rem;
+  padding: 1.55rem 0 1.8rem;
+  border-bottom: 4px double var(--bt-rule-strong);
+}
+
+.bt-photo-card {
+  margin: 0;
+}
+
+.bt-photo-frame {
+  border: 1px solid var(--bt-rule-strong);
+  background: var(--bt-paper-alt);
+  overflow: hidden;
+}
+
+.bt-photo-frame--dark {
+  background: #121212;
+}
+
+.bt-photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bt-photo-credit {
+  margin-top: 0.3rem;
+  text-align: right;
+  font: 600 0.6rem/1.1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bt-faint);
+}
+
+.bt-caption {
+  margin-top: 0.25rem;
+  font: italic 0.92rem/1.34 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+}
+
+/* NYT Audio Listen Bar */
+.bt-audio-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.05rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--bt-rule-strong);
+  background: var(--bt-paper-alt);
+  color: var(--bt-ink);
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+.bt-audio-strip:hover {
+  background: var(--bt-hl);
+}
+
+.bt-audio-strip__play {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+  font-size: 0.72rem;
+  padding-left: 2px;
+}
+
+.bt-audio-strip__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bt-audio-strip__text strong {
+  display: block;
+  font: 700 0.74rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bt-audio-strip__text span {
+  display: block;
+  margin-top: 0.15rem;
+  font: italic 0.88rem/1.2 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+}
+
+.bt-audio-strip__arrow {
+  font: 600 0.85rem/1 system-ui, sans-serif;
+}
+
+/* Center Dispatch */
+.bt-lead__story {
+  border-inline: 1px solid var(--bt-rule);
+  padding-inline: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.bt-kicker {
+  display: inline-block;
+  font: 700 0.66rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+  margin-bottom: 0.35rem;
+}
+
+.bt-lead__story h2 {
+  margin: 0 0 0.4rem;
+  font: 700 clamp(1.6rem, 2.3vw, 2.05rem)/1.08 'Playfair Display', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-byline {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--bt-rule);
+  font: 400 0.82rem/1.2 system-ui, -apple-system, sans-serif;
+  color: var(--bt-muted);
+}
+
+.bt-byline strong {
+  color: var(--bt-ink);
+  font-weight: 700;
+}
+
+.bt-story-copy p {
+  margin: 0 0 0.78rem;
+  font: 400 1.07rem/1.55 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.bt-dateline-inline {
+  font: 700 0.74rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-drop::first-letter {
+  float: left;
+  font: 700 3.35rem/0.82 'Playfair Display', Georgia, serif;
+  margin: 0.08rem 0.42rem 0 0;
+  color: var(--bt-ink);
+}
+
+.bt-jump-row {
+  margin-top: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--bt-rule);
+}
+
+.bt-jump-link {
+  font: italic 700 0.98rem/1.2 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+  text-decoration: none;
+}
+
+.bt-jump-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Formulas Print Stamp Box */
+.bt-formulas-box {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--bt-rule-strong);
+}
+
+.bt-formulas-box__label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font: 700 0.64rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+.bt-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bt-formula-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.28rem 0.56rem;
+  background: var(--bt-chip-bg);
+  border: 1px solid var(--bt-rule-strong);
+  text-decoration: none;
+  color: var(--bt-ink);
+  font: 600 0.69rem/1.2 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.04em;
+  transition: background-color 120ms ease;
+}
+
+.bt-formula-pill:hover {
+  background: var(--bt-hl);
+}
+
+.bt-formula-pill__role {
+  color: var(--bt-muted);
+  font-weight: 400;
+}
+
+/* Right Rail: Inside the Times + Quotation of the Day */
+.bt-lead__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.bt-inside {
+  border-top: 3px solid var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule-strong);
+}
+
+.bt-inside__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bt-rule-strong);
+  font: 800 0.68rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-inside__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bt-inside__list li + li {
+  border-top: 1px solid var(--bt-rule);
+}
+
+.bt-inside__list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.52rem 0;
+  text-decoration: none;
+  color: var(--bt-ink);
+  font: 600 0.96rem/1.22 'EB Garamond', Georgia, serif;
+}
+
+.bt-inside__list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bt-inside__code {
+  font: 700 0.68rem/1 ui-monospace, Consolas, monospace;
+  color: var(--bt-muted);
+}
+
+/* Iconic NYT Quotation of the Day */
+.bt-qotd {
+  padding: 0.9rem 0.85rem;
+  border-top: 3px double var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule-strong);
+  background: var(--bt-paper-alt);
+}
+
+.bt-qotd__label {
+  font: 800 0.63rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+  margin-bottom: 0.45rem;
+}
+
+.bt-qotd blockquote {
+  margin: 0;
+  font: italic 400 1.12rem/1.34 'Playfair Display', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-qotd cite {
+  display: block;
+  margin-top: 0.55rem;
+  font: 700 0.62rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+/* ==========================================================================
+   RUNNING NEWSPAPER PAGE HEADER (A2, A2-B3, B2)
+   ========================================================================== */
+.bt-running-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--bt-rule-strong);
+  font: 700 0.66rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+/* ==========================================================================
+   PAGE A2 · THE HOUR NOBODY SEES
+   ========================================================================== */
+.bt-a2-section {
+  padding: 1.9rem 0 2.1rem;
+  border-bottom: 4px double var(--bt-rule-strong);
+  scroll-margin-top: 1.5rem;
+}
+
+.bt-a2-header {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto 1.6rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--bt-rule);
+}
+
+.bt-a2-header h2 {
+  margin: 0;
+  font: 900 clamp(2rem, 4.2vw, 3.2rem)/1 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--bt-ink);
+}
+
+.bt-a2-deck {
+  margin: 0.65rem auto 0;
+  font: italic 400 clamp(1.06rem, 1.8vw, 1.32rem)/1.34 'Playfair Display', 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+  text-wrap: balance;
+}
+
+.bt-a2-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.bt-a2-col--center {
+  border-inline: 1px solid var(--bt-rule);
+  padding-inline: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.bt-a2-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bt-rule);
+}
+
+.bt-a2-brief {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bt-rule);
+}
+
+.bt-a2-brief h3 {
+  margin: 0 0 0.45rem;
+  font: 700 0.74rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-a2-brief p {
+  margin: 0;
+  font: 400 1.04rem/1.52 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Letters to the Editor Box */
+.bt-letters-box {
+  border: 1px solid var(--bt-rule-strong);
+  background: var(--bt-paper-alt);
+}
+
+.bt-letters-box__head {
+  padding: 0.52rem 0.85rem;
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+  font: 700 0.68rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bt-letters-box__body {
+  padding: 0.35rem 0.95rem 0.55rem;
+}
+
+.bt-letter {
+  margin: 0;
+  padding: 0.82rem 0;
+}
+
+.bt-letter + .bt-letter {
+  border-top: 1px solid var(--bt-rule);
+}
+
+.bt-letter p {
+  margin: 0;
+  font: italic 1rem/1.44 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-letter cite {
+  display: block;
+  margin-top: 0.38rem;
+  text-align: right;
+  font: 700 0.7rem/1 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: var(--bt-muted);
+}
+
+/* ==========================================================================
+   FULL BENEFITS EDITION · 2-COLUMN NYT NEWSPAPER ARTICLES
+   ========================================================================== */
+.bt-reader {
+  padding: 1.95rem 0 2.1rem;
+  border-bottom: 4px double var(--bt-rule-strong);
+  scroll-margin-top: 1.5rem;
+}
+
+.bt-reader__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.bt-reader__head h2 {
+  margin: 0;
+  font: 900 clamp(2rem, 3.8vw, 3rem)/1 'Playfair Display', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-reader__sub {
+  margin: 0.35rem 0 0;
+  font: italic 1.04rem/1.3 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+}
+
+/* Horizontal Section Folio Index Strip */
+.bt-folio-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 2px solid var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule);
+  margin-bottom: 1.1rem;
+}
+
+.bt-folio-strip a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.58rem 0.65rem;
+  text-decoration: none;
+  color: var(--bt-muted);
+  border-right: 1px solid var(--bt-rule);
+  font: 500 0.86rem/1.2 'EB Garamond', Georgia, serif;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.bt-folio-strip a:last-child {
+  border-right: 0;
+}
+
+.bt-folio-strip a strong {
+  font: 800 0.64rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--bt-ink);
+}
+
+.bt-folio-strip a:hover,
+.bt-folio-strip a[aria-current='true'] {
+  background: var(--bt-paper-alt);
+  color: var(--bt-ink);
+}
+
+/* Flat NYT Newsroom Reading Toolbar */
+.bt-controls-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin-bottom: 1.85rem;
+  background: color-mix(in srgb, var(--bt-paper) 96%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule-strong);
+}
+
+.bt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.52rem 0.25rem;
+}
+
+.bt-search {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 0.3rem 0.6rem;
+  background: var(--bt-paper-alt);
+  border: 1px solid var(--bt-rule);
+  color: var(--bt-ink);
+}
+
+.bt-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bt-ink);
+  font: 400 0.88rem/1.3 system-ui, -apple-system, sans-serif;
+  outline: none;
+}
+
+.bt-search__input::placeholder {
+  color: var(--bt-faint);
+}
+
+.bt-search__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bt-search__count {
+  font: 700 0.7rem/1 ui-monospace, Consolas, monospace;
+  color: var(--bt-muted);
+  padding-inline: 0.2rem;
+}
+
+.bt-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.bt-ctrl-btn {
+  padding: 0.34rem 0.65rem;
+  background: transparent;
+  border: 1px solid var(--bt-rule-strong);
+  color: var(--bt-ink);
+  font: 700 0.68rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.bt-ctrl-btn:hover:not(:disabled),
+.bt-ctrl-btn[aria-pressed='true'] {
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+}
+
+.bt-ctrl-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.bt-ctrl-btn--icon {
+  padding: 0.22rem 0.44rem;
+}
+
+.bt-aa-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.58rem 0.25rem;
+  border-top: 1px solid var(--bt-rule);
+  background: var(--bt-paper-alt);
+}
+
+.bt-aa-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bt-aa-label {
+  font: 700 0.66rem/1.2 system-ui, -apple-system, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bt-muted);
+}
+
+.bt-aa-options {
+  display: inline-flex;
+  gap: 0.32rem;
+}
+
+/* ==========================================================================
+   2-COLUMN NYT NEWSPAPER BENEFIT ARTICLES (ZERO WEB ACCORDION BOXES)
+   ========================================================================== */
+.bt-benefits {
+  --reading-size: 1.06rem;
+  font-size: var(--reading-size);
+  display: flex;
+  flex-direction: column;
+  gap: 2.1rem;
+}
+
+.bt-article {
+  border-top: 3px solid var(--bt-rule-strong);
+  padding-top: 0.9rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.bt-article__summary {
+  list-style: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--bt-rule);
+  cursor: pointer;
+}
+
+.bt-article__summary::-webkit-details-marker {
+  display: none;
+}
+
+.bt-article__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bt-article__kicker {
+  font: 800 0.66rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+.bt-article__title {
+  margin: 0;
+  font: 700 clamp(1.65rem, 2.8vw, 2.25rem)/1.08 'Playfair Display', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-article__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.bt-anchor-btn {
+  border: 1px solid var(--bt-rule);
+  background: transparent;
+  color: var(--bt-muted);
+  width: 1.75rem;
+  height: 1.75rem;
+  font: 700 0.78rem/1 ui-monospace, Consolas, monospace;
+  cursor: pointer;
+}
+
+.bt-anchor-btn:hover {
+  border-color: var(--bt-rule-strong);
+  background: var(--bt-hl);
+  color: var(--bt-ink);
+}
+
+.bt-article__toggle {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--bt-rule-strong);
+  font: 700 0.9rem/1 ui-monospace, Consolas, monospace;
+  color: var(--bt-ink);
+}
+
+.bt-article[open] .bt-article__toggle::before {
+  content: '−';
+}
+
+.bt-article:not([open]) .bt-article__toggle::before {
+  content: '+';
+}
+
+/* Newspaper 2-Column Article Flow */
+.bt-article__body {
+  padding-top: 1.15rem;
+}
+
+.bt-article__body > div[data-i18n-lang] > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: 2.3rem;
+  column-rule: 1px solid var(--bt-rule);
+}
+
+.bt-article__body li {
+  position: relative;
+  padding-left: 1.05rem;
+  margin-bottom: 0.85rem;
+  break-inside: avoid;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  line-height: 1.56;
+  color: var(--bt-ink);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.bt-article__body li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  font-size: 0.42em;
+  color: var(--bt-ink);
+}
+
+/* Pull-Quote inside each Newspaper Article */
+.bt-article__body blockquote {
+  margin: 1.35rem 0 0;
+  padding: 1rem 1.4rem;
+  border-top: 3px double var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule-strong);
+  background: var(--bt-paper-alt);
+  text-align: center;
+}
+
+.bt-article__body blockquote p {
+  margin: 0;
+  font: italic 400 1.24em/1.36 'Playfair Display', 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-article__body blockquote cite {
+  display: block;
+  margin-top: 0.45rem;
+  font: 700 0.65rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+mark.doc-hit {
+  background: var(--bt-hl);
+  color: var(--bt-ink);
+  padding: 0 0.1em;
+}
+
+mark.doc-hit--active {
+  background: var(--bt-hl-active);
+  outline: 2px solid var(--bt-rule-strong);
+}
+
+/* Archive Photo Dispatches between Articles */
+.bt-interlude {
+  display: grid;
+  grid-template-columns: 1fr 195px;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.45rem;
+  border-top: 3px double var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule-strong);
+  background: var(--bt-paper-alt);
+}
+
+.bt-interlude__tag {
+  font: 800 0.64rem/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+.bt-interlude__quote {
+  margin: 0.5rem 0 0;
+  font: italic 400 1.38rem/1.28 'Playfair Display', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-interlude__credit {
+  margin: 0.55rem 0 0;
+  font: 700 0.64rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bt-faint);
+}
+
+/* ==========================================================================
+   SECTION B2 · RECOGNITION + PRINT ARCHIVE SPREADS
+   ========================================================================== */
+.bt-climax {
+  padding: 2rem 0 1.7rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.bt-climax__title {
+  margin: 0 0 1.15rem;
+  text-align: center;
+  font: 900 clamp(2.1rem, 4.4vw, 3.45rem)/1 'Playfair Display', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-climax__trophy {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.bt-climax__caption {
+  margin-top: 0.45rem;
+  text-align: center;
+  font: italic 400 clamp(1.08rem, 1.8vw, 1.36rem)/1.34 'Playfair Display', 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-spreads-head {
+  margin: 2rem 0 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--bt-rule-strong);
+  font: 800 0.68rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-spreads-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Back-page small print */
+.bt-smallprint {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 3px solid var(--bt-rule-strong);
+  border-bottom: 1px solid var(--bt-rule-strong);
+}
+
+.bt-smallprint__box {
+  padding: 0.85rem 1.1rem 1rem;
+}
+
+.bt-smallprint__box + .bt-smallprint__box {
+  border-left: 1px solid var(--bt-rule);
+}
+
+.bt-smallprint__box h4 {
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--bt-rule);
+  font: 800 0.66rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bt-ink);
+}
+
+.bt-smallprint__box p {
+  margin: 0;
+  font: 400 0.95rem/1.45 'EB Garamond', Georgia, serif;
+  color: var(--bt-ink);
+  text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 960px) {
+  .bt-smallprint {
+    grid-template-columns: 1fr;
+  }
+  .bt-smallprint__box + .bt-smallprint__box {
+    border-left: 0;
+    border-top: 1px solid var(--bt-rule);
+  }
+}
+
+/* Buttons & Colophon */
+.bt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  font: 700 0.72rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--bt-rule-strong);
+}
+
+.bt-btn--primary {
+  background: var(--bt-ink);
+  color: var(--bt-paper);
+}
+
+.bt-btn--primary:hover {
+  opacity: 0.9;
+}
+
+.bt-colophon {
+  margin-top: 1.65rem;
+  padding-top: 1.5rem;
+  border-top: 4px double var(--bt-rule-strong);
+  text-align: center;
+}
+
+.bt-colophon__brand {
+  margin: 0;
+  font: 400 2.05rem/1 'UnifrakturMaguntia', Georgia, serif;
+  color: var(--bt-ink);
+}
+
+.bt-colophon__sub {
+  margin: 0.45rem 0 1.1rem;
+  font: italic 1.04rem/1.3 'EB Garamond', Georgia, serif;
+  color: var(--bt-muted);
+}
+
+.bt-colophon__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .bt-nameplate {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .bt-ear--motto,
+  .bt-ear--edition {
+    display: none;
+  }
+  .bt-lead {
+    grid-template-columns: 1fr;
+  }
+  .bt-lead__story {
+    border-inline: 0;
+    border-block: 1px solid var(--bt-rule);
+    padding-inline: 0;
+    padding-block: 1.25rem;
+  }
+  .bt-a2-grid {
+    grid-template-columns: 1fr;
+  }
+  .bt-a2-col--center {
+    border-inline: 0;
+    border-block: 1px solid var(--bt-rule);
+    padding-inline: 0;
+    padding-block: 1.25rem;
+  }
+  .bt-folio-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bt-folio-strip a {
+    border-bottom: 1px solid var(--bt-rule);
+  }
+  .bt-article__body > div[data-i18n-lang] > ul {
+    column-count: 1;
+  }
+  .bt-spreads-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .bt-sheet {
+    width: 100%;
+    margin-top: 0;
+    border-inline: 0;
+  }
+  .bt-topbar__center {
+    display: none;
+  }
+  .bt-folio-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bt-interlude {
+    grid-template-columns: 1fr;
+  }
+}

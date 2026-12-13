@@ -53,6 +53,18 @@ const themeStyle = pageTheme && {
   ...paletteVariables('dark', pageTheme.dark),
   '--publication-font-display': pageTheme.displayFont && displayFonts[pageTheme.displayFont],
 };
+const cspDirectives = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  import.meta.env.DEV ? "connect-src 'self' ws:" : "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  ...(import.meta.env.PROD ? ['upgrade-insecure-requests'] : []),
+].join('; ');
 ---
 
 <!doctype html>
@@ -62,7 +74,7 @@ const themeStyle = pageTheme && {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+      content={cspDirectives}
     />
     <meta name="referrer" content="no-referrer" />
     <title>{title}</title>
